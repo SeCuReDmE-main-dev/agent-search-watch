@@ -1,2 +1,2 @@
-# The report page is built from the logs (scripts/report.py): generated, not source.
-reports/*.html linguist-generated=true
+# The report page is built from the logs (scripts/report.py): generated, not source, and left out of the language bar.
+reports/*.html linguist-generated=true linguist-detectable=false
