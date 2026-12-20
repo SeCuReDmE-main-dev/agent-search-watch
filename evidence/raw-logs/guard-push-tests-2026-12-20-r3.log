@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-20T18:10:11Z | python3 -I -m unittest discover -s tests -p test_guard_push_email.py
+[run-evidence] predicted eta=~2s (6 git temp-repo tests) | cost=$0 (no model calls)
+......
+----------------------------------------------------------------------
+Ran 6 tests in 1.044s
+
+OK
+[run-evidence] exit=0 elapsed=1s (predicted eta=~2s (6 git temp-repo tests)) log=evidence/raw-logs/guard-push-tests-2026-12-20-r3.log
+[run-evidence] privacy: 0 lines with a private string

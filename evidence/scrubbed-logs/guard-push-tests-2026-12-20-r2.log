@@ -1,0 +1,66 @@
+[run-evidence] 2026-12-20T18:09:59Z | python3 -I -m unittest discover -s tests -p test_guard_push_email.py
+[run-evidence] predicted eta=~2s (6 git temp-repo tests) | cost=$0 (no model calls)
+FFFFFF
+======================================================================
+FAIL: test_branch_delete_passes (test_guard_push_email.GuardPushEmail.test_branch_delete_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard_push_email.py", line 83, in test_branch_delete_passes
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 0 : bash: ~/StudioProjects/agent-search-watch/scripts/dev/guard-push-email.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_close_clean_noreply_commit_passes (test_guard_push_email.GuardPushEmail.test_close_clean_noreply_commit_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard_push_email.py", line 71, in test_close_clean_noreply_commit_passes
+    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 0 : bash: ~/StudioProjects/agent-search-watch/scripts/dev/guard-push-email.sh: No such file or directory
+
+
+======================================================================
+FAIL: test_close_clean_only_new_commits_are_read (test_guard_push_email.GuardPushEmail.test_close_clean_only_new_commits_are_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard_push_email.py", line 76, in test_close_clean_only_new_commits_are_read
+    self.assertEqual(run_guard(self.repo, new, old).returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 0
+
+======================================================================
+FAIL: test_known_hit_force_push_over_noreply_remote_is_refused (test_guard_push_email.GuardPushEmail.test_known_hit_force_push_over_noreply_remote_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard_push_email.py", line 58, in test_known_hit_force_push_over_noreply_remote_is_refused
+    self.assertEqual(run_guard(self.repo, sha, remote).returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 1
+
+======================================================================
+FAIL: test_known_hit_private_committer_only (test_guard_push_email.GuardPushEmail.test_known_hit_private_committer_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard_push_email.py", line 66, in test_known_hit_private_committer_only
+    self.assertEqual(run_guard(self.repo, git(self.repo, "rev-parse", "HEAD"), ZERO).returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 1
+
+======================================================================
+FAIL: test_known_hit_private_email_is_refused (test_guard_push_email.GuardPushEmail.test_known_hit_private_email_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard_push_email.py", line 50, in test_known_hit_private_email_is_refused
+    self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 1 : bash: ~/StudioProjects/agent-search-watch/scripts/dev/guard-push-email.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.929s
+
+FAILED (failures=6)
+[run-evidence] exit=1 elapsed=1s (predicted eta=~2s (6 git temp-repo tests)) log=evidence/raw-logs/guard-push-tests-2026-12-20-r2.log
+[run-evidence] privacy: 9 lines with a private string (first :8)

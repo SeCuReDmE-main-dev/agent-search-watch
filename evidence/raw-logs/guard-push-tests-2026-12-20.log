@@ -1,0 +1,19 @@
+[run-evidence] 2026-12-20T18:09:54Z | python3 -I -m unittest tests.test_guard_push_email
+[run-evidence] predicted eta=~2s (6 git temp-repo tests) | cost=$0 (no model calls)
+E
+======================================================================
+ERROR: tests (unittest.loader._FailedTest.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'tests'. Did you mean: 'test'?
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+[run-evidence] exit=1 elapsed=0s (predicted eta=~2s (6 git temp-repo tests)) log=evidence/raw-logs/guard-push-tests-2026-12-20.log
+[run-evidence] privacy: 0 lines with a private string

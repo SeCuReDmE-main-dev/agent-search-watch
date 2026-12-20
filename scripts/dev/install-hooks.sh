@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wire this repo's git hooks. Run once after cloning:  scripts/dev/install-hooks.sh
+# Wire this repo's git hooks (pre-commit: secrets; pre-push: noreply emails only). Run once after cloning:  scripts/dev/install-hooks.sh
 # (Git hooks live in .git/hooks, which is never committed, so a clone needs this.)
 set -euo pipefail
 repo_root=$(git rev-parse --show-toplevel)
@@ -10,3 +10,10 @@ exec "$(git rev-parse --show-toplevel)/scripts/dev/guard-secrets.sh"
 SH
 chmod +x "$hook"
 echo "installed pre-commit -> scripts/dev/guard-secrets.sh"
+hook="$repo_root/.git/hooks/pre-push"
+cat > "$hook" <<'SH'
+#!/usr/bin/env bash
+exec "$(git rev-parse --show-toplevel)/scripts/dev/guard-push-email.sh" "$@"
+SH
+chmod +x "$hook"
+echo "installed pre-push -> scripts/dev/guard-push-email.sh"
