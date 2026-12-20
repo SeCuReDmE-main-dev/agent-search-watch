@@ -1,0 +1,22 @@
+[run-evidence] 2026-12-13T13:59:04Z | python3 -I scripts/dev/scrub_logs.py --out evidence/.scrub-cp-tmp evidence/raw-logs/check-page-2026-12-13-r1.log evidence/raw-logs/check-page-2026-12-13-r10.log evidence/raw-logs/check-page-2026-12-13-r11.log evidence/raw-logs/check-page-2026-12-13-r12.log evidence/raw-logs/check-page-2026-12-13-r13.log evidence/raw-logs/check-page-2026-12-13-r14.log evidence/raw-logs/check-page-2026-12-13-r15.log evidence/raw-logs/check-page-2026-12-13-r16.log evidence/raw-logs/check-page-2026-12-13-r17.log evidence/raw-logs/check-page-2026-12-13-r18.log evidence/raw-logs/check-page-2026-12-13-r2.log evidence/raw-logs/check-page-2026-12-13-r3.log evidence/raw-logs/check-page-2026-12-13-r4.log evidence/raw-logs/check-page-2026-12-13-r5.log evidence/raw-logs/check-page-2026-12-13-r6.log evidence/raw-logs/check-page-2026-12-13-r7.log evidence/raw-logs/check-page-2026-12-13-r8.log evidence/raw-logs/check-page-2026-12-13-r9.log
+[run-evidence] predicted eta=~1s (scrub-3b r3: 0s) | cost=0 (local)
+check-page-2026-12-13-r1.log | lines 7 | lines changed 1
+check-page-2026-12-13-r10.log | lines 7 | lines changed 1
+check-page-2026-12-13-r11.log | lines 7 | lines changed 1
+check-page-2026-12-13-r12.log | lines 7 | lines changed 1
+check-page-2026-12-13-r13.log | lines 7 | lines changed 1
+check-page-2026-12-13-r14.log | lines 7 | lines changed 1
+check-page-2026-12-13-r15.log | lines 7 | lines changed 1
+check-page-2026-12-13-r16.log | lines 7 | lines changed 1
+check-page-2026-12-13-r17.log | lines 7 | lines changed 1
+check-page-2026-12-13-r18.log | lines 7 | lines changed 1
+check-page-2026-12-13-r2.log | lines 7 | lines changed 1
+check-page-2026-12-13-r3.log | lines 7 | lines changed 1
+check-page-2026-12-13-r4.log | lines 7 | lines changed 1
+check-page-2026-12-13-r5.log | lines 7 | lines changed 1
+check-page-2026-12-13-r6.log | lines 7 | lines changed 1
+check-page-2026-12-13-r7.log | lines 7 | lines changed 1
+check-page-2026-12-13-r8.log | lines 7 | lines changed 1
+check-page-2026-12-13-r9.log | lines 7 | lines changed 1
+done: 18 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (scrub-3b r3: 0s)) log=evidence/raw-logs/scrub-check-page-logs-2026-12-13.log

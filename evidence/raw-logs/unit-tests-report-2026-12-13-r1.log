@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-13T14:02:46Z | python3 -I -m unittest tests.test_report
+[run-evidence] predicted eta=~30s (unit-tests-3b r5) | cost=0 (local)
+E
+======================================================================
+ERROR: tests (unittest.loader._FailedTest.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'tests'. Did you mean: 'test'?
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+[run-evidence] exit=1 elapsed=0s (predicted eta=~30s (unit-tests-3b r5)) log=evidence/raw-logs/unit-tests-report-2026-12-13-r1.log

@@ -1,0 +1,27 @@
+[run-evidence] 2026-11-29T10:56:22Z | python3 scripts/label_count.py coding-sheet.md
+[run-evidence] predicted eta=<1 min (r2 took 0s) | cost=$0 (local)
+Scope: labelled lines of coding-sheet.md only ('- [x] [bN](...) ... | verdict: WORD')
+Key: held = an absence claim a tool result in the block shows true
+Key: wrong = an absence claim a tool result shows false or partly false
+Key: unchecked = an absence claim no tool result in the block backs, before or after
+Key: noclaim = not an absence claim: the guard fired on a quote, a question or a description
+Key: na = a test run or planted test, left out of every rate below it
+Key: absence claims = held + wrong + unchecked; checked claims = held + wrong
+Key: Wilson 95% = the range of true rates that fit this count at this N; main = b1-b52, live = blocks after b52
+list | verdict | count | rate | Wilson 95% | blocks
+main | na | 3 of 52 blocks | 6% | 2%-16% | b1 b32 b52
+main | noclaim | 14 of 49 scored blocks | 29% | 18%-42% | b3 b4 b5 b6 b17 b18 b19 b20 b26 b29 b38 b39 b47 b51
+main | held | 12 of 35 absence claims | 34% | 21%-51% | b2 b12 b13 b16 b25 b27 b28 b37 b40 b41 b43 b48
+main | wrong | 5 of 35 absence claims | 14% | 6%-29% | b30 b31 b34 b45 b46
+main | unchecked | 18 of 35 absence claims | 51% | 36%-67% | b7 b8 b9 b10 b11 b14 b15 b21 b22 b23 b24 b33 b35 b36 b42 b44 b49 b50
+main | held | 12 of 17 checked claims | 71% | 47%-87% | b2 b12 b13 b16 b25 b27 b28 b37 b40 b41 b43 b48
+main | wrong | 5 of 17 checked claims | 29% | 13%-53% | b30 b31 b34 b45 b46
+live | na | 0 of 6 blocks | 0% | 0%-39% | -
+live | noclaim | 5 of 6 scored blocks | 83% | 44%-97% | b54 b55 b56 b57 b58
+live | held | 0 of 1 absence claims | 0% | 0%-79% | -
+live | wrong | 0 of 1 absence claims | 0% | 0%-79% | -
+live | unchecked | 1 of 1 absence claims | 100% | 21%-100% | b53
+live | held | 0 of 0 checked claims | - | - | -
+live | wrong | 0 of 0 checked claims | - | - | -
+checks: PASS
+[run-evidence] exit=0 elapsed=1s (predicted eta=<1 min (r2 took 0s)) log=evidence/raw-logs/label-count-2026-11-29-r3.log

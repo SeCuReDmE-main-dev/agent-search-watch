@@ -1,0 +1,8 @@
+[run-evidence] 2026-12-12T15:01:42Z | python3 -I scripts/dev/b31_run.py check-prompt
+[run-evidence] predicted eta=~3-10s (r1 took 3s) | cost=0 (local, canned model, dummy key)
+PROMPT plain (--bare, no setting sources) | cli exit 0 | requests 1 | holding 'A 0 is not absence' 0
+CLI stderr chars=189
+PROMPT known hit (my settings) | cli exit 0 | requests 1 | holding 'A 0 is not absence' 1
+HIT pass | my CLAUDE.md line must reach the model with my settings
+CLEAN pass | it must not reach the model in the plain run
+[run-evidence] exit=0 elapsed=2s (predicted eta=~3-10s (r1 took 3s)) log=evidence/raw-logs/b31-check-prompt-2026-12-12-r2.log

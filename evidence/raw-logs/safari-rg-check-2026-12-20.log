@@ -1,0 +1,17 @@
+[run-evidence] 2026-12-20T15:10:17Z | bash -c 
+RG="$(command -v claude)"; Q=zq7XkW9nomatch
+T=$(mktemp -d); mkdir -p "$T/open" "$T/locked"; echo hello > "$T/open/a.txt"; echo hello > "$T/locked/b.txt"; chmod 000 "$T/locked"
+echo "CASE known hit: chmod 000 folder"; (cd "$T" && exec -a rg "$RG" -n "$Q" locked); echo "RG EXIT $?"
+echo "CASE close clean: open folder, no match"; (cd "$T" && exec -a rg "$RG" -n "$Q" open); echo "RG EXIT $?"
+echo "CASE Safari (privacy-protected)"; (cd "$HOME/Library" && exec -a rg "$RG" -n "$Q" Safari); echo "RG EXIT $?"
+chmod 755 "$T/locked"; rm -rf "$T"
+[run-evidence] predicted eta=<10s (3 local rg calls) | cost=0 (local)
+CASE known hit: chmod 000 folder
+rg: locked: Permission denied (os error 13)
+RG EXIT 2
+CASE close clean: open folder, no match
+RG EXIT 1
+CASE Safari (privacy-protected)
+rg: Safari: Operation not permitted (os error 1)
+RG EXIT 2
+[run-evidence] exit=0 elapsed=0s (predicted eta=<10s (3 local rg calls)) log=evidence/raw-logs/safari-rg-check-2026-12-20.log

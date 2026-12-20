@@ -1,0 +1,13 @@
+[run-evidence] 2026-12-12T15:15:35Z | python3 -I scripts/dev/b31_run.py check-prompt --shape whole
+[run-evidence] predicted eta=~3-15s (b31 check-prompt took 3s) | cost=0 (local, canned model, dummy key)
+CLI stderr chars=189
+PROMPT whole plain ['--setting-sources', ''] | cli exit 0 | requests 1 | holding 'A 0 is not absence' 0 | hook events 0 | tools ['Bash', 'Glob', 'Grep', 'Read'] | key ANTHROPIC_API_KEY
+CLI stderr chars=189
+PROMPT whole known hit (my settings) [] | cli exit 0 | requests 1 | holding 'A 0 is not absence' 1 | hook events 6 | tools ['Bash', 'Glob', 'Grep', 'Read'] | key ANTHROPIC_API_KEY
+HIT pass | my CLAUDE.md line must reach the model with my settings
+CLEAN pass | it must not reach the model in the plain run
+HOOK-HIT pass | a hook of mine must show with my settings
+HOOK-CLEAN pass | no hook may run in the plain run
+TOOLS pass | the plain run must have Grep
+KEY pass | the plain run must use ANTHROPIC_API_KEY
+[run-evidence] exit=0 elapsed=3s (predicted eta=~3-15s (b31 check-prompt took 3s)) log=evidence/raw-logs/whole-check-prompt-2026-12-12.log

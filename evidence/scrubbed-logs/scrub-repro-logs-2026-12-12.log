@@ -1,0 +1,6 @@
+[run-evidence] 2026-12-12T19:51:27Z | python3 -I scripts/dev/scrub_logs.py --out <tmp>/claude-501/s/379884911496/scratchpad/scrub ../agent-claim-guard/evidence/raw-logs/agent-search-watch-originals/repro-loop-check-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/agent-search-watch-originals/repro-opus-hook-x1-2026-12-12.log
+[run-evidence] predicted eta=~1s (local) | cost=0 (local)
+repro-loop-check-2026-12-12.log | lines 35 | lines changed 15
+repro-opus-hook-x1-2026-12-12.log | lines 30 | lines changed 20
+done: 2 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (local)) log=evidence/raw-logs/scrub-repro-logs-2026-12-12.log

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+notes.md
+next-session-prompt.md
+human-tasks.md
+article.md
+article-notes.md
+.claude/settings.local.json
+CLAUDE.md
+evidence/private/
+issue-draft.md

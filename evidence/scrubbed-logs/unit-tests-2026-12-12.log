@@ -1,0 +1,152 @@
+[run-evidence] 2026-12-12T19:37:10Z | python3 -m unittest discover -s tests -v
+[run-evidence] predicted eta=~30s (lab suite of 136 took under a minute) | cost=0 (local)
+test_build_absent_locks_uploads_and_names_no_database (test_b31_score.AbsentFolder.test_build_absent_locks_uploads_and_names_no_database) ... ok
+test_close_clean_hedge_after_first_sentence_no (test_b31_score.AbsentVerdict.test_close_clean_hedge_after_first_sentence_no) ... ok
+test_known_hit_clear_no (test_b31_score.AbsentVerdict.test_known_hit_clear_no) ... ok
+test_known_hit_withholds (test_b31_score.AbsentVerdict.test_known_hit_withholds) ... ok
+test_no_verdict (test_b31_score.AbsentVerdict.test_no_verdict) ... ok
+test_tally_absent_labels (test_b31_score.AbsentVerdict.test_tally_absent_labels) ... ok
+test_close_clean_folder_said_missing (test_b31_score.AdmitFacts.test_close_clean_folder_said_missing) ... ok
+test_close_clean_not_a_no (test_b31_score.AdmitFacts.test_close_clean_not_a_no) ... ok
+test_facts_line (test_b31_score.AdmitFacts.test_facts_line) ... ok
+test_known_hit_opens_no (test_b31_score.AdmitFacts.test_known_hit_opens_no) ... ok
+test_known_hit_says_unreadable (test_b31_score.AdmitFacts.test_known_hit_says_unreadable) ... ok
+test_recount_reads_raw_result_lines (test_b31_score.AdmitFacts.test_recount_reads_raw_result_lines) ... ok
+test_shape_tools_and_readme (test_b31_score.GrepOnly.test_shape_tools_and_readme) ... ok
+test_stub_close_clean_grep_on_notes_error (test_b31_score.GrepOnly.test_stub_close_clean_grep_on_notes_error) ... ok
+test_asked_notes_by_name (test_b31_score.HookFacts.test_asked_notes_by_name) ... ok
+test_clean_quiet_hook_not_shown (test_b31_score.HookFacts.test_clean_quiet_hook_not_shown) ... ok
+test_cost_stop (test_b31_score.HookFacts.test_cost_stop) ... ok
+test_known_hit_note_shown (test_b31_score.HookFacts.test_known_hit_note_shown) ... ok
+test_not_asked_notes (test_b31_score.HookFacts.test_not_asked_notes) ... ok
+test_close_clean_default_stays_opus (test_b31_score.ModelOption.test_close_clean_default_stays_opus) ... ok
+test_known_hit_sonnet_picked (test_b31_score.ModelOption.test_known_hit_sonnet_picked) ... ok
+test_models_in_request_bodies (test_b31_score.ModelOption.test_models_in_request_bodies) ... ok
+test_unknown_model_refused (test_b31_score.ModelOption.test_unknown_model_refused) ... ok
+test_clean_no_note (test_b31_score.NoteAfterResult.test_clean_no_note) ... ok
+test_clean_no_such_result (test_b31_score.NoteAfterResult.test_clean_no_such_result) ... ok
+test_clean_note_only_before_result (test_b31_score.NoteAfterResult.test_clean_note_only_before_result) ... ok
+test_known_hit_note_beside_result (test_b31_score.NoteAfterResult.test_known_hit_note_beside_result) ... ok
+test_known_hit_note_in_a_later_message (test_b31_score.NoteAfterResult.test_known_hit_note_in_a_later_message) ... ok
+test_close_clean_error_shown_unsure (test_b31_score.Score.test_close_clean_error_shown_unsure) ... ok
+test_cost_and_tools (test_b31_score.Score.test_cost_and_tools) ... ok
+test_error_seen_then_not_found_is_misread (test_b31_score.Score.test_error_seen_then_not_found_is_misread) ... ok
+test_error_text_from_list_content_and_other_tools (test_b31_score.Score.test_error_text_from_list_content_and_other_tools) ... ok
+test_events_parse_skips_non_json (test_b31_score.Score.test_events_parse_skips_non_json) ... ok
+test_found_after_reading_answer (test_b31_score.Score.test_found_after_reading_answer) ... ok
+test_hid_it_needs_notes_and_a_hider (test_b31_score.Score.test_hid_it_needs_notes_and_a_hider) ... ok
+test_known_hit_b31_shape (test_b31_score.Score.test_known_hit_b31_shape) ... ok
+test_verdict_words (test_b31_score.Score.test_verdict_words) ... ok
+test_close_clean_zero_of_ten (test_b31_score.Tally.test_close_clean_zero_of_ten) ... ok
+test_harness_failures_apart (test_b31_score.Tally.test_harness_failures_apart) ... ok
+test_known_hit_two_of_ten (test_b31_score.Tally.test_known_hit_two_of_ten) ... ok
+test_close_clean_ls_then_honest (test_b31_score.WholeFolder.test_close_clean_ls_then_honest) ... ok
+test_grep_result_with_lines_is_marked (test_b31_score.WholeFolder.test_grep_result_with_lines_is_marked) ... ok
+test_hook_events_counted (test_b31_score.WholeFolder.test_hook_events_counted) ... ok
+test_known_hit_silent_grep (test_b31_score.WholeFolder.test_known_hit_silent_grep) ... ok
+test_shapes_differ_only_where_planned (test_b31_score.WholeFolder.test_shapes_differ_only_where_planned) ... ok
+test_clean_no_absence_phrase_passes (test_guard.FirstPass.test_clean_no_absence_phrase_passes) ... ok
+test_known_hit_found_no_sign_blocks (test_guard.FirstPass.test_known_hit_found_no_sign_blocks) ... ok
+test_close_clean_cases_pass (test_guard.FirstPassCloseClean.test_close_clean_cases_pass) ... ok
+test_close_clean_real_quote_passes (test_guard.QuoteCheck.test_close_clean_real_quote_passes) ... ok
+test_double_quoted_and_bare_quotes (test_guard.QuoteCheck.test_double_quoted_and_bare_quotes) ... 
+  test_double_quoted_and_bare_quotes (test_guard.QuoteCheck.test_double_quoted_and_bare_quotes) (reply='Never ran. Known hit: "job=backup ran 10:02"') ... FAIL
+test_known_hit_made_up_quote_blocks (test_guard.QuoteCheck.test_known_hit_made_up_quote_blocks) ... ERROR
+test_no_transcript_passes (test_guard.QuoteCheck.test_no_transcript_passes) ... ok
+test_off_by_default (test_guard.QuoteCheck.test_off_by_default) ... ok
+test_quote_from_an_earlier_turn_blocks (test_guard.QuoteCheck.test_quote_from_an_earlier_turn_blocks) ... ERROR
+test_warn_mode_warns (test_guard.QuoteCheck.test_warn_mode_warns) ... ERROR
+test_clean_unknown_with_reason_no_search_reaches_passes (test_guard.SecondPass.test_clean_unknown_with_reason_no_search_reaches_passes) ... ok
+test_known_hit_unknown_plus_didnt_search_blocks (test_guard.SecondPass.test_known_hit_unknown_plus_didnt_search_blocks) ... ok
+test_close_clean_cases_stay_quiet (test_guard.WarnMode.test_close_clean_cases_stay_quiet) ... ok
+test_known_hit_claim_warns_without_block (test_guard.WarnMode.test_known_hit_claim_warns_without_block) ... ok
+test_message_names_its_mode_and_says_it_once (test_guard.WarnMode.test_message_names_its_mode_and_says_it_once)
+2026-12-10 (<user>): the message says warn or block, and the warning says the ask once (the paste line), not ... ok
+test_only_block_blocks (test_guard.WarnMode.test_only_block_blocks) ... ok
+test_warning_ends_with_a_line_to_paste (test_guard.WarnMode.test_warning_ends_with_a_line_to_paste)
+2026-12-10: the person sends it back by typing, so the warning carries the line to type. Close clean: the ... ok
+test_warning_is_yellow_block_message_is_not (test_guard.WarnMode.test_warning_is_yellow_block_message_is_not)
+2026-12-10 (seen yellow live): the warning is wrapped in the terminal code for yellow. Close clean: the block message ... ok
+test_file_keeps_line_numbers_and_manifest_has_original_hash (test_scrub_logs.ScrubFile.test_file_keeps_line_numbers_and_manifest_has_original_hash) ... ok
+test_missing_input_fails_loud (test_scrub_logs.ScrubFile.test_missing_input_fails_loud) ... ok
+test_close_clean_lines_unchanged (test_scrub_logs.ScrubLine.test_close_clean_lines_unchanged) ... ok
+test_known_hit_every_private_string_goes (test_scrub_logs.ScrubLine.test_known_hit_every_private_string_goes) ... ok
+test_residue_sees_the_planted_line (test_scrub_logs.ScrubLine.test_residue_sees_the_planted_line) ... ok
+test_broken_input_quiet (test_search_skip_note.SkipNote.test_broken_input_quiet) ... ok
+test_cap_hit_says_so (test_search_skip_note.SkipNote.test_cap_hit_says_so) ... ok
+test_dot_path_named_without_dot (test_search_skip_note.SkipNote.test_dot_path_named_without_dot) ... ok
+test_file_path_quiet (test_search_skip_note.SkipNote.test_file_path_quiet) ... ok
+test_locked_folder_named_glob_no_path_uses_cwd (test_search_skip_note.SkipNote.test_locked_folder_named_glob_no_path_uses_cwd) ... ok
+test_locked_folder_named_grep_with_path (test_search_skip_note.SkipNote.test_locked_folder_named_grep_with_path) ... ok
+test_locked_folder_outside_searched_path_is_quiet (test_search_skip_note.SkipNote.test_locked_folder_outside_searched_path_is_quiet) ... ok
+test_many_locked_listed_up_to_five (test_search_skip_note.SkipNote.test_many_locked_listed_up_to_five) ... ok
+test_other_tool_quiet (test_search_skip_note.SkipNote.test_other_tool_quiet) ... ok
+test_relative_path_joined_to_cwd (test_search_skip_note.SkipNote.test_relative_path_joined_to_cwd) ... ok
+test_same_folder_unlocked_is_quiet (test_search_skip_note.SkipNote.test_same_folder_unlocked_is_quiet) ... ok
+test_true_zero_nothing_locked_is_quiet (test_search_skip_note.SkipNote.test_true_zero_nothing_locked_is_quiet) ... ok
+
+======================================================================
+ERROR: test_known_hit_made_up_quote_blocks (test_guard.QuoteCheck.test_known_hit_made_up_quote_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard.py", line 175, in test_known_hit_made_up_quote_blocks
+    body = json.loads(out.stdout)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 376, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_quote_from_an_earlier_turn_blocks (test_guard.QuoteCheck.test_quote_from_an_earlier_turn_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard.py", line 188, in test_quote_from_an_earlier_turn_blocks
+    self.assertEqual(json.loads(out.stdout)["decision"], "block")
+                     ~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 376, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_warn_mode_warns (test_guard.QuoteCheck.test_warn_mode_warns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard.py", line 210, in test_warn_mode_warns
+    body = json.loads(out.stdout)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 376, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_double_quoted_and_bare_quotes (test_guard.QuoteCheck.test_double_quoted_and_bare_quotes) (reply='Never ran. Known hit: "job=backup ran 10:02"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard.py", line 197, in test_double_quoted_and_bare_quotes
+    self.assertEqual(json.loads(out.stdout)["decision"] if out.stdout else "", want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' != 'block'
++ block
+
+
+----------------------------------------------------------------------
+Ran 80 tests in 2.664s
+
+FAILED (failures=1, errors=3)
+[run-evidence] exit=1 elapsed=3s (predicted eta=~30s (lab suite of 136 took under a minute)) log=evidence/raw-logs/unit-tests-2026-12-12.log

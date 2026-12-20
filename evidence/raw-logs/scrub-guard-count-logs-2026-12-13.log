@@ -1,0 +1,6 @@
+[run-evidence] 2026-12-13T15:41:50Z | python3 -I scripts/dev/scrub_logs.py --out evidence/private/scrub-2026-12-13-gfc evidence/raw-logs/guard-fixed-count-2026-12-13.log evidence/raw-logs/guard-fixed-count-2026-12-13-r2.log
+[run-evidence] predicted eta=~1s (scrub runs: 1s) | cost=0 (local)
+guard-fixed-count-2026-12-13.log | lines 25 | lines changed 2
+guard-fixed-count-2026-12-13-r2.log | lines 10 | lines changed 1
+done: 2 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (scrub runs: 1s)) log=evidence/raw-logs/scrub-guard-count-logs-2026-12-13.log

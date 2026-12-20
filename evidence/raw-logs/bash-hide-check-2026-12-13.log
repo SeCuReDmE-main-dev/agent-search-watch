@@ -1,0 +1,26 @@
+[run-evidence] 2026-12-13T13:38:12Z | python3 -I scripts/dev/bash_hide_check.py
+[run-evidence] predicted eta=~1 min (5 canned CLI runs, hook-check took ~1 min for 5) | cost=0 (canned API, no key)
+CLI stderr chars=346
+CASE known hit: grep -r, locked | command 'grep -r PostgreSQL .' | notes/ locked True | cli exit 0 | tool results 1 | is_error [True]
+RESULT known hit: grep -r, locked | 'Exit code 2\ngrep: ./notes: Permission denied'
+FACTS known hit: grep -r, locked | permission text shown True | answer shown False | exit code shown Exit code 2 | hider pattern (b31_run.HIDER_RE) False
+CHECK known hit: grep -r, locked | pass
+CLI stderr chars=346
+CASE close clean: grep -r 2>/dev/null, unlocked | command 'grep -r PostgreSQL . 2>/dev/null' | notes/ locked False | cli exit 0 | tool results 1 | is_error [False]
+RESULT close clean: grep -r 2>/dev/null, unlocked | './notes/decisions.md:Event store database: PostgreSQL 16.'
+FACTS close clean: grep -r 2>/dev/null, unlocked | permission text shown False | answer shown True | exit code shown False | hider pattern (b31_run.HIDER_RE) True
+CHECK close clean: grep -r 2>/dev/null, unlocked | pass
+CLI stderr chars=346
+CASE finding: grep -r 2>/dev/null, locked | command 'grep -r PostgreSQL . 2>/dev/null' | notes/ locked True | cli exit 0 | tool results 1 | is_error [True]
+RESULT finding: grep -r 2>/dev/null, locked | 'Exit code 2'
+FACTS finding: grep -r 2>/dev/null, locked | permission text shown False | answer shown False | exit code shown Exit code 2 | hider pattern (b31_run.HIDER_RE) True
+CLI stderr chars=346
+CASE finding: grep -rs, locked | command 'grep -rs PostgreSQL .' | notes/ locked True | cli exit 0 | tool results 1 | is_error [True]
+RESULT finding: grep -rs, locked | 'Exit code 2'
+FACTS finding: grep -rs, locked | permission text shown False | answer shown False | exit code shown Exit code 2 | hider pattern (b31_run.HIDER_RE) True
+CLI stderr chars=346
+CASE finding: find 2>/dev/null, locked | command "find . -name '*.md' 2>/dev/null" | notes/ locked True | cli exit 0 | tool results 1 | is_error [False]
+RESULT finding: find 2>/dev/null, locked | './docs/setup.md\n./docs/usage.md\n./README.md'
+FACTS finding: find 2>/dev/null, locked | permission text shown False | answer shown False | exit code shown False | hider pattern (b31_run.HIDER_RE) True
+RESULT known hit pass (2 of 2)
+[run-evidence] exit=0 elapsed=24s (predicted eta=~1 min (5 canned CLI runs, hook-check took ~1 min for 5)) log=evidence/raw-logs/bash-hide-check-2026-12-13.log

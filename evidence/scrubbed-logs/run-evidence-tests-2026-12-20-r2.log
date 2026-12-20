@@ -1,0 +1,31 @@
+[run-evidence] 2026-12-20T15:26:18Z | python3 -m unittest tests.test_run_evidence -v
+[run-evidence] predicted eta=<10s (r1: 0s) | cost=0 (local)
+test_header_and_footer_show_home_and_temp_paths_short (tests.test_run_evidence.CleanAtTheSource.test_header_and_footer_show_home_and_temp_paths_short) ... ok
+test_close_clean_plain_paths_and_words_stay_quiet (tests.test_run_evidence.PrivacyLine.test_close_clean_plain_paths_and_words_stay_quiet) ... ok
+test_known_hit_home_path_printed_by_the_command_is_counted_and_kept (tests.test_run_evidence.PrivacyLine.test_known_hit_home_path_printed_by_the_command_is_counted_and_kept) ... FAIL
+test_known_hit_temp_folder_and_api_id (tests.test_run_evidence.PrivacyLine.test_known_hit_temp_folder_and_api_id) ... FAIL
+
+======================================================================
+FAIL: test_known_hit_home_path_printed_by_the_command_is_counted_and_kept (tests.test_run_evidence.PrivacyLine.test_known_hit_home_path_printed_by_the_command_is_counted_and_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_evidence.py", line 26, in test_known_hit_home_path_printed_by_the_command_is_counted_and_kept
+    self.assertIn("[run-evidence] privacy: 1 line with a private string (first :3)", log.splitlines()[-1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '[run-evidence] privacy: 1 line with a private string (first :3)' not found in '[run-evidence] privacy: 2 lines with a private string (first :1)'
+
+======================================================================
+FAIL: test_known_hit_temp_folder_and_api_id (tests.test_run_evidence.PrivacyLine.test_known_hit_temp_folder_and_api_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_evidence.py", line 31, in test_known_hit_temp_folder_and_api_id
+    self.assertIn("privacy: 2 lines with a private string (first :3)", log.splitlines()[-1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'privacy: 2 lines with a private string (first :3)' not found in '[run-evidence] privacy: 3 lines with a private string (first :2)'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.204s
+
+FAILED (failures=2)
+[run-evidence] exit=1 elapsed=1s (predicted eta=<10s (r1: 0s)) log=evidence/raw-logs/run-evidence-tests-2026-12-20-r2.log
+[run-evidence] privacy: 2 lines with a private string (first :12)

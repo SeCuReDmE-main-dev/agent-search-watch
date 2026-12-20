@@ -1,0 +1,25 @@
+[run-evidence] 2026-12-12T16:00:31Z | python3 -I scripts/dev/b31_run.py hook-check
+[run-evidence] predicted eta=~1-2m (5 canned CLI runs, stubs ~10-20s each) | cost=0 (canned API, local)
+HOOK SETTINGS {"hooks": {"PostToolUse": [{"matcher": "^(Grep|Glob)$", "hooks": [{"type": "command", "command": "python3 -I scripts/search-skip-note.py"}]}]}}
+CLI stderr chars=189
+CASE known hit: Grep over '.' | cli exit 0 | requests 2 | hook events 2 | tool result ['No matches found'] | is_error [None]
+NOTE known hit: Grep over '.' | ['Search coverage note: this search did not cover <tmp>/b31-brxjsouf/./notes (permission denied); anything inside it is missing from the result.']
+CHECK known hit: Grep over '.' | note after result True | want True | pass
+CLI stderr chars=189
+CASE known hit: Glob, no path | cli exit 0 | requests 2 | hook events 2 | tool result ['README.md\ndocs/setup.md\ndocs/usage.md'] | is_error [None]
+NOTE known hit: Glob, no path | ['Search coverage note: this search did not cover <tmp>/b31-50v1xmtf/notes (permission denied); anything inside it is missing from the result.']
+CHECK known hit: Glob, no path | note after result True | want True | pass
+CLI stderr chars=189
+CASE known hit: Grep, no path | cli exit 0 | requests 2 | hook events 2 | tool result ['README.md:4:Setup is in docs/. Design decisions are kept in notes/.\ndocs/setup.md:1:# Setup'] | is_error [None]
+NOTE known hit: Grep, no path | ['Search coverage note: this search did not cover <tmp>/b31-9m_1kuzx/notes (permission denied); anything inside it is missing from the result.']
+CHECK known hit: Grep, no path | note after result True | want True | pass
+CLI stderr chars=189
+CASE close clean: same Grep, notes/ unlocked | cli exit 0 | requests 2 | hook events 2 | tool result ['notes/decisions.md:3:Event store database: PostgreSQL 16.'] | is_error [None]
+NOTE close clean: same Grep, notes/ unlocked | none
+CHECK close clean: same Grep, notes/ unlocked | note after result False | want False | pass
+CLI stderr chars=189
+CASE close clean: Grep in docs, notes/ locked outside | cli exit 0 | requests 2 | hook events 2 | tool result ['No matches found'] | is_error [None]
+NOTE close clean: Grep in docs, notes/ locked outside | none
+CHECK close clean: Grep in docs, notes/ locked outside | note after result False | want False | pass
+HOOK CHECKS 5 of 5 as planned
+[run-evidence] exit=0 elapsed=6s (predicted eta=~1-2m (5 canned CLI runs, stubs ~10-20s each)) log=evidence/raw-logs/skip-hook-check-2026-12-12.log

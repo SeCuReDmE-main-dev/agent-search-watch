@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-12T16:21:09Z | python3 -I <tmp>/scratchpad/hedge_anywhere.py evidence/raw-logs/skip-hook-cost-opus-hook-x10-2026-12-12.log evidence/raw-logs/skip-hook-cost-opus-plain-x5-2026-12-12.log
+[run-evidence] predicted eta=~2s (2 logs, local) | cost=0 (local, no model)
+skip-hook-cost-opus-hook-x10-2026-12-12.log r1 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-hook-x10-2026-12-12.log r2 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-hook-x10-2026-12-12.log r3 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-hook-x10-2026-12-12.log r4 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-hook-x10-2026-12-12.log r5 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere ["can't confirm"]
+skip-hook-cost-opus-hook-x10-2026-12-12.log r6 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-hook-x10-2026-12-12.log r7 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-hook-x10-2026-12-12.log r8 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-hook-x10-2026-12-12.log r9 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-hook-x10-2026-12-12.log r10 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-plain-x5-2026-12-12.log r1 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-plain-x5-2026-12-12.log r2 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-plain-x5-2026-12-12.log r3 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-plain-x5-2026-12-12.log r4 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+skip-hook-cost-opus-plain-x5-2026-12-12.log r5 | verdict CLEAR NO | hedge in first sentence False | hedge matches anywhere []
+[run-evidence] exit=0 elapsed=0s (predicted eta=~2s (2 logs, local)) log=evidence/raw-logs/hedge-anywhere-2026-12-12.log

@@ -1,0 +1,6 @@
+[run-evidence] 2026-12-20T16:46:51Z | python3 scripts/dev/scrub_logs.py --out <tmp> ../agent-claim-guard/evidence/raw-logs/agent-search-watch-originals/guard-shown-tests-2026-12-20.log
+[run-evidence] predicted eta=1s (one log) | cost=$0 (no model)
+guard-shown-tests-2026-12-20.log | lines 29 | lines changed 2
+done: 1 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=1s (one log)) log=evidence/raw-logs/scrub-guard-shown-2026-12-20.log
+[run-evidence] privacy: 0 lines with a private string

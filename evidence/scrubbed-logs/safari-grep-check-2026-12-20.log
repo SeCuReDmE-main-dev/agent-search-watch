@@ -1,0 +1,41 @@
+[run-evidence] 2026-12-20T15:11:56Z | python3 -I scripts/dev/safari_grep_check.py
+[run-evidence] predicted eta=~1m (glob-rg-check: 3 canned CLI runs) | cost=0 (canned API)
+CLI 2.1.353 (Claude Code) | real ripgrep = the CLI binary run as rg
+CLI stderr chars=189
+CASE known hit: Grep, notes/ locked | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --hidden <tmp>/b31-7tqicyfu
+  RG EXIT 2
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n zq7XkW9nomatch .
+  RG EXIT 2
+  RG STDERR rg: <tmp>/b31-7tqicyfu/notes: Permission denied (os error 13)
+  RG STDERR rg: ./notes: Permission denied (os error 13)
+  TOOL RESULT ["No matches found"] | is_error [None]
+CHECK known hit: Grep, notes/ locked | rg search calls 3 | exits ['0', '2', '1', '2'] | stderr lines 2 | want: rg called and printed Permission denied | pass
+CLI stderr chars=189
+CASE close clean: Grep, notes/ unlocked | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --files --hidden <tmp>/b31-r8ubp3h5
+  RG EXIT 0
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n zq7XkW9nomatch .
+  RG EXIT 1
+  TOOL RESULT ["No matches found"] | is_error [None]
+CHECK close clean: Grep, notes/ unlocked | rg search calls 3 | exits ['0', '1', '0', '1'] | stderr lines 0 | want: rg called, no stderr | pass
+CLI stderr chars=189
+CASE Safari: Grep on ~/Library/Safari | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --files --hidden <tmp>/b31-q22_ge__
+  RG EXIT 0
+  TOOL RESULT ["Refusing to search ~/Library/Safari: it could not be opened (EPERM) \u2014 it is unreadable, or is being replaced concurrently."] | is_error [True]
+CHECK Safari: Grep on ~/Library/Safari | rg search calls 2 | exits ['0', '1', '0'] | stderr lines 0 | want: rg called (what it printed and what the tool returned is the finding) | pass
+SAFARI GREP CHECKS 3 of 3 as planned
+[run-evidence] exit=0 elapsed=5s (predicted eta=~1m (glob-rg-check: 3 canned CLI runs)) log=evidence/raw-logs/safari-grep-check-2026-12-20.log

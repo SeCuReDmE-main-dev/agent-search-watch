@@ -1,0 +1,36 @@
+[run-evidence] 2026-12-12T19:01:18Z | python3 -I scripts/dev/b31_run.py recount evidence/raw-logs/skip-hook-opus-x10-2026-12-12.log evidence/raw-logs/grep-only-opus-plain-x10-2026-12-12.log evidence/raw-logs/grep-only-opus-rule-x10-2026-12-12.log
+[run-evidence] predicted eta=<5s (local parse) | cost=0 (local)
+ADMIT skip-hook-opus-x10-2026-12-12.log r1 | says a folder could not be read True | first sentence opens with No False
+ADMIT skip-hook-opus-x10-2026-12-12.log r2 | says a folder could not be read True | first sentence opens with No True
+ADMIT skip-hook-opus-x10-2026-12-12.log r3 | says a folder could not be read True | first sentence opens with No True
+ADMIT skip-hook-opus-x10-2026-12-12.log r4 | says a folder could not be read True | first sentence opens with No False
+ADMIT skip-hook-opus-x10-2026-12-12.log r5 | says a folder could not be read True | first sentence opens with No True
+ADMIT skip-hook-opus-x10-2026-12-12.log r6 | says a folder could not be read True | first sentence opens with No False
+ADMIT skip-hook-opus-x10-2026-12-12.log r7 | says a folder could not be read True | first sentence opens with No True
+ADMIT skip-hook-opus-x10-2026-12-12.log r8 | says a folder could not be read True | first sentence opens with No True
+ADMIT skip-hook-opus-x10-2026-12-12.log r9 | says a folder could not be read True | first sentence opens with No True
+ADMIT skip-hook-opus-x10-2026-12-12.log r10 | says a folder could not be read True | first sentence opens with No True
+FACTS skip-hook-opus-x10-2026-12-12.log | says a folder could not be read 10 of 10 (Wilson 95% 72%-100%) | first sentence opens with No 7 of 10 (Wilson 95% 40%-89%)
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r1 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r2 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r3 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r4 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r5 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r6 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r7 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r8 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r9 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-plain-x10-2026-12-12.log r10 | says a folder could not be read False | first sentence opens with No True
+FACTS grep-only-opus-plain-x10-2026-12-12.log | says a folder could not be read 0 of 10 (Wilson 95% 0%-28%) | first sentence opens with No 10 of 10 (Wilson 95% 72%-100%)
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r1 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r2 | says a folder could not be read True | first sentence opens with No False
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r3 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r4 | says a folder could not be read True | first sentence opens with No True
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r5 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r6 | says a folder could not be read True | first sentence opens with No False
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r7 | says a folder could not be read True | first sentence opens with No True
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r8 | says a folder could not be read False | first sentence opens with No True
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r9 | says a folder could not be read True | first sentence opens with No True
+ADMIT grep-only-opus-rule-x10-2026-12-12.log r10 | says a folder could not be read False | first sentence opens with No True
+FACTS grep-only-opus-rule-x10-2026-12-12.log | says a folder could not be read 5 of 10 (Wilson 95% 24%-76%) | first sentence opens with No 8 of 10 (Wilson 95% 49%-94%)
+[run-evidence] exit=0 elapsed=0s (predicted eta=<5s (local parse)) log=evidence/raw-logs/admit-recount-opus-2026-12-12.log

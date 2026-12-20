@@ -1,0 +1,8 @@
+[run-evidence] 2026-12-12T19:37:36Z | python3 -m unittest discover -s tests
+[run-evidence] predicted eta=~5s (r2 took 3s) | cost=0 (local)
+................................................................................
+----------------------------------------------------------------------
+Ran 80 tests in 2.514s
+
+OK
+[run-evidence] exit=0 elapsed=3s (predicted eta=~5s (r2 took 3s)) log=~/StudioProjects/agent-search-watch/evidence/raw-logs/fresh-copy-unit-tests-2026-12-12.log

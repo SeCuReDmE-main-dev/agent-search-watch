@@ -1,0 +1,6 @@
+[run-evidence] 2026-12-13T13:58:42Z | python3 -I scripts/dev/scrub_logs.py --out evidence/.scrub3b-tmp evidence/raw-logs/bash-hide-loop-check-2026-12-13-r1_hiding-grep.log evidence/raw-logs/bash-hide-loop-check-2026-12-13-r2_careful.log
+[run-evidence] predicted eta=~1s (r2: 0s) | cost=0 (local)
+bash-hide-loop-check-2026-12-13-r1_hiding-grep.log | lines 8 | lines changed 1
+bash-hide-loop-check-2026-12-13-r2_careful.log | lines 8 | lines changed 1
+done: 2 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (r2: 0s)) log=evidence/raw-logs/scrub-3b-logs-2026-12-13-r3.log

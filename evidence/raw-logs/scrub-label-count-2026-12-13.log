@@ -1,0 +1,5 @@
+[run-evidence] 2026-12-13T15:27:38Z | python3 -I scripts/dev/scrub_logs.py --out evidence/private/scrub-2026-12-13-label ../agent-claim-guard/evidence/raw-logs/label-count-2026-11-29-r3.log
+[run-evidence] predicted eta=~1s (scrub runs: 1s) | cost=0 (local)
+label-count-2026-11-29-r3.log | lines 27 | lines changed 0
+done: 1 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (scrub runs: 1s)) log=evidence/raw-logs/scrub-label-count-2026-12-13.log

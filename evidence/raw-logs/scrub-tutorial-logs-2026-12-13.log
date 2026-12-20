@@ -1,0 +1,5 @@
+[run-evidence] 2026-12-13T16:50:29Z | python3 -I scripts/dev/scrub_logs.py --out evidence/private/scrub-2026-12-13-s5 evidence/raw-logs/tutorial-step4-paid-opus-hook-x1-2026-12-13.log
+[run-evidence] predicted eta=~1s (scrub-report-logs r4) | cost=0 (no model)
+tutorial-step4-paid-opus-hook-x1-2026-12-13.log | lines 31 | lines changed 20
+done: 1 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (scrub-report-logs r4)) log=evidence/raw-logs/scrub-tutorial-logs-2026-12-13.log

@@ -1,0 +1,8 @@
+[run-evidence] 2026-12-13T16:09:09Z | bash -c cd evidence/private/tutorial-copy-2026-12-13 && python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~30s (fresh-copy-unit-tests) | cost=0 (no model)
+...............................................................................................................
+----------------------------------------------------------------------
+Ran 111 tests in 2.797s
+
+OK
+[run-evidence] exit=0 elapsed=3s (predicted eta=~30s (fresh-copy-unit-tests)) log=evidence/raw-logs/tutorial-step3-unit-tests-2026-12-13.log

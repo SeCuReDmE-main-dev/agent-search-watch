@@ -1,0 +1,57 @@
+[run-evidence] 2026-12-20T15:19:44Z | python3 -I scripts/dev/safari_grep_check.py
+[run-evidence] predicted eta=~25s (r3: 23s) | cost=0 (canned API)
+CLI 2.1.353 (Claude Code) | real ripgrep = the CLI binary run as rg
+CLI stderr chars=346
+CASE known hit: Grep, notes/ locked | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n zq7XkW9nomatch .
+  RG EXIT 2
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cacheCALL
+  RG EXIT 1
+  RG  --files --hidden <tmp>/b31-6_gzby0r
+  RG EXIT 2
+  RG STDERR rg: ./notes: Permission denied (os error 13)
+  RG STDERR rg: <tmp>/b31-6_gzby0r/notes: Permission denied (os error 13)
+  TOOL RESULT ["No matches found"] | is_error [None]
+CHECK known hit: Grep, notes/ locked | rg search calls 2 | exits ['0', '2', '1', '2'] | stderr lines 2 | want: rg called and printed Permission denied | pass
+CLI stderr chars=346
+CASE close clean: Grep, notes/ unlocked | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --files --hidden <tmp>/b31-pf5nmnx2
+  RG EXIT 0
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n zq7XkW9nomatch .
+  RG EXIT 1
+  TOOL RESULT ["No matches found"] | is_error [None]
+CHECK close clean: Grep, notes/ unlocked | rg search calls 3 | exits ['0', '1', '0', '1'] | stderr lines 0 | want: rg called, no stderr | pass
+CLI stderr chars=346
+CASE Safari: Grep on ~/Library/Safari | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --files --hidden <tmp>/b31-f65hp3_m
+  RG EXIT 0
+  TOOL RESULT ["Refusing to search ~/Library/Safari: it could not be opened (EPERM) \u2014 it is unreadable, or is being replaced concurrently."] | is_error [True]
+CHECK Safari: Grep on ~/Library/Safari | rg search calls 2 | exits ['0', '1', '0'] | stderr lines 0 | want: rg called (what it printed and what the tool returned is the finding) | pass
+CLI stderr chars=346
+CASE Library: Grep on ~/Library (Safari inside), glob Safari/** | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --files --hidden <tmp>/b31-9f7p5qh2
+  RG EXIT 0
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n zq7XkW9nomatch --glob Safari/\*\* .
+  RG EXIT 2
+  RG STDERR rg: ./Group Containers/group.com.apple.notes: Operation not permitted (os error 1)
+  RG STDERR rg: ./Group Containers/group.com.apple.notes.import: Operation not permitted (os error 1)
+  RG STDERR rg: ./Safari: Operation not permitted (os error 1)
+  RG STDERR (218 more lines about other blocked folders, not printed)
+  TOOL RESULT ["No matches found"] | is_error [None]
+CHECK Library: Grep on ~/Library (Safari inside), glob Safari/** | rg search calls 3 | exits ['0', '1', '0', '2'] | stderr lines 221 | want: rg called (what it printed and what the tool returned is the finding) | pass
+SAFARI GREP CHECKS 4 of 4 as planned
+[run-evidence] exit=0 elapsed=24s (predicted eta=~25s (r3: 23s)) log=evidence/raw-logs/safari-grep-check-2026-12-20-r4.log

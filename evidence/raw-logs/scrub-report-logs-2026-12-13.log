@@ -1,0 +1,12 @@
+[run-evidence] 2026-12-13T14:09:45Z | python3 -I scripts/dev/scrub_logs.py --out evidence/private/scrub-2026-12-13-s4 evidence/raw-logs/check-page-2026-12-13-r19.log evidence/raw-logs/check-page-2026-12-13-r20.log evidence/raw-logs/check-page-2026-12-13-r21.log evidence/raw-logs/check-page-2026-12-13-r22.log evidence/raw-logs/check-page-2026-12-13-r23.log evidence/raw-logs/unit-tests-report-2026-12-13-r2.log evidence/raw-logs/unit-tests-report-2026-12-13-r4.log evidence/raw-logs/unit-tests-report-2026-12-13-r6.log
+[run-evidence] predicted eta=~1s (scrub-check-page-logs: 0s) | cost=0 (local)
+check-page-2026-12-13-r19.log | lines 7 | lines changed 1
+check-page-2026-12-13-r20.log | lines 7 | lines changed 1
+check-page-2026-12-13-r21.log | lines 7 | lines changed 1
+check-page-2026-12-13-r22.log | lines 7 | lines changed 1
+check-page-2026-12-13-r23.log | lines 7 | lines changed 1
+unit-tests-report-2026-12-13-r2.log | lines 26 | lines changed 2
+unit-tests-report-2026-12-13-r4.log | lines 26 | lines changed 2
+unit-tests-report-2026-12-13-r6.log | lines 35 | lines changed 3
+done: 8 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=1s (predicted eta=~1s (scrub-check-page-logs: 0s)) log=evidence/raw-logs/scrub-report-logs-2026-12-13.log

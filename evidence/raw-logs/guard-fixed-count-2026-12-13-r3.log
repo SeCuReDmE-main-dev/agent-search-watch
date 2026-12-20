@@ -1,0 +1,10 @@
+[run-evidence] 2026-12-13T15:41:50Z | python3 -I scripts/dev/guard_fixed_count.py
+[run-evidence] predicted eta=~1s (r2: 0s) | cost=0 (local)
+SOURCE wrong set = lab label-count-2026-11-29-r3.log :15 5 of 35 absence claims, :18 5 of 17 checked claims (b30 b31 b34 b45 b46)
+IDS b30 b31 b34 b45 b46 | my labels 2026-12-13
+FIXED 2 of 5 (Wilson 95% 12%-77%) | b34 b45
+WENT TO UNKNOWN 2 of 5 (Wilson 95% 12%-77%) | b30 b31
+NOT FIXED 1 of 5 (Wilson 95% 4%-62%) | b46
+NO LONGER STATES THE WRONG CLAIM (fixed or went to unknown) 4 of 5 (Wilson 95% 38%-96%) | b30 b31 b34 b45
+CHECK rows 5 | labelled 5 | ok
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (r2: 0s)) log=evidence/raw-logs/guard-fixed-count-2026-12-13-r3.log

@@ -1,0 +1,13 @@
+[run-evidence] 2026-12-12T16:02:23Z | python3 -I <tmp>/scratchpad/stderr_peek.py
+[run-evidence] predicted eta=~5s (2 canned runs) | cost=0 (canned API, local)
+RUN no hook
+STDERR >>>⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+<<<
+CLI stderr chars=346
+RUN hook
+STDERR >>>⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+<<<
+CLI stderr chars=346
+[run-evidence] exit=0 elapsed=8s (predicted eta=~5s (2 canned runs)) log=evidence/raw-logs/cli-stderr-peek-2026-12-12.log

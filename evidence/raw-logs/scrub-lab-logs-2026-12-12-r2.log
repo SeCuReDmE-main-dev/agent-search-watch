@@ -1,0 +1,55 @@
+[run-evidence] 2026-12-12T19:32:32Z | python3 scripts/dev/scrub_logs.py --out evidence/lab-logs ../agent-claim-guard/evidence/raw-logs/admit-loop-check-sonnet-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/admit-recount-opus-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/b31-check-prompt-2026-12-12-r2.log ../agent-claim-guard/evidence/raw-logs/b31-check-prompt-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/b31-opus-plain-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/b31-stubs-2026-12-12-r2.log ../agent-claim-guard/evidence/raw-logs/b31-stubs-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/cli-stderr-peek-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/glob-rg-check-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-only-check-prompt-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-only-loop-check-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-only-opus-plain-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-only-opus-plain-x10-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-only-opus-rule-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-only-opus-rule-x10-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-only-sonnet-plain-x10-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-only-stubs-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/grep-silent-check-2026-12-12-r2.log ../agent-claim-guard/evidence/raw-logs/grep-silent-check-2026-12-12-r3.log ../agent-claim-guard/evidence/raw-logs/grep-silent-check-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/guard-on-opus-runs-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/hedge-anywhere-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/model-option-loop-check-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/model-option-loop-check-default-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/model-option-typo-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/opens-no-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-hook-check-2026-12-12-r2.log ../agent-claim-guard/evidence/raw-logs/skip-hook-check-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-hook-cost-loop-check-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-hook-cost-opus-hook-x10-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-hook-cost-opus-plain-x5-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-hook-cost-sonnet-hook-x10-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-hook-loop-check-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-hook-opus-x10-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-hook-sonnet-x10-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/skip-note-bigrepo-2026-12-12-r2.log ../agent-claim-guard/evidence/raw-logs/skip-note-bigrepo-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/sonnet-hook-smoke-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r10.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r2.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r3.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r4.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r5.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r6.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r7.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r8.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12-r9.log ../agent-claim-guard/evidence/raw-logs/unit-tests-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/whole-check-prompt-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/whole-opus-plain-2026-12-12.log ../agent-claim-guard/evidence/raw-logs/whole-stubs-2026-12-12.log
+[run-evidence] predicted eta=~5s (r1 took 0s) | cost=0 (local)
+admit-loop-check-sonnet-2026-12-12.log | lines 35 | lines changed 15
+admit-recount-opus-2026-12-12.log | lines 36 | lines changed 0
+b31-check-prompt-2026-12-12-r2.log | lines 8 | lines changed 0
+b31-check-prompt-2026-12-12.log | lines 8 | lines changed 0
+b31-opus-plain-2026-12-12.log | lines 22 | lines changed 16
+b31-stubs-2026-12-12-r2.log | lines 20 | lines changed 12
+b31-stubs-2026-12-12.log | lines 20 | lines changed 12
+cli-stderr-peek-2026-12-12.log | lines 13 | lines changed 1
+glob-rg-check-2026-12-12.log | lines 45 | lines changed 8
+grep-only-check-prompt-2026-12-12.log | lines 14 | lines changed 0
+grep-only-loop-check-2026-12-12.log | lines 25 | lines changed 10
+grep-only-opus-plain-2026-12-12.log | lines 21 | lines changed 13
+grep-only-opus-plain-x10-2026-12-12.log | lines 192 | lines changed 145
+grep-only-opus-rule-2026-12-12.log | lines 27 | lines changed 19
+grep-only-opus-rule-x10-2026-12-12.log | lines 236 | lines changed 189
+grep-only-sonnet-plain-x10-2026-12-12.log | lines 203 | lines changed 135
+grep-only-stubs-2026-12-12.log | lines 20 | lines changed 10
+grep-silent-check-2026-12-12-r2.log | lines 29 | lines changed 5
+grep-silent-check-2026-12-12-r3.log | lines 35 | lines changed 4
+grep-silent-check-2026-12-12.log | lines 27 | lines changed 5
+guard-on-opus-runs-2026-12-12.log | lines 32 | lines changed 0
+hedge-anywhere-2026-12-12.log | lines 18 | lines changed 1
+model-option-loop-check-2026-12-12.log | lines 32 | lines changed 15
+model-option-loop-check-default-2026-12-12.log | lines 32 | lines changed 15
+model-option-typo-2026-12-12.log | lines 4 | lines changed 0
+opens-no-2026-12-12.log | lines 40 | lines changed 1
+skip-hook-check-2026-12-12-r2.log | lines 25 | lines changed 3
+skip-hook-check-2026-12-12.log | lines 25 | lines changed 3
+skip-hook-cost-loop-check-2026-12-12.log | lines 33 | lines changed 15
+skip-hook-cost-opus-hook-x10-2026-12-12.log | lines 254 | lines changed 188
+skip-hook-cost-opus-plain-x5-2026-12-12.log | lines 108 | lines changed 71
+skip-hook-cost-sonnet-hook-x10-2026-12-12.log | lines 246 | lines changed 169
+skip-hook-loop-check-2026-12-12.log | lines 31 | lines changed 15
+skip-hook-opus-x10-2026-12-12.log | lines 257 | lines changed 201
+skip-hook-sonnet-x10-2026-12-12.log | lines 240 | lines changed 173
+skip-note-bigrepo-2026-12-12-r2.log | lines 14 | lines changed 1
+skip-note-bigrepo-2026-12-12.log | lines 9 | lines changed 1
+sonnet-hook-smoke-2026-12-12.log | lines 31 | lines changed 21
+unit-tests-2026-12-12-r10.log | lines 707 | lines changed 11
+unit-tests-2026-12-12-r2.log | lines 707 | lines changed 11
+unit-tests-2026-12-12-r3.log | lines 707 | lines changed 11
+unit-tests-2026-12-12-r4.log | lines 707 | lines changed 11
+unit-tests-2026-12-12-r5.log | lines 707 | lines changed 11
+unit-tests-2026-12-12-r6.log | lines 707 | lines changed 11
+unit-tests-2026-12-12-r7.log | lines 707 | lines changed 11
+unit-tests-2026-12-12-r8.log | lines 707 | lines changed 11
+unit-tests-2026-12-12-r9.log | lines 707 | lines changed 11
+unit-tests-2026-12-12.log | lines 707 | lines changed 11
+whole-check-prompt-2026-12-12.log | lines 13 | lines changed 0
+whole-opus-plain-2026-12-12.log | lines 20 | lines changed 12
+whole-stubs-2026-12-12.log | lines 20 | lines changed 10
+done: 51 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~5s (r1 took 0s)) log=evidence/raw-logs/scrub-lab-logs-2026-12-12-r2.log

@@ -1,0 +1,7 @@
+[run-evidence] 2026-12-13T13:42:27Z | python3 ~/.claude/skills/audit-report/check_page.py reports/hidden-search-error.html --logs evidence
+[run-evidence] predicted eta=~1s (r13: 0s) | cost=0 (local)
+receipts checked: 8 | missing: 0
+dropdown lines checked: 839 | different: 0
+home-folder paths on the page: 0
+non '-' dashes in prose: 0
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (r13: 0s)) log=evidence/raw-logs/check-page-2026-12-13-r14.log

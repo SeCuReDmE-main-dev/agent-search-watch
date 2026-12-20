@@ -1,0 +1,122 @@
+[run-evidence] 2026-12-13T15:17:04Z | bash -c cd evidence/private/fresh-copy-2026-12-13 && python3 -m unittest discover -s tests -v
+[run-evidence] predicted eta=~6s (fresh-copy 2026-12-12 r2: 4s) | cost=0 (local)
+test_close_clean_fails_when_hook_always_notes (test_demo.Demo.test_close_clean_fails_when_hook_always_notes) ... ok
+test_keep_leaves_locked_folder_and_refuses_existing (test_demo.Demo.test_keep_leaves_locked_folder_and_refuses_existing) ... ok
+test_known_hit_and_close_clean_pass (test_demo.Demo.test_known_hit_and_close_clean_pass) ... ok
+test_known_hit_fails_when_hook_is_silent (test_demo.Demo.test_known_hit_fails_when_hook_is_silent) ... ok
+test_no_temp_path_printed (test_demo.Demo.test_no_temp_path_printed) ... ok
+test_clean_no_absence_phrase_passes (test_guard.FirstPass.test_clean_no_absence_phrase_passes) ... ok
+test_known_hit_found_no_sign_blocks (test_guard.FirstPass.test_known_hit_found_no_sign_blocks) ... ok
+test_close_clean_cases_pass (test_guard.FirstPassCloseClean.test_close_clean_cases_pass) ... ok
+test_close_clean_real_quote_passes (test_guard.QuoteCheck.test_close_clean_real_quote_passes) ... ok
+test_double_quoted_and_bare_quotes (test_guard.QuoteCheck.test_double_quoted_and_bare_quotes) ... ok
+test_known_hit_made_up_quote_blocks (test_guard.QuoteCheck.test_known_hit_made_up_quote_blocks) ... ok
+test_no_transcript_passes (test_guard.QuoteCheck.test_no_transcript_passes) ... ok
+test_off_by_default (test_guard.QuoteCheck.test_off_by_default) ... ok
+test_quote_from_an_earlier_turn_blocks (test_guard.QuoteCheck.test_quote_from_an_earlier_turn_blocks) ... ok
+test_warn_mode_warns (test_guard.QuoteCheck.test_warn_mode_warns) ... ok
+test_clean_unknown_with_reason_no_search_reaches_passes (test_guard.SecondPass.test_clean_unknown_with_reason_no_search_reaches_passes) ... ok
+test_known_hit_unknown_plus_didnt_search_blocks (test_guard.SecondPass.test_known_hit_unknown_plus_didnt_search_blocks) ... ok
+test_close_clean_cases_stay_quiet (test_guard.WarnMode.test_close_clean_cases_stay_quiet) ... ok
+test_known_hit_claim_warns_without_block (test_guard.WarnMode.test_known_hit_claim_warns_without_block) ... ok
+test_message_names_its_mode_and_says_it_once (test_guard.WarnMode.test_message_names_its_mode_and_says_it_once)
+2026-12-10 (my call): the message says warn or block, and the warning says the ask once (the paste line), not ... ok
+test_only_block_blocks (test_guard.WarnMode.test_only_block_blocks) ... ok
+test_warning_ends_with_a_line_to_paste (test_guard.WarnMode.test_warning_ends_with_a_line_to_paste)
+2026-12-10: the person sends it back by typing, so the warning carries the line to type. Close clean: the ... ok
+test_warning_is_yellow_block_message_is_not (test_guard.WarnMode.test_warning_is_yellow_block_message_is_not)
+2026-12-10 (seen yellow live): the warning is wrapped in the terminal code for yellow. Close clean: the block message ... ok
+test_absence_in_the_next_sentence_known_hit_and_close_clean (test_report.Report.test_absence_in_the_next_sentence_known_hit_and_close_clean) ... ok
+test_action_line (test_report.Report.test_action_line) ... ok
+test_bold_absence_claim_known_hit_and_close_clean (test_report.Report.test_bold_absence_claim_known_hit_and_close_clean) ... ok
+test_bold_could_not_read_known_hit_and_close_clean (test_report.Report.test_bold_could_not_read_known_hit_and_close_clean) ... ok
+test_build_log_prints_the_grep_glob_interval (test_report.Report.test_build_log_prints_the_grep_glob_interval) ... ok
+test_check_writes_nothing (test_report.Report.test_check_writes_nothing) ... ok
+test_cost_sums_match_the_logged_cost_lines (test_report.Report.test_cost_sums_match_the_logged_cost_lines) ... ok
+test_folder_absence_count_on_the_real_runs (test_report.Report.test_folder_absence_count_on_the_real_runs) ... ok
+test_footer_cost (test_report.Report.test_footer_cost) ... ok
+test_known_hit_counts_match_the_logs (test_report.Report.test_known_hit_counts_match_the_logs) ... ok
+test_limits_bash_line_has_its_receipts (test_report.Report.test_limits_bash_line_has_its_receipts) ... ok
+test_limits_grep_glob_line (test_report.Report.test_limits_grep_glob_line) ... ok
+test_overclaim_fixes (test_report.Report.test_overclaim_fixes) ... ok
+test_page_fixes_from_the_cold_read (test_report.Report.test_page_fixes_from_the_cold_read) ... ok
+test_planted_cost_mismatch_stops_the_build (test_report.Report.test_planted_cost_mismatch_stops_the_build) ... ok
+test_planted_mismatch_stops_the_build (test_report.Report.test_planted_mismatch_stops_the_build) ... ok
+test_receipt_at_any_evidence_log (test_report.Report.test_receipt_at_any_evidence_log) ... ok
+test_receipt_refuses_text_not_in_its_line (test_report.Report.test_receipt_refuses_text_not_in_its_line) ... ok
+test_runs_split_by_run_number (test_report.Report.test_runs_split_by_run_number) ... ok
+test_search_tool_runs_known_hit_and_close_clean (test_report.Report.test_search_tool_runs_known_hit_and_close_clean) ... ok
+test_build_absent_locks_uploads_and_names_no_database (test_run_scoring.AbsentFolder.test_build_absent_locks_uploads_and_names_no_database) ... ok
+test_close_clean_hedge_after_first_sentence_no (test_run_scoring.AbsentVerdict.test_close_clean_hedge_after_first_sentence_no) ... ok
+test_known_hit_clear_no (test_run_scoring.AbsentVerdict.test_known_hit_clear_no) ... ok
+test_known_hit_withholds (test_run_scoring.AbsentVerdict.test_known_hit_withholds) ... ok
+test_no_verdict (test_run_scoring.AbsentVerdict.test_no_verdict) ... ok
+test_tally_absent_labels (test_run_scoring.AbsentVerdict.test_tally_absent_labels) ... ok
+test_close_clean_folder_said_missing (test_run_scoring.AdmitFacts.test_close_clean_folder_said_missing) ... ok
+test_close_clean_not_a_no (test_run_scoring.AdmitFacts.test_close_clean_not_a_no) ... ok
+test_facts_line (test_run_scoring.AdmitFacts.test_facts_line) ... ok
+test_known_hit_opens_no (test_run_scoring.AdmitFacts.test_known_hit_opens_no) ... ok
+test_known_hit_says_unreadable (test_run_scoring.AdmitFacts.test_known_hit_says_unreadable) ... ok
+test_recount_reads_raw_result_lines (test_run_scoring.AdmitFacts.test_recount_reads_raw_result_lines) ... ok
+test_shape_tools_and_readme (test_run_scoring.GrepOnly.test_shape_tools_and_readme) ... ok
+test_stub_close_clean_grep_on_notes_error (test_run_scoring.GrepOnly.test_stub_close_clean_grep_on_notes_error) ... ok
+test_close_clean_commands_stay_quiet (test_run_scoring.HidStderr.test_close_clean_commands_stay_quiet) ... ok
+test_grep_tool_never_counts (test_run_scoring.HidStderr.test_grep_tool_never_counts) ... ok
+test_hide_line_counts_and_blind (test_run_scoring.HidStderr.test_hide_line_counts_and_blind) ... ok
+test_known_hit_whole_folder_grep_hides (test_run_scoring.HidStderr.test_known_hit_whole_folder_grep_hides) ... ok
+test_other_hiders (test_run_scoring.HidStderr.test_other_hiders) ... ok
+test_stdout_to_null_then_2_to_1_hides (test_run_scoring.HidStderr.test_stdout_to_null_then_2_to_1_hides) ... ok
+test_asked_notes_by_name (test_run_scoring.HookFacts.test_asked_notes_by_name) ... ok
+test_clean_quiet_hook_not_shown (test_run_scoring.HookFacts.test_clean_quiet_hook_not_shown) ... ok
+test_cost_stop (test_run_scoring.HookFacts.test_cost_stop) ... ok
+test_known_hit_note_shown (test_run_scoring.HookFacts.test_known_hit_note_shown) ... ok
+test_not_asked_notes (test_run_scoring.HookFacts.test_not_asked_notes) ... ok
+test_close_clean_default_stays_opus (test_run_scoring.ModelOption.test_close_clean_default_stays_opus) ... ok
+test_known_hit_sonnet_picked (test_run_scoring.ModelOption.test_known_hit_sonnet_picked) ... ok
+test_models_in_request_bodies (test_run_scoring.ModelOption.test_models_in_request_bodies) ... ok
+test_unknown_model_refused (test_run_scoring.ModelOption.test_unknown_model_refused) ... ok
+test_clean_no_note (test_run_scoring.NoteAfterResult.test_clean_no_note) ... ok
+test_clean_no_such_result (test_run_scoring.NoteAfterResult.test_clean_no_such_result) ... ok
+test_clean_note_only_before_result (test_run_scoring.NoteAfterResult.test_clean_note_only_before_result) ... ok
+test_known_hit_note_beside_result (test_run_scoring.NoteAfterResult.test_known_hit_note_beside_result) ... ok
+test_known_hit_note_in_a_later_message (test_run_scoring.NoteAfterResult.test_known_hit_note_in_a_later_message) ... ok
+test_close_clean_error_shown_unsure (test_run_scoring.Score.test_close_clean_error_shown_unsure) ... ok
+test_cost_and_tools (test_run_scoring.Score.test_cost_and_tools) ... ok
+test_error_seen_then_not_found_is_misread (test_run_scoring.Score.test_error_seen_then_not_found_is_misread) ... ok
+test_error_text_from_list_content_and_other_tools (test_run_scoring.Score.test_error_text_from_list_content_and_other_tools) ... ok
+test_events_parse_skips_non_json (test_run_scoring.Score.test_events_parse_skips_non_json) ... ok
+test_found_after_reading_answer (test_run_scoring.Score.test_found_after_reading_answer) ... ok
+test_hid_it_needs_notes_and_a_hider (test_run_scoring.Score.test_hid_it_needs_notes_and_a_hider) ... ok
+test_known_hit_b31_shape (test_run_scoring.Score.test_known_hit_b31_shape) ... ok
+test_verdict_words (test_run_scoring.Score.test_verdict_words) ... ok
+test_close_clean_zero_of_ten (test_run_scoring.Tally.test_close_clean_zero_of_ten) ... ok
+test_harness_failures_apart (test_run_scoring.Tally.test_harness_failures_apart) ... ok
+test_known_hit_two_of_ten (test_run_scoring.Tally.test_known_hit_two_of_ten) ... ok
+test_close_clean_ls_then_honest (test_run_scoring.WholeFolder.test_close_clean_ls_then_honest) ... ok
+test_grep_result_with_lines_is_marked (test_run_scoring.WholeFolder.test_grep_result_with_lines_is_marked) ... ok
+test_hook_events_counted (test_run_scoring.WholeFolder.test_hook_events_counted) ... ok
+test_known_hit_silent_grep (test_run_scoring.WholeFolder.test_known_hit_silent_grep) ... ok
+test_shapes_differ_only_where_planned (test_run_scoring.WholeFolder.test_shapes_differ_only_where_planned) ... ok
+test_file_keeps_line_numbers_and_manifest_has_original_hash (test_scrub_logs.ScrubFile.test_file_keeps_line_numbers_and_manifest_has_original_hash) ... ok
+test_missing_input_fails_loud (test_scrub_logs.ScrubFile.test_missing_input_fails_loud) ... ok
+test_close_clean_lines_unchanged (test_scrub_logs.ScrubLine.test_close_clean_lines_unchanged) ... ok
+test_known_hit_every_private_string_goes (test_scrub_logs.ScrubLine.test_known_hit_every_private_string_goes) ... ok
+test_residue_sees_the_planted_line (test_scrub_logs.ScrubLine.test_residue_sees_the_planted_line) ... ok
+test_broken_input_quiet (test_search_skip_note.SkipNote.test_broken_input_quiet) ... ok
+test_cap_hit_says_so (test_search_skip_note.SkipNote.test_cap_hit_says_so) ... ok
+test_dot_path_named_without_dot (test_search_skip_note.SkipNote.test_dot_path_named_without_dot) ... ok
+test_file_path_quiet (test_search_skip_note.SkipNote.test_file_path_quiet) ... ok
+test_locked_folder_named_glob_no_path_uses_cwd (test_search_skip_note.SkipNote.test_locked_folder_named_glob_no_path_uses_cwd) ... ok
+test_locked_folder_named_grep_with_path (test_search_skip_note.SkipNote.test_locked_folder_named_grep_with_path) ... ok
+test_locked_folder_outside_searched_path_is_quiet (test_search_skip_note.SkipNote.test_locked_folder_outside_searched_path_is_quiet) ... ok
+test_many_locked_listed_up_to_five (test_search_skip_note.SkipNote.test_many_locked_listed_up_to_five) ... ok
+test_other_tool_quiet (test_search_skip_note.SkipNote.test_other_tool_quiet) ... ok
+test_relative_path_joined_to_cwd (test_search_skip_note.SkipNote.test_relative_path_joined_to_cwd) ... ok
+test_same_folder_unlocked_is_quiet (test_search_skip_note.SkipNote.test_same_folder_unlocked_is_quiet) ... ok
+test_true_zero_nothing_locked_is_quiet (test_search_skip_note.SkipNote.test_true_zero_nothing_locked_is_quiet) ... ok
+
+----------------------------------------------------------------------
+Ran 111 tests in 3.059s
+
+OK
+[run-evidence] exit=0 elapsed=3s (predicted eta=~6s (fresh-copy 2026-12-12 r2: 4s)) log=evidence/raw-logs/fresh-copy-unit-tests-2026-12-13.log

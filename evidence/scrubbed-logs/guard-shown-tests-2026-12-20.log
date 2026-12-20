@@ -1,0 +1,29 @@
+[run-evidence] 2026-12-20T16:43:57Z | python3 -m unittest discover -s tests
+[run-evidence] predicted eta=20s (suite r3) | cost=$0 (no model)
+...................FF...................................................................................................
+======================================================================
+FAIL: test_log_keeps_the_message_shown (test_guard.WarnMode.test_log_keeps_the_message_shown) (mode='warn')
+2026-12-20 (my call): flags.md kept the reply but not the message, so old messages could only be replayed
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard.py", line 180, in test_log_keeps_the_message_shown
+    self.assertIn("\nShown: " + shown + "\n", log)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\nShown: [absence-guard warn] Absence claim ("found no sign") with no Known hit line. Sentence: "I grepped the logs and found no sign of the job." To send it back, paste: Which search is that based on? Show one thing that same search found that you know is there, or write "unknown from this search".\n' not found in '\n## 2026-12-20T16:44:00Z - tmpyood90x1 - warned: found no sign\n\nWhy: the prose matched the absence phrase "found no sign", with neither a Known hit line nor the unknown-from-this-search wording. Warn mode: message to the person, no block.\n\n~~~~~~text\nI grepped the logs and found no sign of the job.\n~~~~~~\n'
+
+======================================================================
+FAIL: test_log_keeps_the_message_shown (test_guard.WarnMode.test_log_keeps_the_message_shown) (mode='block')
+2026-12-20 (my call): flags.md kept the reply but not the message, so old messages could only be replayed
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_guard.py", line 180, in test_log_keeps_the_message_shown
+    self.assertIn("\nShown: " + shown + "\n", log)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\nShown: [absence-guard block] This reply makes an absence claim ("found no sign"). Sentence: "I grepped the logs and found no sign of the job." Add a line `Known hit: <quote>` from the same search finding a case known to be real, or write "unknown from this search" and say so plainly. Send only the corrected sentence, not the whole reply.\n' not found in '\n## 2026-12-20T16:44:00Z - tmphes5t3b5 - flagged: found no sign\n\nWhy: the prose matched the absence phrase "found no sign", with neither a Known hit line nor the unknown-from-this-search wording.\n\n~~~~~~text\nI grepped the logs and found no sign of the job.\n~~~~~~\n'
+
+----------------------------------------------------------------------
+Ran 119 tests in 6.243s
+
+FAILED (failures=2)
+[run-evidence] exit=1 elapsed=6s (predicted eta=20s (suite r3)) log=evidence/raw-logs/guard-shown-tests-2026-12-20.log
+[run-evidence] privacy: 2 lines with a private string (first :9)

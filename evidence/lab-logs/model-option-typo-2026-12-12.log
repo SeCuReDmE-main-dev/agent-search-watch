@@ -1,0 +1,4 @@
+[run-evidence] 2026-12-12T18:45:12Z | python3 -I scripts/dev/b31_run.py paid --model claude-sonet-5-5
+[run-evidence] predicted eta=<1s | cost=0 (local)
+unknown or missing --model; one of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5']
+[run-evidence] exit=2 elapsed=0s (predicted eta=<1s) log=evidence/raw-logs/model-option-typo-2026-12-12.log

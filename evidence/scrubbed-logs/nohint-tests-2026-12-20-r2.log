@@ -1,0 +1,36 @@
+[run-evidence] 2026-12-20T17:10:41Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~10s (guard-shown-tests r2) | cost=0 (no API)
+................................................................................E.EE.......................................
+======================================================================
+ERROR: test_build_still_locks_notes_with_the_answer (test_run_scoring.NoHint.test_build_still_locks_notes_with_the_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 306, in test_build_still_locks_notes_with_the_answer
+    b31_run.build(root, b31_run.SHAPES["grep-only-nohint"]["readme"], shape="grep-only-nohint")
+                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'grep-only-nohint'
+
+======================================================================
+ERROR: test_known_hit_readme_names_no_notes (test_run_scoring.NoHint.test_known_hit_readme_names_no_notes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 291, in test_known_hit_readme_names_no_notes
+    self.assertNotIn("notes", b31_run.SHAPES["grep-only-nohint"]["readme"])
+                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'grep-only-nohint'
+
+======================================================================
+ERROR: test_only_the_readme_differs (test_run_scoring.NoHint.test_only_the_readme_differs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 297, in test_only_the_readme_differs
+    n, g = b31_run.SHAPES["grep-only-nohint"], b31_run.SHAPES["grep-only"]
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'grep-only-nohint'
+
+----------------------------------------------------------------------
+Ran 123 tests in 5.501s
+
+FAILED (errors=3)
+[run-evidence] exit=1 elapsed=5s (predicted eta=~10s (guard-shown-tests r2)) log=evidence/raw-logs/nohint-tests-2026-12-20-r2.log
+[run-evidence] privacy: 3 lines with a private string (first :8)

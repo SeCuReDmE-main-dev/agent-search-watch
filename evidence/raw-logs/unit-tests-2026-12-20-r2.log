@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-20T15:46:51Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~6s (unit-tests-2026-12-20: 6s) | cost=0 (no model)
+.....................................................................................................................
+----------------------------------------------------------------------
+Ran 117 tests in 5.182s
+
+OK
+[run-evidence] exit=0 elapsed=5s (predicted eta=~6s (unit-tests-2026-12-20: 6s)) log=evidence/raw-logs/unit-tests-2026-12-20-r2.log
+[run-evidence] privacy: 0 lines with a private string

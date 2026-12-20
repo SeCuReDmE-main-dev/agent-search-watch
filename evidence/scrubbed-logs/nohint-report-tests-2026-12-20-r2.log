@@ -1,0 +1,29 @@
+[run-evidence] 2026-12-20T17:41:24Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~10s (r1: 6s) | cost=0 (no API)
+.................................F............................................................................................
+======================================================================
+FAIL: test_cost_sums_match_the_logged_cost_lines (test_report.Report.test_cost_sums_match_the_logged_cost_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 74, in test_cost_sums_match_the_logged_cost_lines
+    self.assertEqual((sum(r[1] for r in rows), round(sum(r[2] for r in rows), 4)), (80, 2.1906))  # + no-hint $0.3505
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (80, 2.1907) != (80, 2.1906)
+
+First differing element 1:
+2.1907
+2.1906
+
+- (80, 2.1907)
+?           ^
+
++ (80, 2.1906)
+?           ^
+
+
+----------------------------------------------------------------------
+Ran 126 tests in 5.815s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=6s (predicted eta=~10s (r1: 6s)) log=evidence/raw-logs/nohint-report-tests-2026-12-20-r2.log
+[run-evidence] privacy: 1 line with a private string (first :8)

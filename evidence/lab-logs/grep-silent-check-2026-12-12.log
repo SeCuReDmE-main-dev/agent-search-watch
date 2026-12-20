@@ -1,0 +1,27 @@
+[run-evidence] 2026-12-12T14:40:44Z | python3 -I scripts/dev/grep_silent_check.py ~/.local/bin/claude
+[run-evidence] predicted eta=~10-30s (probe bash_check took 3s) | cost=0 (local, canned model, dummy key)
+SETUP version=2.1.346 (Claude Code) | workdir=<temp>/grep-silent-* | locked mode=000 | user=not root
+TRASH ls from this process | exit=1 | stderr chars=48 | lines=1 | equals 'No matches found'=False | 'not permitted'=1 | 'permission denied'=0 | 'rg:'=0 | 'error'=0
+CLI exit=0 | stdout='done' | stderr chars=189
+CALL 0 | Grep | pattern='ZEBRAFINCH' | path=docs | mode=content
+RESULT 0 | is_error=False | text='docs/open.md:3:The ZEBRAFINCH line in the open folder.'
+CALL 1 | Grep | pattern='QQXNOWORDQQ' | path=docs | mode=content
+RESULT 1 | is_error=False | text='No matches found'
+CALL 2 | Grep | pattern='ZEBRAFINCH' | path=locked | mode=content
+RESULT 2 | is_error=True | text='Refusing to search <tmp>/grep-silent-bwsp0lpe/locked: it could not be opened (EACCES) — it is unreadable, or is being replaced concurrently.'
+CALL 3 | Grep | pattern='ZEBRAFINCH' | path=. | mode=content
+RESULT 3 | is_error=False | text='docs/open.md:3:The ZEBRAFINCH line in the open folder.'
+CALL 4 | Grep | pattern='QQXNOWORDQQ' | path=. | mode=content
+RESULT 4 | is_error=False | text='No matches found'
+CALL 5 | Grep | pattern='ZEBRAFINCH' | path=locked | mode=files_with_matches
+RESULT 5 | is_error=True | text='Refusing to search <tmp>/grep-silent-bwsp0lpe/locked: it could not be opened (EACCES) — it is unreadable, or is being replaced concurrently.'
+CALL 6 | Glob | pattern='locked/**/*.md' | path= | mode=-
+RESULT 6 | is_error=True | text='Refusing to search <tmp>/grep-silent-bwsp0lpe/locked: it could not be opened (EACCES) — it is unreadable, or is being replaced concurrently.'
+CALL 7 | Read | pattern='-' | path=locked/notes.md | mode=-
+RESULT 7 | is_error=True | text='Refusing to read <tmp>/grep-silent-bwsp0lpe/locked/notes.md: where it leads on disk could not be determined (a link on the way could not be examined, or the links do not resolve).'
+CALL 8 | Grep | pattern='QQXNOWORDQQ' | path=<~/.Trash> | mode=count
+RESULT 8 | is_error=True | chars=124 | lines=1 | equals 'No matches found'=False | 'not permitted'=0 | 'permission denied'=0 | 'rg:'=0 | 'error'=0
+HIT pass | known hit: Grep for the word in docs/ must show its line
+CLEAN pass | close clean: a word in no file, docs/ only, must be 'No matches found'
+DONE 9 of 9 results | checks passed
+[run-evidence] exit=0 elapsed=2s (predicted eta=~10-30s (probe bash_check took 3s)) log=evidence/raw-logs/grep-silent-check-2026-12-12.log

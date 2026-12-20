@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-20T17:41:39Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~10s (r2: 6s) | cost=0 (no API)
+..............................................................................................................................
+----------------------------------------------------------------------
+Ran 126 tests in 5.890s
+
+OK
+[run-evidence] exit=0 elapsed=6s (predicted eta=~10s (r2: 6s)) log=evidence/raw-logs/nohint-report-tests-2026-12-20-r3.log
+[run-evidence] privacy: 0 lines with a private string

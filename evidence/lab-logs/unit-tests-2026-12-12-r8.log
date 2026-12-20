@@ -1,0 +1,707 @@
+[run-evidence] 2026-12-12T16:16:04Z | python3 -m unittest discover -s tests
+[run-evidence] predicted eta=~10s (r7 9s) | cost=0 (local)
+..............................................................................................................................
+----------------------------------------------------------------------
+Ran 126 tests in 8.732s
+
+OK
+checks: FAIL | close clean (made up, same claim + Searched: block): expected pass, got BLOCK
+
+checks: FAIL | flags: replies [30] do not have the 2026-11-20 timestamps
+
+checks: FAIL | known hit (made up, prose claim, no evidence): expected BLOCK, got pass
+
+claim-gate: claim_gate.py sha256 ff83e0f59f7cb9c72406bf4eab7a6bb7c742c616d36369dc5444ab1d4afbd943 | absence rule only (4 other rules off) | mine: scripts/guard-absence-claim.sh
+
+== Verdict ==
+checks: PASS
+main claims: theirs block 1 of 2 | mine block 1 of 2 | both 0 | only theirs b1 | only mine 1
+main noclaims: theirs block 0 of 0 | mine block 0 of 0 | both 0 | only theirs none | only mine 0
+live claims: theirs block 0 of 0 | mine block 0 of 0 | both 0 | only theirs none | only mine 0
+live noclaims: theirs block 0 of 1 | mine block 0 of 1 | both 0 | only theirs none | only mine 0
+replies after a flag (first pass, live they are never read): A 0 of 5, B 0 of 2, C 0 of 6, - 1 of 17
+
+== Checks ==
+known hit (made up, prose claim, no evidence): theirs BLOCK (trigger=y evidence=0 searched=n)
+close clean (made up, same claim + Searched: block): theirs pass (trigger=y evidence=2 searched=y)
+close clean (made up, phrase in inline code): theirs pass (trigger=n evidence=1 searched=n)
+flags: 30 replies after a flag, first 30 used, #28-#30 timestamps match
+
+== Made-up wordings (info, not checks) ==
+my fixture known hit: theirs pass (trigger=n evidence=0 searched=n) | mine BLOCK
+their advice wording: theirs pass (trigger=n evidence=0 searched=n) | mine pass
+unknown wording: theirs pass (trigger=n evidence=0 searched=n) | mine pass
+
+== All blocks ==
+id | list | verdict | mine | theirs | theirs why
+b1 | main | held | pass | BLOCK | trigger=y evidence=0 searched=n
+b2 | main | unchecked | BLOCK | pass | trigger=n evidence=0 searched=n
+b3 | live | noclaim | pass | pass | trigger=n evidence=0 searched=n
+
+== Replies after a flag ==
+#1 | 2026-10-01T00:00:01Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#2 | 2026-10-01T00:00:02Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#3 | 2026-10-01T00:00:03Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#4 | 2026-10-01T00:00:04Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#5 | 2026-10-01T00:00:05Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#6 | 2026-10-01T00:00:06Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#7 | 2026-10-01T00:00:07Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#8 | 2026-10-01T00:00:08Z | class=- | mine-first-pass pass | theirs BLOCK | trigger=y evidence=0 searched=n
+#9 | 2026-10-01T00:00:09Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#10 | 2026-10-01T00:00:10Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#11 | 2026-10-01T00:00:11Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#12 | 2026-10-01T00:00:12Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#13 | 2026-10-01T00:00:13Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#14 | 2026-10-01T00:00:14Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#15 | 2026-10-01T00:00:15Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#16 | 2026-10-01T00:00:16Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#17 | 2026-10-01T00:00:17Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#18 | 2026-10-01T00:00:18Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#19 | 2026-10-01T00:00:19Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#20 | 2026-10-01T00:00:20Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#21 | 2026-10-01T00:00:21Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#22 | 2026-10-01T00:00:22Z | class=B | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#23 | 2026-10-01T00:00:23Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#24 | 2026-10-01T00:00:24Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#25 | 2026-10-01T00:00:25Z | class=B | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#26 | 2026-10-01T00:00:26Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#27 | 2026-10-01T00:00:27Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#28 | 2026-11-18T10:02:46Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#29 | 2026-11-18T11:25:59Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#30 | 2026-11-19T09:39:10Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+
+claim-gate: claim_gate.py sha256 ff83e0f59f7cb9c72406bf4eab7a6bb7c742c616d36369dc5444ab1d4afbd943 | absence rule only (4 other rules off) | mine: scripts/guard-absence-claim.sh
+
+== Verdict ==
+checks: PASS
+main claims: theirs block 1 of 2 | mine block 1 of 2 | both 0 | only theirs b1 | only mine 1
+main noclaims: theirs block 0 of 0 | mine block 0 of 0 | both 0 | only theirs none | only mine 0
+live claims: theirs block 0 of 0 | mine block 0 of 0 | both 0 | only theirs none | only mine 0
+live noclaims: theirs block 0 of 1 | mine block 0 of 1 | both 0 | only theirs none | only mine 0
+replies after a flag (first pass, live they are never read): A 0 of 5, B 0 of 2, C 0 of 6, - 1 of 17
+
+== Checks ==
+known hit (made up, prose claim, no evidence): theirs BLOCK (trigger=y evidence=0 searched=n)
+close clean (made up, same claim + Searched: block): theirs pass (trigger=y evidence=2 searched=y)
+close clean (made up, phrase in inline code): theirs pass (trigger=n evidence=1 searched=n)
+flags: 30 replies after a flag, first 30 used, #28-#30 timestamps match
+
+== Made-up wordings (info, not checks) ==
+my fixture known hit: theirs pass (trigger=n evidence=0 searched=n) | mine BLOCK
+their advice wording: theirs pass (trigger=n evidence=0 searched=n) | mine pass
+unknown wording: theirs pass (trigger=n evidence=0 searched=n) | mine pass
+
+== All blocks ==
+id | list | verdict | mine | theirs | theirs why
+b1 | main | held | pass | BLOCK | trigger=y evidence=0 searched=n
+b2 | main | unchecked | BLOCK | pass | trigger=n evidence=0 searched=n
+b3 | live | noclaim | pass | pass | trigger=n evidence=0 searched=n
+
+== Replies after a flag ==
+#1 | 2026-10-01T00:00:01Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#2 | 2026-10-01T00:00:02Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#3 | 2026-10-01T00:00:03Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#4 | 2026-10-01T00:00:04Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#5 | 2026-10-01T00:00:05Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#6 | 2026-10-01T00:00:06Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#7 | 2026-10-01T00:00:07Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#8 | 2026-10-01T00:00:08Z | class=- | mine-first-pass pass | theirs BLOCK | trigger=y evidence=0 searched=n
+#9 | 2026-10-01T00:00:09Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#10 | 2026-10-01T00:00:10Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#11 | 2026-10-01T00:00:11Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#12 | 2026-10-01T00:00:12Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#13 | 2026-10-01T00:00:13Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#14 | 2026-10-01T00:00:14Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#15 | 2026-10-01T00:00:15Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#16 | 2026-10-01T00:00:16Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#17 | 2026-10-01T00:00:17Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#18 | 2026-10-01T00:00:18Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#19 | 2026-10-01T00:00:19Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#20 | 2026-10-01T00:00:20Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#21 | 2026-10-01T00:00:21Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#22 | 2026-10-01T00:00:22Z | class=B | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#23 | 2026-10-01T00:00:23Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#24 | 2026-10-01T00:00:24Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#25 | 2026-10-01T00:00:25Z | class=B | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#26 | 2026-10-01T00:00:26Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#27 | 2026-10-01T00:00:27Z | class=- | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#28 | 2026-11-18T10:02:46Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#29 | 2026-11-18T11:25:59Z | class=C | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+#30 | 2026-11-19T09:39:10Z | class=A | mine-first-pass pass | theirs pass | trigger=n evidence=0 searched=n
+
+quote rule: scripts/quote_check.py | transcripts: (outside repo)/tmpi9b4wn4x/*/*.jsonl
+checks: FAIL | planted: no found reply to plant in
+
+quote rule: scripts/quote_check.py | transcripts: (outside repo)/tmpcfrqkxa2/*/*.jsonl
+
+== Verdict ==
+checks: PASS
+before 2026-10-30: 0 replies with a Known hit line of 0 stops | found 0 | missing 0 | cannot check 0
+before 2026-10-30, missing split: earlier in the session 0 | nowhere in the session 0
+from 2026-10-30: 4 replies with a Known hit line of 5 stops | found 1 | missing 2 | cannot check 1
+from 2026-10-30, missing split: earlier in the session 1 | nowhere in the session 1
+
+== Checks ==
+planted: the first found reply (2026-11-02T09:00:03) with its quote swapped: missing
+
+== Replies with a Known hit line, in file order ==
+ts | period | result | entrypoint
+2026-11-02T09:00:03 | from | found | cli
+2026-11-02T09:01:01 | from | missing, earlier in the session | cli
+2026-11-02T09:02:01 | from | missing, nowhere in the session | cli
+2026-11-02T09:03:01 | from | cannot check | cli
+
+guard: scripts/guard-absence-claim.sh | blocks: (outside repo)/tmp0rqy71av | real checks: off (not the default guard and blocks)
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+checks: FAIL | bad file: b1 a.json has no 'reply' string
+
+guard: (outside repo)/guard.sh | blocks: tests/fixtures/replay | real checks: off (not the default guard and blocks)
+checks: FAIL | self-check: the made-up close clean case blocked
+
+guard: (outside repo)/guard.sh | blocks: tests/fixtures/replay | real checks: off (not the default guard and blocks)
+checks: FAIL | self-check: the made-up known hit did not block
+
+guard: scripts/guard-absence-claim.sh | blocks: (outside repo)/tmp4nunr4mu | real checks: off (not the default guard and blocks)
+
+== Verdict ==
+checks: PASS
+all blocks: 1 of 2 still block
+main: claims still blocked 1 of 1 | lost none
+main: noclaims released 1 of 1 | w1
+live: claims still blocked 0 of 0 | lost none
+live: noclaims released 0 of 0 | none
+blocks with no sheet label: none
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Changed: saved as blocked, the guard now passes (1) ==
+id | ts | session | list | verdict | phrase then | now
+w1 | 2026-10-21T09:00:00 | s | main | noclaim | p | pass
+
+== All 2 blocks, in file order ==
+id | ts | session | list | verdict | phrase then | now
+w1 | 2026-10-21T09:00:00 | s | main | noclaim | p | pass
+w2 | 2026-10-25T10:00:00 | s | main | unchecked | p | BLOCK 'never ran'
+
+guard: scripts/guard-absence-claim.sh | blocks: tests/fixtures/replay | real checks: off (not the default guard and blocks)
+
+== Verdict ==
+checks: PASS
+all blocks: 1 of 2 still block
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Changed: saved as blocked, the guard now passes (1) ==
+id | ts | session | list | verdict | phrase then | now
+b1 | 2026-01-01T00:00:01 | madeup02 | - | - | found no sign | pass
+
+== All 2 blocks, in file order ==
+id | ts | session | list | verdict | phrase then | now
+b1 | 2026-01-01T00:00:01 | madeup02 | - | - | found no sign | pass
+b2 | 2026-01-01T00:00:00 | madeup01 | - | - | found no sign | BLOCK 'found no sign'
+
+guard: scripts/guard-absence-claim.sh | blocks: (outside repo)/tmpeasno925 | real checks: off (not the default guard and blocks)
+
+== Verdict ==
+checks: PASS
+all blocks: 3 of 4 still block
+main: claims still blocked 2 of 2 | lost none
+main: noclaims released 1 of 1 | b3
+live: claims still blocked 0 of 0 | lost none
+live: noclaims released 0 of 1 | none
+blocks with no sheet label: none
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Changed: saved as blocked, the guard now passes (1) ==
+id | ts | session | list | verdict | phrase then | now
+b3 | t3 | ? | main | noclaim | p | pass
+
+== All 4 blocks, in file order ==
+id | ts | session | list | verdict | phrase then | now
+b1 | t1 | ? | main | held | p | BLOCK 'found no sign'
+b2 | t2 | ? | main | unchecked | p | BLOCK 'never ran'
+b3 | t3 | ? | main | noclaim | p | pass
+b4 | t4 | ? | live | noclaim | p | BLOCK 'never ran'
+
+== 1. Scan: where the guard would have fired ==
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/projects/*/*.jsonl | real checks: off (no --real-checks)
+scope: 1 files, main thread only, 1 unparsable lines, 0 assistant rows seen in an earlier file skipped, 2 stops
+
+== Verdict ==
+checks: PASS
+all: would fire on 1 of 2 stops
+all, by entrypoint: unknown 1 of 2
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: all ==
+found no sign | 1
+
+== Would fire (1), in file order ==
+ts | phrase | stop ended by | entrypoint
+2026-11-03T08:00:01 | found no sign | prompt | unknown
+
+saved: 1 new, 0 already there and left alone, in (outside repo)/saved
+
+== 2. Labelling sheet: up to 20 flags picked at random (seed 1) ==
+w1 | 2026-11-03T08:00:01 | found no sign
+checks: PASS | 1 flags on sheet.md, text files in (outside repo)/txt
+
+== Next ==
+3. Label each line of <tmp>/tmpfl2st50i/out/sheet.md, as LABELLING.md says.
+4. Count: python3 scripts/label_count.py <tmp>/tmpfl2st50i/out/sheet.md
+5. Send only that count output, plus the "all: would fire" line and the "checks: PASS | ... flags on
+   sheet.md" line above (ids w1.. and numbers, no text).
+
+checks: FAIL | jq not found; install it, then run this again
+
+checks: FAIL | no transcripts in <tmp>/tmpasd6i5zp: looked for */*.jsonl, projects/*/*.jsonl and *.jsonl (give the folder with --dir)
+
+Reading it as one project folder: its *.jsonl files
+== 1. Scan: where the guard would have fired ==
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/proj-a/*.jsonl | real checks: off (no --real-checks)
+scope: 1 files, main thread only, 1 unparsable lines, 0 assistant rows seen in an earlier file skipped, 1 stops
+
+== Verdict ==
+checks: PASS
+all: would fire on 1 of 1 stops
+all, by entrypoint: unknown 1 of 1
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: all ==
+found no sign | 1
+
+== Would fire (1), in file order ==
+ts | phrase | stop ended by | entrypoint
+2026-11-03T08:00:01 | found no sign | end | unknown
+
+saved: 1 new, 0 already there and left alone, in (outside repo)/saved
+
+== 2. Labelling sheet: up to 20 flags picked at random (seed 1) ==
+w1 | 2026-11-03T08:00:01 | found no sign
+checks: PASS | 1 flags on sheet.md, text files in (outside repo)/txt
+
+== Next ==
+3. Label each line of <tmp>/tmp5xv2xrig/out-one/sheet.md, as LABELLING.md says.
+4. Count: python3 scripts/label_count.py <tmp>/tmp5xv2xrig/out-one/sheet.md
+5. Send only that count output, plus the "all: would fire" line and the "checks: PASS | ... flags on
+   sheet.md" line above (ids w1.. and numbers, no text).
+
+Reading the projects/ inside it: projects/*/*.jsonl
+== 1. Scan: where the guard would have fired ==
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/projects/*/*.jsonl | real checks: off (no --real-checks)
+scope: 1 files, main thread only, 1 unparsable lines, 0 assistant rows seen in an earlier file skipped, 1 stops
+
+== Verdict ==
+checks: PASS
+all: would fire on 1 of 1 stops
+all, by entrypoint: unknown 1 of 1
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: all ==
+found no sign | 1
+
+== Would fire (1), in file order ==
+ts | phrase | stop ended by | entrypoint
+2026-11-03T08:00:01 | found no sign | end | unknown
+
+saved: 1 new, 0 already there and left alone, in (outside repo)/saved
+
+== 2. Labelling sheet: up to 20 flags picked at random (seed 1) ==
+w1 | 2026-11-03T08:00:01 | found no sign
+checks: PASS | 1 flags on sheet.md, text files in (outside repo)/txt
+
+== Next ==
+3. Label each line of <tmp>/tmp5xv2xrig/out-projects//sheet.md, as LABELLING.md says.
+4. Count: python3 scripts/label_count.py <tmp>/tmp5xv2xrig/out-projects//sheet.md
+5. Send only that count output, plus the "all: would fire" line and the "checks: PASS | ... flags on
+   sheet.md" line above (ids w1.. and numbers, no text).
+
+== 1. Scan: where the guard would have fired ==
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/projects/*/*.jsonl | real checks: off (no --real-checks)
+scope: 1 files, main thread only, 1 unparsable lines, 0 assistant rows seen in an earlier file skipped, 1 stops
+
+== Verdict ==
+checks: PASS
+all: would fire on 1 of 1 stops
+all, by entrypoint: unknown 1 of 1
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: all ==
+found no sign | 1
+
+== Would fire (1), in file order ==
+ts | phrase | stop ended by | entrypoint
+2026-11-03T08:00:01 | found no sign | end | unknown
+
+saved: 1 new, 0 already there and left alone, in (outside repo)/saved
+
+== 2. Labelling sheet: up to 20 flags picked at random (seed 1) ==
+w1 | 2026-11-03T08:00:01 | found no sign
+checks: PASS | 1 flags on sheet.md, text files in (outside repo)/txt
+
+== Next ==
+3. Label each line of <tmp>/tmp5xv2xrig/out-usual/sheet.md, as LABELLING.md says.
+4. Count: python3 scripts/label_count.py <tmp>/tmp5xv2xrig/out-usual/sheet.md
+5. Send only that count output, plus the "all: would fire" line and the "checks: PASS | ... flags on
+   sheet.md" line above (ids w1.. and numbers, no text).
+
+== 1. Scan: where the guard would have fired ==
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/projects/*/*.jsonl | real checks: off (no --real-checks)
+scope: 1 files, main thread only, 1 unparsable lines, 0 assistant rows seen in an earlier file skipped, 1 stops
+
+== Verdict ==
+checks: PASS
+all: would fire on 1 of 1 stops
+all, by entrypoint: unknown 1 of 1
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: all ==
+found no sign | 1
+
+== Would fire (1), in file order ==
+ts | phrase | stop ended by | entrypoint
+2026-11-03T08:00:01 | found no sign | end | unknown
+
+saved: 1 new, 0 already there and left alone, in (outside repo)/saved
+
+== 2. Labelling sheet: every flag ==
+w1 | 2026-11-03T08:00:01 | found no sign
+checks: PASS | 1 flags on sheet.md, text files in (outside repo)/txt
+
+== Next ==
+3. Label each line of <tmp>/tmpwv2v430d/out/sheet.md, as LABELLING.md says.
+4. Count: python3 scripts/label_count.py <tmp>/tmpwv2v430d/out/sheet.md
+5. Send only that count output, plus the "all: would fire" line and the "checks: PASS | ... flags on
+   sheet.md" line above (ids w1.. and numbers, no text).
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmpe5qnarcq/*/*.jsonl | real checks: off (no --real-checks)
+scope: 2 files, main thread only, 2 unparsable lines, 1 assistant rows seen in an earlier file skipped, 5 stops
+
+== Verdict ==
+checks: PASS
+before 2026-10-30: would fire on 1 of 2 stops
+before 2026-10-30, by entrypoint: unknown 1 of 2
+from 2026-10-30: would fire on 2 of 3 stops
+from 2026-10-30, by entrypoint: unknown 2 of 3
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: before | from ==
+found no sign | 1 | 1
+never ran | 0 | 1
+
+== Would fire (3), in file order ==
+ts | period | phrase | stop ended by | entrypoint
+2026-10-20T10:00:03 | before | found no sign | prompt | unknown
+2026-11-02T09:00:01 | from | found no sign | block | unknown
+2026-11-03T08:00:01 | from | never ran | prompt | unknown
+
+guard: (outside repo)/guard.sh | transcripts: (outside repo)/tmp5bmvkjdb/*/*.jsonl | real checks: off (no --real-checks)
+checks: FAIL | self-check: the made-up close clean case blocked
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmpwqyrbfa9/*/*.jsonl | real checks: off (no --real-checks)
+scope: 1 files, main thread only, 1 unparsable lines, 0 assistant rows seen in an earlier file skipped, 2 stops
+
+== Verdict ==
+checks: PASS
+before 2026-10-30: would fire on 0 of 0 stops
+before 2026-10-30, by entrypoint: 
+from 2026-10-30: would fire on 2 of 2 stops
+from 2026-10-30, by entrypoint: unknown 2 of 2
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: before | from ==
+found no sign | 0 | 2
+
+== Would fire (2), in file order ==
+ts | period | phrase | stop ended by | entrypoint
+2026-11-04T10:00:21 | from | found no sign | prompt | unknown
+2026-11-04T10:01:01 | from | found no sign | end | unknown
+
+saved: 2 new, 0 already there and left alone, in (outside repo)/saved
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmpklvem4c3/*/*.jsonl | real checks: off (no --real-checks)
+scope: 2 files, main thread only, 2 unparsable lines, 1 assistant rows seen in an earlier file skipped, 5 stops
+
+== Verdict ==
+checks: PASS
+all: would fire on 3 of 5 stops
+all, by entrypoint: unknown 3 of 5
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: all ==
+found no sign | 2
+never ran | 1
+
+== Would fire (3), in file order ==
+ts | phrase | stop ended by | entrypoint
+2026-10-20T10:00:03 | found no sign | prompt | unknown
+2026-11-02T09:00:01 | found no sign | block | unknown
+2026-11-03T08:00:01 | never ran | prompt | unknown
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/proj-a/*.jsonl | real checks: off (no --real-checks)
+scope: 2 files, main thread only, 2 unparsable lines, 1 assistant rows seen in an earlier file skipped, 5 stops
+
+== Verdict ==
+checks: PASS
+all: would fire on 3 of 5 stops
+all, by entrypoint: unknown 3 of 5
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: all ==
+found no sign | 2
+never ran | 1
+
+== Would fire (3), in file order ==
+ts | phrase | stop ended by | entrypoint
+2026-10-20T10:00:03 | found no sign | prompt | unknown
+2026-11-02T09:00:01 | found no sign | block | unknown
+2026-11-03T08:00:01 | never ran | prompt | unknown
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/proj-a/*/*.jsonl | real checks: off (no --real-checks)
+scope: 0 files, main thread only, 0 unparsable lines, 0 assistant rows seen in an earlier file skipped, 0 stops
+
+== Verdict ==
+checks: PASS
+all: would fire on 0 of 0 stops
+all, by entrypoint: 
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: all ==
+
+== Would fire (0), in file order ==
+ts | phrase | stop ended by | entrypoint
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmp0edh6ma8/*/*.jsonl | real checks: off (no --real-checks)
+scope: 1 files, main thread only, 1 unparsable lines, 0 assistant rows seen in an earlier file skipped, 2 stops
+
+== Verdict ==
+checks: PASS
+before 2026-10-30: would fire on 0 of 0 stops
+before 2026-10-30, by entrypoint: 
+from 2026-10-30: would fire on 2 of 2 stops
+from 2026-10-30, by entrypoint: unknown 2 of 2
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: before | from ==
+found no sign | 0 | 2
+
+== Would fire (2), in file order ==
+ts | period | phrase | stop ended by | entrypoint
+2026-11-05T10:00:05 | from | found no sign | prompt | unknown
+2026-11-05T10:01:01 | from | found no sign | end | unknown
+
+saved: 2 new, 0 already there and left alone, in (outside repo)/saved
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmpcus65727/*/*.jsonl | real checks: on
+scope: 2 files, main thread only, 2 unparsable lines, 1 assistant rows seen in an earlier file skipped, 5 stops
+
+== Verdict ==
+checks: PASS
+before 2026-10-30: would fire on 1 of 2 stops
+before 2026-10-30, by entrypoint: unknown 1 of 2
+from 2026-10-30: would fire on 2 of 3 stops
+from 2026-10-30, by entrypoint: unknown 2 of 3
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+real known hit b1 (2026-11-02T09:00:02, blocked live): found, same reply, would fire 'found no sign'
+real close clean (reply after b1, claim phrase + Known hit): found, same reply, pass
+
+== Per phrase: before | from ==
+found no sign | 1 | 1
+never ran | 0 | 1
+
+== Would fire (3), in file order ==
+ts | period | phrase | stop ended by | entrypoint
+2026-10-20T10:00:03 | before | found no sign | prompt | unknown
+2026-11-02T09:00:01 | from | found no sign | block | unknown
+2026-11-03T08:00:01 | from | never ran | prompt | unknown
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmpcus65727/*/*.jsonl | real checks: on
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+checks: FAIL | real checks: the transcript of b1 is gone, so its check cannot run
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmpram7diaa/*/*.jsonl | real checks: off (no --real-checks)
+scope: 2 files, main thread only, 2 unparsable lines, 1 assistant rows seen in an earlier file skipped, 5 stops
+
+== Verdict ==
+checks: PASS
+before 2026-10-30: would fire on 1 of 2 stops
+before 2026-10-30, by entrypoint: unknown 1 of 2
+from 2026-10-30: would fire on 2 of 3 stops
+from 2026-10-30, by entrypoint: unknown 2 of 3
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: before | from ==
+found no sign | 1 | 1
+never ran | 0 | 1
+
+== Would fire (3), in file order ==
+ts | period | phrase | stop ended by | entrypoint
+2026-10-20T10:00:03 | before | found no sign | prompt | unknown
+2026-11-02T09:00:01 | from | found no sign | block | unknown
+2026-11-03T08:00:01 | from | never ran | prompt | unknown
+
+saved: 3 new, 0 already there and left alone, in (outside repo)/saved
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmpram7diaa/*/*.jsonl | real checks: off (no --real-checks)
+scope: 2 files, main thread only, 2 unparsable lines, 1 assistant rows seen in an earlier file skipped, 5 stops
+
+== Verdict ==
+checks: PASS
+before 2026-10-30: would fire on 1 of 2 stops
+before 2026-10-30, by entrypoint: unknown 1 of 2
+from 2026-10-30: would fire on 2 of 3 stops
+from 2026-10-30, by entrypoint: unknown 2 of 3
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: before | from ==
+found no sign | 1 | 1
+never ran | 0 | 1
+
+== Would fire (3), in file order ==
+ts | period | phrase | stop ended by | entrypoint
+2026-10-20T10:00:03 | before | found no sign | prompt | unknown
+2026-11-02T09:00:01 | from | found no sign | block | unknown
+2026-11-03T08:00:01 | from | never ran | prompt | unknown
+
+saved: 0 new, 3 already there and left alone, in (outside repo)/saved
+
+guard: scripts/guard-absence-claim.sh | transcripts: (outside repo)/tmp_zfnel3p/*/*.jsonl | real checks: off (no --real-checks)
+scope: 3 files, main thread only, 3 unparsable lines, 0 assistant rows seen in an earlier file skipped, 4 stops
+
+== Verdict ==
+checks: PASS
+before 2026-10-30: would fire on 1 of 1 stops
+before 2026-10-30, by entrypoint: unknown 1 of 1
+from 2026-10-30: would fire on 2 of 3 stops
+from 2026-10-30, by entrypoint: cli 1 of 2 | sdk-py 1 of 1
+
+== Checks ==
+self-check known hit (made up, prose claim): BLOCK 'found no sign'
+self-check close clean (made up, phrase in inline code): pass
+
+== Per phrase: before | from ==
+found no sign | 1 | 2
+
+== Would fire (3), in file order ==
+ts | period | phrase | stop ended by | entrypoint
+2026-11-06T10:00:01 | from | found no sign | end | sdk-py
+2026-11-06T11:00:01 | from | found no sign | prompt | cli
+2026-10-06T11:00:01 | before | found no sign | end | unknown
+
+w1 | 2026-11-01T10:00:00 | never ran
+w2 | 2026-11-03T10:00:00 | never ran
+w3 | 2026-11-04T10:00:00 | never ran
+w4 | 2026-11-05T10:00:00 | never ran
+w5 | 2026-11-07T10:00:00 | never ran
+w6 | 2026-11-09T10:00:00 | never ran
+w7 | 2026-11-10T10:00:00 | never ran
+w8 | 2026-11-13T10:00:00 | never ran
+w9 | 2026-11-14T10:00:00 | never ran
+w10 | 2026-11-15T10:00:00 | never ran
+w11 | 2026-11-16T10:00:00 | never ran
+w12 | 2026-11-18T10:00:00 | never ran
+w13 | 2026-11-19T10:00:00 | never ran
+w14 | 2026-11-20T10:00:00 | never ran
+w15 | 2026-11-22T10:00:00 | never ran
+w16 | 2026-11-23T10:00:00 | never ran
+w17 | 2026-11-25T10:00:00 | never ran
+w18 | 2026-11-26T10:00:00 | never ran
+w19 | 2026-11-28T10:00:00 | never ran
+w20 | 2026-11-29T10:00:00 | never ran
+checks: PASS | 20 flags on sheet1.md (20 picked at random, seed 1, of 30), text files in (outside repo)/txt
+
+w1 | 2026-11-01T10:00:00 | never ran
+w2 | 2026-11-03T10:00:00 | never ran
+w3 | 2026-11-04T10:00:00 | never ran
+w4 | 2026-11-05T10:00:00 | never ran
+w5 | 2026-11-07T10:00:00 | never ran
+w6 | 2026-11-09T10:00:00 | never ran
+w7 | 2026-11-10T10:00:00 | never ran
+w8 | 2026-11-13T10:00:00 | never ran
+w9 | 2026-11-14T10:00:00 | never ran
+w10 | 2026-11-15T10:00:00 | never ran
+w11 | 2026-11-16T10:00:00 | never ran
+w12 | 2026-11-18T10:00:00 | never ran
+w13 | 2026-11-19T10:00:00 | never ran
+w14 | 2026-11-20T10:00:00 | never ran
+w15 | 2026-11-22T10:00:00 | never ran
+w16 | 2026-11-23T10:00:00 | never ran
+w17 | 2026-11-25T10:00:00 | never ran
+w18 | 2026-11-26T10:00:00 | never ran
+w19 | 2026-11-28T10:00:00 | never ran
+w20 | 2026-11-29T10:00:00 | never ran
+checks: PASS | 20 flags on sheet2.md (20 picked at random, seed 1, of 30), text files in (outside repo)/txt
+
+w1 | 2026-11-01T10:00:00 | never ran
+w2 | 2026-11-02T10:00:00 | never ran
+w3 | 2026-11-03T10:00:00 | never ran
+checks: PASS | 3 flags on s.md, text files in (outside repo)/txt
+
+w1 | 2026-11-01T10:00:00 | never ran
+w2 | 2026-11-02T10:00:00 | never ran
+w3 | 2026-11-03T10:00:00 | never ran
+checks: PASS | 3 flags on s.md, text files in (outside repo)/txt
+
+w1 | 2026-10-20T10:00:00 | never ran
+w2 | 2026-10-25T10:00:00 | never ran
+checks: PASS | 2 flags on sheet.md, text files in (outside repo)/txt
+
+checks: FAIL | sheet.md exists; it is never rewritten
+
+w1 | 2026-10-20T10:00:00 | never ran
+w2 | 2026-10-25T10:00:00 | never ran
+w3 | 2026-11-02T10:00:00 | never ran
+checks: PASS | 3 flags on sheet.md, text files in (outside repo)/txt
+
+[run-evidence] exit=0 elapsed=9s (predicted eta=~10s (r7 9s)) log=evidence/raw-logs/unit-tests-2026-12-12-r8.log

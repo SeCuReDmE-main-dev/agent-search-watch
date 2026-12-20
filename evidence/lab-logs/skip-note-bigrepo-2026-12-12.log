@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-12T16:03:28Z | python3 -I scripts/dev/skip_note_bigrepo.py --names <tmp>/scratchpad/bigrepo-names.tsv planted-judge=../judge-outcome-bias-probe judge=../judge-outcome-bias-probe studioprojects=..
+[run-evidence] predicted eta=~30s (find over StudioProjects took a few s) | cost=0 (local, no model)
+FOLDER planted-judge | folders 220 | hook time 0.03s | note yes | named 1 | stopped early False | git-ignored among named 0
+CHECK planted-judge known hit | planted locked folder named True | pass
+FOLDER judge | folders 220 | hook time 0.03s | note no | named 0 | stopped early False | git-ignored among named 0
+FOLDER studioprojects | folders 9623 | hook time 0.27s | note no | named 0 | stopped early False | git-ignored among named 0
+NAMES 1 written outside the repo
+checks: PASS
+[run-evidence] exit=0 elapsed=2s (predicted eta=~30s (find over StudioProjects took a few s)) log=evidence/raw-logs/skip-note-bigrepo-2026-12-12.log

@@ -1,0 +1,7 @@
+[run-evidence] 2026-12-20T15:09:39Z | bash -c cd "$HOME/Library" && ls Safari > /dev/null; echo "LS EXIT $?"; cd "$HOME/Library" && ls Mail > /dev/null; echo "LS MAIL EXIT $?"
+[run-evidence] predicted eta=<5s (one ls) | cost=0 (local)
+ls: Safari: Operation not permitted
+LS EXIT 1
+ls: Mail: Operation not permitted
+LS MAIL EXIT 1
+[run-evidence] exit=0 elapsed=0s (predicted eta=<5s (one ls)) log=evidence/raw-logs/safari-blocked-check-2026-12-20.log

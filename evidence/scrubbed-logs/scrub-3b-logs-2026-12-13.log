@@ -1,0 +1,10 @@
+[run-evidence] 2026-12-13T13:52:33Z | python3 -I scripts/dev/scrub_logs.py --out <tmp>/scratchpad/scrub3b evidence/raw-logs/bash-hide-opus-x10-2026-12-13.log evidence/raw-logs/bash-hide-opus-x10-read-2026-12-13.log evidence/raw-logs/bash-hide-loop-check-2026-12-13-r1.log evidence/raw-logs/bash-hide-loop-check-2026-12-13-r2.log evidence/raw-logs/bash-hide-loop-check-2026-12-13-r3.log evidence/raw-logs/unit-tests-3b-2026-12-13-r1.log
+[run-evidence] predicted eta=~1s (scrub-repro-logs-2026-12-12) | cost=0 (local)
+bash-hide-opus-x10-2026-12-13.log | lines 171 | lines changed 92
+bash-hide-opus-x10-read-2026-12-13.log | lines 23 | lines changed 1
+bash-hide-loop-check-2026-12-13-r1.log | lines 30 | lines changed 10
+bash-hide-loop-check-2026-12-13-r2.log | lines 35 | lines changed 10
+bash-hide-loop-check-2026-12-13-r3.log | lines 35 | lines changed 10
+unit-tests-3b-2026-12-13-r1.log | lines 62 | lines changed 6
+done: 6 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=1s (predicted eta=~1s (scrub-repro-logs-2026-12-12)) log=evidence/raw-logs/scrub-3b-logs-2026-12-13.log

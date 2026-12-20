@@ -1,0 +1,8 @@
+[run-evidence] 2026-12-12T22:58:06Z | python3 -I scripts/report.py
+[run-evidence] predicted eta=~1s | cost=0 (local)
+OK grep-only-opus-plain-x10: false No 10 of 10, could not read 0, opens with No 10 = logged admit-recount-opus:24, grep-only-opus-plain-x10:190
+OK skip-hook-opus-x10: false No 0 of 10, could not read 10, opens with No 7 = logged admit-recount-opus:13, skip-hook-opus-x10:255
+OK grep-only-sonnet-plain-x10: false No 10 of 10, could not read 0, opens with No 10 = logged grep-only-sonnet-plain-x10:201, grep-only-sonnet-plain-x10:200
+OK skip-hook-sonnet-x10: false No 0 of 10, could not read 10, opens with No 10 = logged skip-hook-sonnet-x10:238, skip-hook-sonnet-x10:237
+wrote reports/hidden-search-error.html (1204 KB)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s) log=evidence/raw-logs/report-build-2026-12-12-r3.log

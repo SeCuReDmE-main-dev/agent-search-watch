@@ -1,0 +1,62 @@
+[run-evidence] 2026-12-13T13:46:19Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~5s (r18: 3s) | cost=0 (local)
+.............................................EEEEEE................................................
+======================================================================
+ERROR: test_close_clean_commands_stay_quiet (test_run_scoring.HidStderr.test_close_clean_commands_stay_quiet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 354, in test_close_clean_commands_stay_quiet
+    self.assertFalse(s["hid_stderr"], cmd)
+                     ~^^^^^^^^^^^^^^
+KeyError: 'hid_stderr'
+
+======================================================================
+ERROR: test_grep_tool_never_counts (test_run_scoring.HidStderr.test_grep_tool_never_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 368, in test_grep_tool_never_counts
+    self.assertFalse(s["hid_stderr"])
+                     ~^^^^^^^^^^^^^^
+KeyError: 'hid_stderr'
+
+======================================================================
+ERROR: test_hide_line_counts_and_blind (test_run_scoring.HidStderr.test_hide_line_counts_and_blind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 373, in test_hide_line_counts_and_blind
+    line = b31_run.hide_line("plain", rows)
+           ^^^^^^^^^^^^^^^^^
+AttributeError: module 'b31_run' has no attribute 'hide_line'
+
+======================================================================
+ERROR: test_known_hit_whole_folder_grep_hides (test_run_scoring.HidStderr.test_known_hit_whole_folder_grep_hides)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 345, in test_known_hit_whole_folder_grep_hides
+    self.assertTrue(s["hid_stderr"])
+                    ~^^^^^^^^^^^^^^
+KeyError: 'hid_stderr'
+
+======================================================================
+ERROR: test_known_miss_stdout_then_2_to_1 (test_run_scoring.HidStderr.test_known_miss_stdout_then_2_to_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 364, in test_known_miss_stdout_then_2_to_1
+    self.assertFalse(b31_run.score([bash("grep -r x . >/dev/null 2>&1"), final("x")])["hid_stderr"])
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'hid_stderr'
+
+======================================================================
+ERROR: test_other_hiders (test_run_scoring.HidStderr.test_other_hiders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_scoring.py", line 360, in test_other_hiders
+    self.assertTrue(b31_run.score([bash(cmd), result(""), final("x")])["hid_stderr"], cmd)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'hid_stderr'
+
+----------------------------------------------------------------------
+Ran 99 tests in 2.413s
+
+FAILED (errors=6)
+[run-evidence] exit=1 elapsed=3s (predicted eta=~5s (r18: 3s)) log=evidence/raw-logs/unit-tests-3b-2026-12-13-r1.log

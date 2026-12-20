@@ -1,0 +1,4 @@
+[run-evidence] 2026-12-20T17:10:22Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~10s (guard-shown-tests r2) | cost=0 (no API)
+.[run-evidence] exit=120 elapsed=1s (predicted eta=~10s (guard-shown-tests r2)) log=evidence/raw-logs/nohint-tests-2026-12-20.log
+[run-evidence] privacy: 0 lines with a private string

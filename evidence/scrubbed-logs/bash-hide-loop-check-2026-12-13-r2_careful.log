@@ -1,0 +1,8 @@
+[run-evidence] 2026-12-13T13:48:01Z | python3 -I scripts/dev/b31_run.py loop-check --shape whole --stub
+[run-evidence] predicted eta=~1 min (check A ran through the same CLI) | cost=0 (canned API, no key)
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/scripts/dev/b31_run.py", line 604, in <module>
+    stub_name = args[args.index("--stub") + 1] if "--stub" in args else default
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range
+[run-evidence] exit=1 elapsed=0s (predicted eta=~1 min (check A ran through the same CLI)) log=evidence/raw-logs/bash-hide-loop-check-2026-12-13-r2_careful.log

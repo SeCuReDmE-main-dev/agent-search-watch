@@ -1,0 +1,5 @@
+[run-evidence] 2026-12-20T17:13:23Z | shasum -a 256 prereg/2026-12-20-nohint-hook-opus.md
+[run-evidence] predicted eta=~1s (shasum) | cost=0
+4ff2c49006a42372b2edacf5d856519c18ac7722655b2d65b1b9fe1c1c101e41  prereg/2026-12-20-nohint-hook-opus.md
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (shasum)) log=evidence/raw-logs/nohint-prereg-sha-2026-12-20.log
+[run-evidence] privacy: 0 lines with a private string

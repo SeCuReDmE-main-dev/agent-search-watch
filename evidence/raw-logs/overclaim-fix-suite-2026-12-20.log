@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-20T17:59:22Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~6s (last suite 5.890s) | cost=$0 (no model calls)
+..............................................................................................................................
+----------------------------------------------------------------------
+Ran 126 tests in 5.788s
+
+OK
+[run-evidence] exit=0 elapsed=7s (predicted eta=~6s (last suite 5.890s)) log=evidence/raw-logs/overclaim-fix-suite-2026-12-20.log
+[run-evidence] privacy: 0 lines with a private string

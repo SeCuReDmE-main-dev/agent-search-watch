@@ -1,0 +1,51 @@
+[run-evidence] 2026-12-20T15:25:51Z | python3 -m unittest tests.test_run_evidence -v
+[run-evidence] predicted eta=<10s (4 tiny runs) | cost=0 (local)
+test_header_and_footer_show_home_and_temp_paths_short (tests.test_run_evidence.CleanAtTheSource.test_header_and_footer_show_home_and_temp_paths_short) ... FAIL
+test_close_clean_plain_paths_and_words_stay_quiet (tests.test_run_evidence.PrivacyLine.test_close_clean_plain_paths_and_words_stay_quiet) ... FAIL
+test_known_hit_home_path_printed_by_the_command_is_counted_and_kept (tests.test_run_evidence.PrivacyLine.test_known_hit_home_path_printed_by_the_command_is_counted_and_kept) ... FAIL
+test_known_hit_temp_folder_and_api_id (tests.test_run_evidence.PrivacyLine.test_known_hit_temp_folder_and_api_id) ... FAIL
+
+======================================================================
+FAIL: test_header_and_footer_show_home_and_temp_paths_short (tests.test_run_evidence.CleanAtTheSource.test_header_and_footer_show_home_and_temp_paths_short)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_evidence.py", line 43, in test_header_and_footer_show_home_and_temp_paths_short
+    self.assertNotIn(home, header)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '~' unexpectedly found in '[run-evidence] 2026-12-20T15:25:51Z | echo ok ~/x'
+
+======================================================================
+FAIL: test_close_clean_plain_paths_and_words_stay_quiet (tests.test_run_evidence.PrivacyLine.test_close_clean_plain_paths_and_words_stay_quiet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_evidence.py", line 35, in test_close_clean_plain_paths_and_words_stay_quiet
+    self.assertEqual("[run-evidence] privacy: 0 lines with a private string", log.splitlines()[-1])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '[run-evidence] privacy: 0 lines with a private string' != '[run-evidence] exit=0 elapsed=0s (predicted eta=1s (test[73 chars].log'
+- [run-evidence] privacy: 0 lines with a private string
++ [run-evidence] exit=0 elapsed=0s (predicted eta=1s (test)) log=<tmp>/tmptmh6sutu/clean.log
+
+
+======================================================================
+FAIL: test_known_hit_home_path_printed_by_the_command_is_counted_and_kept (tests.test_run_evidence.PrivacyLine.test_known_hit_home_path_printed_by_the_command_is_counted_and_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_evidence.py", line 26, in test_known_hit_home_path_printed_by_the_command_is_counted_and_kept
+    self.assertIn("[run-evidence] privacy: 1 line with a private string (first :3)", log.splitlines()[-1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '[run-evidence] privacy: 1 line with a private string (first :3)' not found in '[run-evidence] exit=0 elapsed=0s (predicted eta=1s (test)) log=<tmp>/tmpc4g28h01/hit.log'
+
+======================================================================
+FAIL: test_known_hit_temp_folder_and_api_id (tests.test_run_evidence.PrivacyLine.test_known_hit_temp_folder_and_api_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_run_evidence.py", line 31, in test_known_hit_temp_folder_and_api_id
+    self.assertIn("privacy: 2 lines with a private string (first :3)", log.splitlines()[-1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'privacy: 2 lines with a private string (first :3)' not found in '[run-evidence] exit=0 elapsed=1s (predicted eta=1s (test)) log=<tmp>/tmpdymp410t/hit2.log'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.196s
+
+FAILED (failures=4)
+[run-evidence] exit=1 elapsed=1s (predicted eta=<10s (4 tiny runs)) log=evidence/raw-logs/run-evidence-tests-2026-12-20.log

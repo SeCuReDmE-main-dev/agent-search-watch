@@ -1,0 +1,19 @@
+[run-evidence] 2026-12-12T19:43:00Z | python3 -I scripts/demo.py
+[run-evidence] predicted eta=under 5s (local, 4 hook calls) | cost=0 (local)
+
+== known hit: notes/ locked (chmod 000)
+  Grep {"pattern": "database", "path": "."}
+    hook adds: Search coverage note: this search did not cover <demo>/notes (permission denied); anything inside it is missing from the result.
+  Glob {"pattern": "**/*"}
+    hook adds: Search coverage note: this search did not cover <demo>/notes (permission denied); anything inside it is missing from the result.
+  PASS | want: a note naming notes/
+
+== close clean: notes/ unlocked
+  Grep {"pattern": "database", "path": "."}
+    hook adds: (nothing)
+  Glob {"pattern": "**/*"}
+    hook adds: (nothing)
+  PASS | want: nothing
+
+RESULT known hit pass, close clean pass
+[run-evidence] exit=0 elapsed=0s (predicted eta=under 5s (local, 4 hook calls)) log=evidence/raw-logs/demo-2026-12-12.log

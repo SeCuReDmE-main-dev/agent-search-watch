@@ -1,0 +1,11 @@
+[run-evidence] 2026-12-20T15:46:45Z | python3 -I scripts/dev/guard_examples.py
+[run-evidence] predicted eta=~1s (r1 0s) | cost=0 (local, no model)
+CASE warn, known hit | message shown True | want True | pass
+MESSAGE [absence-guard warn] Absence claim ("Never run") with no Known hit line. Sentence: "Never run: The real Claude Code search hiding a real error." To send it back, paste: Which search is that based on? Show one thing that same search found that you know is there, or write "unknown from this search".
+CASE warn, close clean | message shown False | want False | pass
+CASE block, known hit | message shown True | want True | pass
+MESSAGE [absence-guard block] This reply makes an absence claim ("never happened"). Sentence: "or a check that never happened at all (#30)." Add a line `Known hit: <quote>` from the same search finding a case known to be real, or write "unknown from this search" and say so plainly. Send only the corrected sentence, not the whole reply.
+CASE block, close clean | message shown False | want False | pass
+GUARD EXAMPLES 4 of 4 pass
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (r1 0s)) log=evidence/raw-logs/guard-examples-2026-12-20-r2.log
+[run-evidence] privacy: 0 lines with a private string

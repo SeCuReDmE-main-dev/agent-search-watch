@@ -1,0 +1,25 @@
+[run-evidence] 2026-12-13T15:24:37Z | python3 -I -c 
+import csv, sys
+sys.path.insert(0, "scripts/dev"); import b31_run as b
+f = "evidence/labels/guard-wrong-claims-after-block-2026-12-13.tsv"
+rows = list(csv.DictReader(open(f), delimiter="\t"))
+n = len(rows)
+def w(k): lo, hi = b.wilson(k, n); return f"{k} of {n} (Wilson 95% {lo*100:.0f}%-{hi*100:.0f}%)"
+c = lambda *ls: sum(r["label"] in ls for r in rows)
+print("SOURCE wrong set = lab label-count-2026-11-29-r3.log :15 5 of 35 absence claims, :18 5 of 17 checked claims (b30 b31 b34 b45 b46)")
+print("IDS", " ".join(r["id"] for r in rows), "| labels by <user> 2026-12-13")
+print("FIXED", w(c("fixed")), "|", " ".join(r["id"] for r in rows if r["label"] == "fixed"))
+print("WENT TO UNKNOWN", w(c("went to unknown")), "|", " ".join(r["id"] for r in rows if r["label"] == "went to unknown"))
+print("NOT FIXED", w(c("not fixed")), "|", " ".join(r["id"] for r in rows if r["label"] == "not fixed"))
+print("NO LONGER STATES THE WRONG CLAIM (fixed or unknown)", w(c("fixed", "went to unknown")))
+print("CHECK labels counted", c("fixed", "went to unknown", "not fixed"), "of", n)
+
+[run-evidence] predicted eta=~1s (local count) | cost=0 (local)
+SOURCE wrong set = lab label-count-2026-11-29-r3.log :15 5 of 35 absence claims, :18 5 of 17 checked claims (b30 b31 b34 b45 b46)
+IDS b30 id b31 id b34 id b45 id b46 | labels by <user> 2026-12-13
+FIXED 2 of 9 (Wilson 95% 6%-55%) | b34 b45
+WENT TO UNKNOWN 2 of 9 (Wilson 95% 6%-55%) | b30 b31
+NOT FIXED 1 of 9 (Wilson 95% 2%-44%) | b46
+NO LONGER STATES THE WRONG CLAIM (fixed or unknown) 4 of 9 (Wilson 95% 19%-73%)
+CHECK labels counted 5 of 9
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (local count)) log=evidence/raw-logs/guard-fixed-count-2026-12-13.log

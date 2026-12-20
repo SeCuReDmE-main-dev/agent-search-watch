@@ -1,0 +1,45 @@
+[run-evidence] 2026-12-12T19:11:04Z | python3 -I scripts/dev/glob_rg_check.py
+[run-evidence] predicted eta=~1m (3 canned CLI runs, hook-check took ~1m) | cost=0 (canned API)
+CLI 2.1.346 (Claude Code) | real ripgrep = the CLI binary run as rg
+CLI stderr chars=189
+CASE known hit: Glob **/*, notes/ locked | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --null --glob \*\*/\* --no-ignore --hidden --sort=modified .
+  RG EXIT 2
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --files --hidden <tmp>/b31-vw8uuozn
+  RG EXIT 2
+  RG STDERR rg: ./notes: IO error for operation on ./notes: Permission denied (os error 13)
+  RG STDERR rg: <tmp>/b31-vw8uuozn/notes: Permission denied (os error 13)
+  TOOL RESULT ["README.md\ndocs/setup.md\ndocs/usage.md"] | is_error [None]
+CHECK known hit: Glob **/*, notes/ locked | rg search calls 3 | stderr lines 2 | Permission denied True | result names notes False | want: rg called for the search and printed Permission denied | pass
+CLI stderr chars=189
+CASE close clean: Glob **/*, notes/ unlocked | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --files --hidden <tmp>/b31-wpc4f7_9
+  RG EXIT 0
+  RG CALL --files --null --glob \*\*/\* --no-ignore --hidden --sort=modified .
+  RG EXIT 0
+  TOOL RESULT ["README.md\ndocs/setup.md\ndocs/usage.md\nnotes/decisions.md"] | is_error [None]
+CHECK close clean: Glob **/*, notes/ unlocked | rg search calls 3 | stderr lines 0 | Permission denied False | result names notes True | want: rg called, no stderr, result lists notes/ | pass
+CLI stderr chars=189
+CASE compare: Grep '.', notes/ locked | cli exit 0
+  RG CALL --version
+  RG EXIT 0
+  RG CALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT 1
+  RG CALL --files --hidden <tmp>/b31-sk0s1pm1
+  RG EXIT 2
+  RG STDERR rg: <tmp>/b31-sk0s1pm1/notes: Permission denied (os error 13)
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n PostgreSQL .
+  RG EXIT 2
+  RG STDERR rg: ./notes: Permission denied (os error 13)
+  TOOL RESULT ["No matches found"] | is_error [None]
+CHECK compare: Grep '.', notes/ locked | rg search calls 3 | stderr lines 2 | Permission denied True | result names notes False | want: rg called and printed Permission denied | pass
+GLOB RG CHECKS 3 of 3 as planned
+[run-evidence] exit=0 elapsed=4s (predicted eta=~1m (3 canned CLI runs, hook-check took ~1m)) log=evidence/raw-logs/glob-rg-check-2026-12-12.log

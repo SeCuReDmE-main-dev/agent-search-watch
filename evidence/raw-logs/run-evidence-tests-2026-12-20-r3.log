@@ -1,0 +1,13 @@
+[run-evidence] 2026-12-20T15:26:41Z | python3 -m unittest tests.test_run_evidence -v
+[run-evidence] predicted eta=<10s (r2: 0s) | cost=0 (local)
+test_header_and_footer_show_home_and_temp_paths_short (tests.test_run_evidence.CleanAtTheSource.test_header_and_footer_show_home_and_temp_paths_short) ... ok
+test_close_clean_plain_paths_and_words_stay_quiet (tests.test_run_evidence.PrivacyLine.test_close_clean_plain_paths_and_words_stay_quiet) ... ok
+test_known_hit_home_path_printed_by_the_command_is_counted_and_kept (tests.test_run_evidence.PrivacyLine.test_known_hit_home_path_printed_by_the_command_is_counted_and_kept) ... ok
+test_known_hit_temp_folder_and_api_id (tests.test_run_evidence.PrivacyLine.test_known_hit_temp_folder_and_api_id) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.207s
+
+OK
+[run-evidence] exit=0 elapsed=1s (predicted eta=<10s (r2: 0s)) log=evidence/raw-logs/run-evidence-tests-2026-12-20-r3.log
+[run-evidence] privacy: 0 lines with a private string
