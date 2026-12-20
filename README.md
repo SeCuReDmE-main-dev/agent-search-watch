@@ -9,7 +9,7 @@ the search were complete ([glob-rg-check :14 :16, :41 :42](evidence/lab-logs/glo
 `scripts/search-skip-note.py` is a hook that runs after each Grep and Glob and adds one line naming the folders it
 could not open. A potential stopgap: the model then says what it could not see, but most answers still start with "No".
 
-Report: [one page, every number with its log line](reports/hidden-search-error.html).
+Report: [one page, every number with its log line](https://sbezjak.github.io/agent-search-watch/reports/hidden-search-error.html).
 
 ## See it ($0, no key)
 
