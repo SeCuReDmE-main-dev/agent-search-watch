@@ -1,0 +1,2 @@
+# The report page is built from the logs (scripts/report.py): generated, not source.
+reports/*.html linguist-generated=true

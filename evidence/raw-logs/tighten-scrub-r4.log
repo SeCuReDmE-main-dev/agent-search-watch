@@ -1,0 +1,8 @@
+[run-evidence] 2026-12-20T19:22:23Z | python3 -I scripts/dev/scrub_logs.py --out <tmp> evidence/raw-logs/tighten-s8-tests-r1.log evidence/raw-logs/tighten-s9-tests-r1.log evidence/raw-logs/tighten-s10-tests-r1.log
+[run-evidence] predicted eta=5s | cost=$0 (no model)
+tighten-s8-tests-r1.log | lines 18 | lines changed 1
+tighten-s9-tests-r1.log | lines 18 | lines changed 3
+tighten-s10-tests-r1.log | lines 18 | lines changed 1
+done: 3 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=1s (predicted eta=5s) log=evidence/raw-logs/tighten-scrub-r4.log
+[run-evidence] privacy: 0 lines with a private string

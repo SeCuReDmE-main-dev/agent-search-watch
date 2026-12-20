@@ -1,0 +1,27 @@
+[run-evidence] 2026-12-20T19:06:09Z | python3 -m unittest discover -s tests -p test_report.py -k test_no_action_line -k test_run1_shown_rest_folded
+[run-evidence] predicted eta=10s (s6 0s) | cost=$0 (no model)
+FF
+======================================================================
+FAIL: test_no_action_line (test_report.Report.test_no_action_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 117, in test_no_action_line
+    self.assertFalse("If your agent searches with Grep or Glob" in page, "action line")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : action line
+
+======================================================================
+FAIL: test_run1_shown_rest_folded (test_report.Report.test_run1_shown_rest_folded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 213, in test_run1_shown_rest_folded
+    self.assertEqual(page.count("<summary>Show runs 2-10</summary>"), 2)  # one per model
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.128s
+
+FAILED (failures=2)
+[run-evidence] exit=1 elapsed=0s (predicted eta=10s (s6 0s)) log=evidence/raw-logs/tighten-s7-tests-r1.log
+[run-evidence] privacy: 2 lines with a private string (first :8)

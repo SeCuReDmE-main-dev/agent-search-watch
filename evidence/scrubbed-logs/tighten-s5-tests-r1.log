@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-20T18:57:09Z | python3 -m unittest discover -s tests -p test_report.py -k test_tighten_section5_intro
+[run-evidence] predicted eta=10s (s4 0s) | cost=$0 (no model)
+F
+======================================================================
+FAIL: test_tighten_section5_intro (test_report.Report.test_tighten_section5_intro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 196, in test_tighten_section5_intro
+    self.assertTrue(want in page, want)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : <p class="small">Each cell: what the answer says about <code>notes/</code>; open it for the full answer and log. Separate batches, not pairs.</p>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.066s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=0s (predicted eta=10s (s4 0s)) log=evidence/raw-logs/tighten-s5-tests-r1.log
+[run-evidence] privacy: 1 line with a private string (first :8)

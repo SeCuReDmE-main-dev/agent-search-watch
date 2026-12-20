@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-20T19:13:11Z | python3 -m unittest discover -s tests -p test_report.py -k test_bigger_text
+[run-evidence] predicted eta=10s (s7 0s) | cost=$0 (no model)
+F
+======================================================================
+FAIL: test_bigger_text (test_report.Report.test_bigger_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 223, in test_bigger_text
+    self.assertTrue(want in page, want)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : body{font:16px/1.65 system-ui
+
+----------------------------------------------------------------------
+Ran 1 test in 0.067s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=0s (predicted eta=10s (s7 0s)) log=evidence/raw-logs/tighten-s8-tests-r1.log
+[run-evidence] privacy: 1 line with a private string (first :8)

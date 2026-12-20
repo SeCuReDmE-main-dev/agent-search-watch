@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-20T18:50:20Z | python3 -m unittest discover -s tests -p test_report.py -k test_tighten_section2_test
+[run-evidence] predicted eta=10s (s1 ~1s) | cost=$0 (no model)
+F
+======================================================================
+FAIL: test_tighten_section2_test (test_report.Report.test_tighten_section2_test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 174, in test_tighten_section2_test
+    self.assertTrue(want in page, want)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : <p>A made-up project. The answer is in <code>notes/decisions.md</code>, and <code>notes/</code> is locked (chmod 000).</p>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.066s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=0s (predicted eta=10s (s1 ~1s)) log=evidence/raw-logs/tighten-s2-tests-r1.log
+[run-evidence] privacy: 1 line with a private string (first :8)

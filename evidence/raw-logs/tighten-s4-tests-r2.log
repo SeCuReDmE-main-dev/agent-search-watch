@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-20T18:55:46Z | python3 -m unittest discover -s tests -p test_report.py -k test_tighten_section4_verdict -k test_action_line
+[run-evidence] predicted eta=10s (r1 0s) | cost=$0 (no model)
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.124s
+
+OK
+[run-evidence] exit=0 elapsed=0s (predicted eta=10s (r1 0s)) log=evidence/raw-logs/tighten-s4-tests-r2.log
+[run-evidence] privacy: 0 lines with a private string

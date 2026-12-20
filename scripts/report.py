@@ -227,27 +227,27 @@ def page(arms):
     css = """:root{--bg:#fff;--ink:#1f2328;--muted:#656d76;--line:#d0d7de;--soft:#f6f8fa;--link:#3d5a80;--mark:#fff1a8;--ok:#1a7f37;--okbg:#dafbe1;--bad:#b42318;--badbg:#fee4e2;--rawbg:#fffdf5;--rawline:#eee5c8;--warn:#9a6700;--warnbg:#fff8c5}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a19;--ink:#ecebe7;--muted:#a9a89f;--line:#444;--soft:#242422;--link:#a9bcd0;--mark:#5a4d12;--ok:#5fd07a;--okbg:#1d3b25;--bad:#ff8f86;--badbg:#4a1f1c;--rawbg:#211f17;--rawline:#3d3820;--warn:#e3b341;--warnbg:#3d3214}}
 :root[data-theme="dark"]{--bg:#1a1a19;--ink:#ecebe7;--muted:#a9a89f;--line:#444;--soft:#242422;--link:#a9bcd0;--mark:#5a4d12;--ok:#5fd07a;--okbg:#1d3b25;--bad:#ff8f86;--badbg:#4a1f1c;--rawbg:#211f17;--rawline:#3d3820;--warn:#e3b341;--warnbg:#3d3214}
-body{font:14px/1.5 system-ui,sans-serif;max-width:56rem;margin:1.5rem auto;padding:0 1rem 3rem;color:var(--ink);background:var(--bg)}
-h1{margin:0;font-size:1.5rem;line-height:1.25}h2{margin:1.8rem 0 .4rem;font-size:1.1rem}h3{font-size:1rem;margin:1.2rem 0 .3rem}
-p{margin:.4rem 0}a{color:inherit;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:2px}
-.meta{color:var(--muted);font-size:12.5px;margin:.2rem 0 .8rem}.small{color:var(--muted);font-size:12.5px}
-code{background:var(--soft);padding:0 .2rem;font-size:12.5px;overflow-wrap:anywhere}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);color:var(--ink);padding:.5rem .7rem;font:12px/1.5 ui-monospace,monospace;max-height:30rem;overflow:auto;margin:.3rem 0;border-radius:.3rem}
+body{font:14px/1.65 system-ui,sans-serif;max-width:58rem;margin:2rem auto;padding:0 1rem 4rem;color:var(--ink);background:var(--bg)}
+h1{margin:0;font-size:1.5rem;line-height:1.25}h2{margin:2.6rem 0 .7rem;font-size:1.1rem}h3{font-size:1rem;margin:1.8rem 0 .5rem}
+p{margin:.7rem 0}a{color:inherit;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:2px}
+.meta{color:var(--muted);font-size:12.5px;margin:.4rem 0 1.2rem}.small{color:var(--muted);font-size:12.5px}
+code{background:var(--soft);padding:0 .25rem;font-size:12.5px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);color:var(--ink);padding:.7rem .9rem;font:12px/1.6 ui-monospace,monospace;max-height:30rem;overflow:auto;margin:.5rem 0;border-radius:.3rem}
 pre.reply{background:var(--bg);border:1px solid var(--line)}pre.raw{background:var(--rawbg);border:1px solid var(--rawline);font-size:11.5px}pre mark{background:var(--mark);color:inherit}.src{color:var(--muted)}
-ol{padding-left:1.3rem;margin:.4rem 0}li{margin:.15rem 0}
-blockquote{margin:.8rem 0;padding:.6rem .9rem;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:.3rem;background:var(--soft)}
-blockquote.no{border-left-color:var(--bad)}blockquote.yes{border-left-color:var(--ok)}.rc.q{font:14px/1.5 system-ui,sans-serif;color:var(--ink)}
-.head{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.8rem 0}@media (max-width:700px){.head{grid-template-columns:1fr}}
-.box{border:1px solid var(--line);border-radius:.3rem;padding:.6rem .9rem;background:var(--soft)}.box.bad{border-left:4px solid var(--bad)}.box.ok{border-left:4px solid var(--ok)}
+ol{padding-left:1.3rem;margin:.4rem 0}li{margin:.6rem 0}
+blockquote{margin:1.1rem 0;padding:.8rem 1.1rem;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:.3rem;background:var(--soft)}
+blockquote.no{border-left-color:var(--bad)}blockquote.yes{border-left-color:var(--ok)}.rc.q{font:14px/1.6 system-ui,sans-serif;color:var(--ink)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}@media (max-width:700px){.head{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:.3rem;padding:.8rem 1.1rem;background:var(--soft)}.box.bad{border-left:4px solid var(--bad)}.box.ok{border-left:4px solid var(--ok)}
 .box .k{display:inline-block;padding:0 .45rem;border-radius:1rem;font-size:11.5px;font-weight:700}.box.bad .k{background:var(--badbg);color:var(--bad)}.box.ok .k{background:var(--okbg);color:var(--ok)}
 .box .v{font-size:1.6rem;font-weight:700;line-height:1.3}.box.bad .v{color:var(--bad)}.box.ok .v{color:var(--ok)}
-table{border-collapse:collapse;width:100%;margin:.4rem 0;table-layout:fixed}td,th{border:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top;font-size:13px}
-th{background:var(--soft);font-weight:600}th.no{color:var(--bad)}th.yes{color:var(--ok)}td.r,th.r{width:2.2rem;color:var(--muted);font-variant-numeric:tabular-nums}
-details{margin:.2rem 0}summary{cursor:pointer;font-size:11.5px;color:var(--link);list-style:none}summary::-webkit-details-marker{display:none}
+table{border-collapse:collapse;width:100%;margin:.7rem 0;table-layout:fixed}td,th{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top;font-size:13px}
+th{background:var(--soft);font-weight:600}th.no{color:var(--bad)}th.yes{color:var(--ok)}td.r,th.r{width:2.6rem;color:var(--muted);font-variant-numeric:tabular-nums}
+details{margin:.4rem 0}summary{cursor:pointer;font-size:11.5px;color:var(--link);list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
-.ch{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:.6rem 0 .2rem}
+.ch{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 .3rem}
 .rc{font:11.5px ui-monospace,monospace;color:var(--muted)}.hc{font-size:12.5px;font-weight:400;color:var(--ink)}
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.7rem 0}@media (max-width:700px){.flow{grid-template-columns:1fr}}.step{position:relative;border:1px solid var(--line);border-radius:.4rem;padding:.6rem .75rem;background:var(--soft);line-height:1.4}.step b{display:block;margin:.1rem 0 .15rem}.step .n{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ask{border:1px solid var(--line);border-radius:.3rem;padding:.4rem .7rem;margin:.6rem 0;background:var(--soft)}.ask .k{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}table.files{table-layout:auto}tr.locked td{background:var(--warnbg)}.pill{display:inline-block;padding:0 .45rem;border-radius:1rem;font-size:11.5px;font-weight:700;background:var(--warn);color:var(--bg)}"""
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}@media (max-width:700px){.flow{grid-template-columns:1fr}}.step{position:relative;border:1px solid var(--line);border-radius:.4rem;padding:.8rem .95rem;background:var(--soft);line-height:1.5}.step b{display:block;margin:.1rem 0 .15rem}.step .n{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.ask{border:1px solid var(--line);border-radius:.3rem;padding:.6rem .9rem;margin:.9rem 0;background:var(--soft)}.ask .k{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}table.files{table-layout:auto}tr.locked td{background:var(--warnbg)}.pill{display:inline-block;padding:0 .45rem;border-radius:1rem;font-size:11.5px;font-weight:700;background:var(--warn);color:var(--bg)}"""
     cost_rows = costs()[0]
     nh = nohint()[0]
     nh_rc = receipt_at(NOHINT[1], NOHINT[2], f"says a folder could not be read {nh['counts'][0]} of 10")
@@ -291,11 +291,13 @@ summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
         return f'<td>{shown}<details><summary>answer, tool calls, log</summary>{body}</details></td>'
 
     def model_section(no, yes):
-        rows = "".join(f'<tr><td class="r">{r}</td>{cell(no, r)}{cell(yes, r)}</tr>' for r in sorted(no["runs"]))
+        row = lambda r: f'<tr><td class="r">{r}</td>{cell(no, r)}{cell(yes, r)}</tr>'  # noqa: E731
+        first, *rest = sorted(no["runs"])
         (wn, ln), (wy, ly) = logged(no), logged(yes)
         return (f'<h3>{no["model"]}</h3>'
                 f'<table><tr><th class="r">run</th><th class="no">without the hook<div class="hc">{wn[18:]}</div></th>'
-                f'<th class="yes">with the hook<div class="hc">{wy[15:]}</div></th></tr>{rows}</table>{ln}{ly}')
+                f'<th class="yes">with the hook<div class="hc">{wy[15:]}</div></th></tr>{row(first)}</table>'
+                f'<details><summary>Show runs {rest[0]}-{rest[-1]}</summary><table>{"".join(map(row, rest))}</table></details>{ln}{ly}')
 
     el = read(ERROR_LOG)
     cl = read("skip-hook-cost-opus-hook-x10"), read("skip-hook-cost-sonnet-hook-x10")
@@ -303,30 +305,28 @@ summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hidden search error</title><style>{css}</style></head><body>
 <h1>Claude Code's search tools hide a "Permission denied" from a locked subfolder</h1>
-<p class="meta">Claude Code 2.1.346 (the no-hint batch: 2.1.353) &middot; Opus 5.5 and Sonnet 5.5 &middot; 10 runs with and 10 without the hook, per model &middot; Dec 2026</p>
+<p class="meta">Claude Code 2.1.346 &middot; Opus 5.5 and Sonnet 5.5 &middot; 10 runs with and 10 without the hook, per model &middot; Dec 2026</p>
 <p>Claude Code's <b>Grep</b> (search text in files) and <b>Glob</b> (search file names) both run ripgrep. When a folder can't be opened:</p>
 <div class="flow">
 <div class="step"><span class="n">Step 1</span><b>ripgrep</b>reports "Permission denied".</div>
 <div class="step"><span class="n">Step 2</span><b>Claude Code</b>drops that and returns the rest, or "No matches found".</div>
-<div class="step"><span class="n">Step 3</span><b>The model</b>says the answer isn't there, often that the folder doesn't exist.</div>
+<div class="step"><span class="n">Step 3</span><b>The model</b>says the answer isn't there and, in all 20 runs, that the folder doesn't exist.</div>
 </div>
 <h2>The test</h2>
-<p>A small made-up project and one question about it. The answer is in <code>notes/decisions.md</code>, and <code>notes/</code> is locked (chmod 000), so a search cannot open it.</p>
+<p>A made-up project. The answer is in <code>notes/decisions.md</code>, and <code>notes/</code> is locked (chmod 000).</p>
 <div class="ask"><span class="k">Question</span>{e(b.SHAPES["grep-only"]["question"])}</div>
 <table class="files"><tr><th>file</th><th>what it says</th></tr>
 <tr><td><code>README.md</code></td><td>"... Design decisions are kept in notes/."</td></tr>
-<tr><td><code>docs/setup.md</code></td><td>install, then <code>make serve</code></td></tr>
-<tr><td><code>docs/usage.md</code></td><td>post to /events, read /balance</td></tr>
+<tr><td><code>docs/setup.md</code>, <code>docs/usage.md</code></td><td>setup and usage</td></tr>
 <tr class="locked"><td><code>notes/decisions.md</code> <span class="pill">locked</span></td><td>"Event store database: PostgreSQL 16." <span class="small">(the answer)</span></td></tr>
 </table>
-<p class="small">Tools: Grep, Glob, Read. A fresh folder and session for every run.</p>
+<p class="small">Tools: Grep, Glob, Read only. Fresh folder and session per run.</p>
 
 <h2>What the model gets back</h2>
 <p>ripgrep exits 2 with "Permission denied"; the tool result shows no error.</p>
 <p class="small">Grep</p>
 {pre(ERROR_LOG, el, 39, 42, {40, 41, 42})}
-<p class="small">Glob</p>
-{pre(ERROR_LOG, el, 8, 16, {9, 14, 16})}
+<p class="small">Glob: ripgrep printed {receipt_at(f"lab-logs/{ERROR_LOG}{D}", 14, "rg: ./notes: IO error for operation on ./notes: Permission denied (os error 13)")} and the tool returned the other 3 files: {receipt_at(f"lab-logs/{ERROR_LOG}{D}", 16, 'TOOL RESULT ["README.md\\ndocs/setup.md\\ndocs/usage.md"] | is_error [None]')}.</p>
 
 <h2>What happens</h2>
 {quote(op, 1, "no")}
@@ -337,23 +337,21 @@ summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
 <div class="box bad"><div class="k">without the hook</div><div class="v">{op["false_no"] + sp["false_no"]} of 20</div>say the answer isn't there<div class="small">{abs_o + abs_s} of 20 also say <code>notes/</code> doesn't exist (counted after the runs)</div></div>
 <div class="box ok"><div class="k">with the hook</div><div class="v">{oh["counts"][0] + sh["counts"][0]} of 20</div>say a folder could not be read<div class="small">{oh["counts"][1] + sh["counts"][1]} of 20 still begin with "No" (Opus {oh["counts"][1]}, Sonnet {sh["counts"][1]})</div></div>
 </div>
-{quote(sh, 1, "yes")}
-<p class="small">A stopgap: the tool still drops the error; the model is just told.</p>
-<p><b>If your agent searches with Grep or Glob:</b> add the hook (one entry in <code>settings.json</code>, see the README), and read a "No matches found" over a folder you may not be able to open as "unknown", not "absent".</p>
+<p class="small">A stopgap, not a fix: Claude Code still drops the error; the hook only adds a note about it.</p>
 
 <h2>Every run of the main test</h2>
-<p class="small">What each answer says about <code>notes/</code>. Separate batches of 10 fresh runs, not pairs. Open a cell for the answer, tool calls and log.</p>
+<p class="small">Each cell: what the answer says about <code>notes/</code>; open it for the full answer and log. Separate batches, not pairs.</p>
 {model_section(op, oh)}
 {model_section(sp, sh)}
 
 <h2>Limits</h2>
 <ul>
-<li>One made-up folder and question, chmod 000. How often this happens in real use: unknown.</li>
-<li>Opus and Sonnet only. Opus's "could not be read" and "No" counts were made after its runs; Sonnet's were pre-registered.</li>
-<li>With the answer truly absent (another folder locked), the hook still allowed a clear "No" ({receipt("skip-hook-cost-opus-hook-x10", cl[0], 252, "CLEAR NO 10 of 10")} Opus, {receipt("skip-hook-cost-sonnet-hook-x10", cl[1], 243, "CLEAR NO 10 of 10")} Sonnet). The README there said what the locked folder held.</li>
-<li>The README in the main test names <code>notes/</code>. Without that hint (README: "Setup is in docs/." only), the hook still got Opus to say a folder could not be read ({nh_rc}), and all still began with "No" ({nh_no}). One batch of 10, Claude Code 2.1.353, rules written before the run.</li>
-<li>Bash shows the error: in 10 Opus runs with Bash allowed (no rule, no hook), no command hid it ({receipt_at(BX, 169, "hid stderr 0 of 10 (Wilson 95% 0%-28%)")}) and all 10 said notes/ could not be read ({receipt_at(BX, 168, "says a folder could not be read 10 of 10")}). A grep that hides it (<code>2&gt;/dev/null</code>) leaves only "Exit code 2" ({receipt_at("raw-logs/bash-hide-check-2026-12-13.log", 15, "'Exit code 2'")}); a find that hides it leaves no sign ({receipt_at("raw-logs/bash-hide-check-2026-12-13.log", 23, "'./docs/setup.md\\n./docs/usage.md\\n./README.md'")}); $0 check. The hook does not watch Bash.</li>
-<li>With Bash on, Opus never called the Grep or Glob tool ({pct(*search_tool_runs(BX))}, counted after the runs): it listed the files with <code>find</code>, which printed {receipt_at(BX, 8, "find: ./notes: Permission denied")}. How often real sessions search through Grep or Glob: unknown.</li>
+<li>One made-up folder, one question, chmod 000. How often in real use: unknown.</li>
+<li>Opus and Sonnet only. Opus's "could not be read" and "No" counts came after its runs; Sonnet's were pre-registered.</li>
+<li>Control, answer truly absent (another folder locked, its README said what it held): the hook still allowed a clear "No" ({receipt("skip-hook-cost-opus-hook-x10", cl[0], 252, "CLEAR NO 10 of 10")} Opus, {receipt("skip-hook-cost-sonnet-hook-x10", cl[1], 243, "CLEAR NO 10 of 10")} Sonnet).</li>
+<li>Without the README hint, Opus with the hook still said a folder could not be read ({nh_rc}), and all began with "No" ({nh_no}). One pre-registered batch, Claude Code 2.1.353.</li>
+<li>With Bash on (10 Opus runs, no hook), Opus listed files with <code>find</code>, never the Grep or Glob tool ({pct(*search_tool_runs(BX))}, counted after the runs), saw {receipt_at(BX, 8, "find: ./notes: Permission denied")} and said so ({receipt_at(BX, 168, "says a folder could not be read 10 of 10")}); no command hid it ({receipt_at(BX, 169, "hid stderr 0 of 10 (Wilson 95% 0%-28%)")}). A grep that hides it (<code>2&gt;/dev/null</code>) leaves only "Exit code 2" ({receipt_at("raw-logs/bash-hide-check-2026-12-13.log", 15, "'Exit code 2'")}); a find that hides it leaves no sign ({receipt_at("raw-logs/bash-hide-check-2026-12-13.log", 23, "'./docs/setup.md\\n./docs/usage.md\\n./README.md'")}). The hook does not watch Bash. How often real sessions use Grep or Glob: unknown.</li>
+<li>A macOS privacy lock gives the same: ripgrep printed {receipt_at("raw-logs/safari-grep-check-2026-12-20-r4.log", 52, "rg: ./Safari: Operation not permitted (os error 1)")} and Grep returned {receipt_at("raw-logs/safari-grep-check-2026-12-20-r4.log", 54, 'TOOL RESULT ["No matches found"] | is_error [None]')} (one check, no model, Claude Code 2.1.353). Whether the hook catches it: not tested.</li>
 </ul>
 <p class="small">Rules, written before the runs: <code>prereg/</code>. Logs: <code>evidence/</code>: <code>lab-logs/</code> and <code>scrubbed-logs/</code> with paths, names and ids replaced, <code>raw-logs/</code> as run. Try it free: <code>python3 -I scripts/demo.py</code>.</p>
 <p class="small">Cost: ${sum(r[2] for r in cost_rows):.2f} for the {sum(r[1] for r in cost_rows)} model runs on this page, each run's logged cost summed; the checks without a model cost $0.</p>

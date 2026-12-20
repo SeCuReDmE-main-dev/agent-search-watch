@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-20T19:18:36Z | python3 -m unittest discover -s tests -p test_report.py -k test_old_text_sizes_more_space
+[run-evidence] predicted eta=10s (s9 0s) | cost=$0 (no model)
+F
+======================================================================
+FAIL: test_old_text_sizes_more_space (test_report.Report.test_old_text_sizes_more_space)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 224, in test_old_text_sizes_more_space
+    self.assertTrue(want in page, want)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : body{font:14px/1.65 system-ui
+
+----------------------------------------------------------------------
+Ran 1 test in 0.067s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=1s (predicted eta=10s (s9 0s)) log=evidence/raw-logs/tighten-s10-tests-r1.log
+[run-evidence] privacy: 1 line with a private string (first :8)

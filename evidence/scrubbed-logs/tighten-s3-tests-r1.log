@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-20T18:53:38Z | python3 -m unittest discover -s tests -p test_report.py -k test_tighten_section3_glob_line
+[run-evidence] predicted eta=10s (s2 0s) | cost=$0 (no model)
+F
+======================================================================
+FAIL: test_tighten_section3_glob_line (test_report.Report.test_tighten_section3_glob_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 183, in test_tighten_section3_glob_line
+    self.assertTrue(want in page, want)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : data-at="lab-logs/glob-rg-check-2026-12-12.log:14"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.068s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=0s (predicted eta=10s (s2 0s)) log=evidence/raw-logs/tighten-s3-tests-r1.log
+[run-evidence] privacy: 1 line with a private string (first :8)

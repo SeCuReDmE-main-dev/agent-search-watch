@@ -1,0 +1,5 @@
+[run-evidence] 2026-12-20T19:01:48Z | python3 -I scripts/dev/scrub_logs.py --out <tmp>  evidence/raw-logs/tighten-s1-tests-r1.log evidence/raw-logs/tighten-s2-tests-r1.log evidence/raw-logs/tighten-s3-tests-r1.log evidence/raw-logs/tighten-s4-tests-r1.log evidence/raw-logs/tighten-s5-tests-r1.log evidence/raw-logs/tighten-s6-tests-r1.log
+[run-evidence] predicted eta=5s | cost=$0 (no model)
+ERROR: no such file: tighten-s6-tests-r1.log
+[run-evidence] exit=1 elapsed=0s (predicted eta=5s) log=evidence/raw-logs/tighten-scrub.log
+[run-evidence] privacy: 0 lines with a private string

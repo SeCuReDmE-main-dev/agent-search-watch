@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-20T19:15:34Z | python3 -m unittest discover -s tests -p test_report.py -k test_bigger_text
+[run-evidence] predicted eta=10s (s8 0s) | cost=$0 (no model)
+F
+======================================================================
+FAIL: test_bigger_text (test_report.Report.test_bigger_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 225, in test_bigger_text
+    self.assertTrue("h1{margin:0;font-size:1.5rem;" in page, "title back to 1.5rem, one line (<user>)")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : title back to 1.5rem, one line (<user>)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.066s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=0s (predicted eta=10s (s8 0s)) log=evidence/raw-logs/tighten-s9-tests-r1.log
+[run-evidence] privacy: 3 lines with a private string (first :8)

@@ -65,7 +65,7 @@ class Report(unittest.TestCase):
 
     def test_limits_grep_glob_line(self):
         page = report.page(report.build()[0])
-        self.assertIn("Opus never called the Grep or Glob tool (0 of 10, Wilson 95% 0%-28%", page)
+        self.assertIn("never the Grep or Glob tool (0 of 10, Wilson 95% 0%-28%, counted after the runs)", page)
         self.assertIn(f'data-at="{report.BX}:8"', page)
 
     def test_cost_sums_match_the_logged_cost_lines(self):
@@ -112,14 +112,13 @@ class Report(unittest.TestCase):
         out = "\n".join(str(c.args[0]) for c in pr.call_args_list)
         self.assertIn("called the Grep or Glob tool 0 of 10, Wilson 95% 0%-28%", out)
 
-    def test_action_line(self):
-        self.assertIn('<p><b>If your agent searches with Grep or Glob:</b> add the hook (one entry in <code>settings.json</code>, '
-                      'see the README), and read a "No matches found" over a folder you may not be able to open as "unknown", '
-                      'not "absent".</p>', report.page(report.build()[0]))
+    def test_no_action_line(self):  # my call 2026-12-20: the report states facts only; the README has "try it"
+        page = report.page(report.build()[0])
+        self.assertFalse("If your agent searches with Grep or Glob" in page, "action line")
 
     def test_overclaim_fixes(self):
         page = report.page(report.build()[0])
-        self.assertIn("The README there said what the locked folder held.", page)
+        self.assertIn("its README said what it held", page)
         self.assertNotIn("a locked folder with no such hint was not tested", page)  # tested since 2026-12-20 (no-hint arm)
         self.assertIn("Logs: <code>evidence/</code>: <code>lab-logs/</code> and <code>scrubbed-logs/</code> with paths, names "
                       "and ids replaced, <code>raw-logs/</code> as run.", page)
@@ -151,12 +150,80 @@ class Report(unittest.TestCase):
     def test_nohint_on_the_page_and_in_the_check(self):
         page = report.page(report.build()[0])
         self.assertIn(f'data-at="{report.NOHINT[1]}:266"', page)
-        self.assertIn("Without that hint", page)
+        self.assertIn("Without the README hint", page)
         self.assertIn("2.1.353", page)
         with mock.patch("builtins.print") as pr:
             self.assertEqual(report.main(["--check"]), 0)
         out = "\n".join(str(c.args[0]) for c in pr.call_args_list)
         self.assertIn(f"OK {report.NOHINT[1]}: false No 0 of 10, could not read 10, opens with No 10", out)
+
+    def test_tighten_section1_header(self):  # my call 2026-12-20: tighten the report, as short as possible
+        page = report.page(report.build()[0])
+        for want in ('<p class="meta">Claude Code 2.1.346 &middot; Opus 5.5',
+                     "says the answer isn't there and, in all 20 runs, that the folder doesn't exist."):
+            self.assertTrue(want in page, want)
+        for gone in ("no-hint batch", "often that the folder"):
+            self.assertFalse(gone in page, gone)
+
+    def test_tighten_section2_test(self):
+        page = report.page(report.build()[0])
+        for want in ("<p>A made-up project. The answer is in <code>notes/decisions.md</code>, and <code>notes/</code> is locked (chmod 000).</p>",
+                     "<tr><td><code>docs/setup.md</code>, <code>docs/usage.md</code></td><td>setup and usage</td></tr>",
+                     '<p class="small">Tools: Grep, Glob, Read only. Fresh folder and session per run.</p>'):
+            self.assertTrue(want in page, want)
+        for gone in ("A small made-up project", "post to /events", "A fresh folder and session for every run"):
+            self.assertFalse(gone in page, gone)
+
+    def test_tighten_section3_glob_line(self):
+        page = report.page(report.build()[0])
+        rel = "lab-logs/glob-rg-check-2026-12-12.log"
+        for want in (f'data-at="{rel}:14"', f'data-at="{rel}:16"', '<p class="small">Glob: ripgrep printed ',
+                     f'data-log="{rel}" data-from="39" data-to="42"'):
+            self.assertTrue(want in page, want)
+        self.assertFalse(f'data-log="{rel}" data-from="8"' in page, "the 9-line Glob block")
+
+    def test_tighten_section4_verdict(self):
+        page = report.page(report.build()[0])
+        want = '<p class="small">A stopgap, not a fix: Claude Code still drops the error; the hook only adds a note about it.</p>'
+        self.assertTrue(want in page, want)
+        self.assertFalse('<blockquote class="yes">' in page, "the green Sonnet quote")
+        self.assertFalse("the model is just told" in page, "old stopgap line")
+
+    def test_tighten_section5_intro(self):
+        page = report.page(report.build()[0])
+        want = ('<p class="small">Each cell: what the answer says about <code>notes/</code>; open it for the full answer and log. '
+                'Separate batches, not pairs.</p>')
+        self.assertTrue(want in page, want)
+        self.assertFalse("Open a cell for the answer" in page, "old intro")
+
+    def test_tighten_section6_limits(self):
+        page = report.page(report.build()[0])
+        lim = page[page.index("<h2>Limits</h2>"):page.index("</ul>", page.index("<h2>Limits</h2>"))]
+        self.assertEqual(lim.count("<li>"), 6)  # 6 before: 2 Bash bullets merged, the Safari bullet added
+        for want in ("<li>One made-up folder, one question, chmod 000. How often in real use: unknown.</li>",
+                     'data-at="raw-logs/safari-grep-check-2026-12-20-r4.log:52"',
+                     'data-at="raw-logs/safari-grep-check-2026-12-20-r4.log:54"',
+                     "Whether the hook catches it: not tested."):
+            self.assertTrue(want in lim, want)
+        for gone in ("Bash shows the error:", "With Bash on, Opus never called"):
+            self.assertFalse(gone in lim, gone)
+
+    def test_run1_shown_rest_folded(self):
+        page = report.page(report.build()[0])
+        self.assertEqual(page.count("<summary>Show runs 2-10</summary>"), 2)  # one per model
+        for model in ("Opus 5.5", "Sonnet 5.5"):
+            sec = page[page.index(f"<h3>{model}</h3>"):]
+            first, fold = sec.index('<td class="r">1</td>'), sec.index("<summary>Show runs 2-10</summary>")
+            self.assertTrue(first < fold < sec.index('<td class="r">2</td>') < sec.index('<td class="r">10</td>'), model)
+
+    def test_old_text_sizes_more_space(self):  # my call 2026-12-20: more space, but the text sizes as before
+        page = report.page(report.build()[0])
+        for want in ("body{font:14px/1.65 system-ui", ".small{color:var(--muted);font-size:12.5px}", "font-size:13px}",
+                     "summary{cursor:pointer;font-size:11.5px", "h1{margin:0;font-size:1.5rem;", "p{margin:.7rem 0}",
+                     "li{margin:.6rem 0}", "padding:.55rem .7rem;"):
+            self.assertTrue(want in page, want)
+        for gone in ("font:16px", "font-size:14.5px", "font-size:1.25rem"):
+            self.assertFalse(gone in page, gone)
 
     def test_check_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
