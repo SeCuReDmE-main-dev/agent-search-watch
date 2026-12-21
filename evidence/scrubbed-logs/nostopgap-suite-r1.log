@@ -1,0 +1,18 @@
+[run-evidence] 2026-12-20T22:53:11Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~8s (readme-last-read-suite 8s) | cost=0 (local)
+.............................................................F..............................................................................
+======================================================================
+FAIL: test_tighten_section4_verdict (test_report.Report.test_tighten_section4_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 189, in test_tighten_section4_verdict
+    self.assertTrue(want in page, want)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : <p class="small">It doesn't fix the search. Claude Code still drops the error, and the hook only adds a note about it.</p>
+
+----------------------------------------------------------------------
+Ran 140 tests in 9.546s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=10s (predicted eta=~8s (readme-last-read-suite 8s)) log=evidence/raw-logs/nostopgap-suite-r1.log
+[run-evidence] privacy: 1 line with a private string (first :8)

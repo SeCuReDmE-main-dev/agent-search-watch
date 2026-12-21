@@ -68,6 +68,19 @@ class Report(unittest.TestCase):
         self.assertIn("never the Grep or Glob tool (0 of 10, Wilson 95% 0%-28%, counted after the runs)", page)
         self.assertIn(f'data-at="{report.BX}:8"', page)
 
+    def test_limits_default_tools_line(self):  # my call 2026-12-21: the docs line the README and article already have
+        page = report.page(report.build()[0])
+        lim = page[page.index("<h2>Limits</h2>"):page.index("</ul>", page.index("<h2>Limits</h2>"))]
+        self.assertIn("Claude Code's docs say Grep and Glob are absent by default on macOS, Linux and WSL, where Claude "
+                      "searches through Bash", lim)
+        self.assertIn('href="https://code.claude.com/docs/en/tools-reference"', lim)
+        self.assertEqual(lim.count("<li>"), 6)  # added to the Bash bullet, no new bullet
+
+    def test_title_says_drop_not_hide(self):  # my call 2026-12-21: "hide" reads as intended; the tool drops the error
+        page = report.page(report.build()[0])
+        self.assertIn('<h1>Claude Code\'s search tools drop a "Permission denied" from a locked subfolder</h1>', page)
+        self.assertNotIn("search tools hide", page)
+
     def test_cost_sums_match_the_logged_cost_lines(self):
         rows, problems = report.costs()
         self.assertEqual(problems, [])
@@ -184,8 +197,10 @@ class Report(unittest.TestCase):
 
     def test_tighten_section4_verdict(self):
         page = report.page(report.build()[0])
-        want = '<p class="small">A stopgap, not a fix: Claude Code still drops the error; the hook only adds a note about it.</p>'
+        want = ('<p class="small">It doesn\'t fix the search. Claude Code still drops the error, and the hook only adds a note'
+                ' about it.</p>')  # my call 2026-12-20: "stopgap" dropped, same words as the article and README
         self.assertTrue(want in page, want)
+        self.assertFalse("stopgap" in page, "the word stopgap")
         self.assertFalse('<blockquote class="yes">' in page, "the green Sonnet quote")
         self.assertFalse("the model is just told" in page, "old stopgap line")
 

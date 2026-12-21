@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-20T22:41:04Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~8s (tighten-suite-r5 7.5s) | cost=0 (local)
+............................................................................................................................................
+----------------------------------------------------------------------
+Ran 140 tests in 7.536s
+
+OK
+[run-evidence] exit=0 elapsed=8s (predicted eta=~8s (tighten-suite-r5 7.5s)) log=evidence/raw-logs/readme-last-read-suite.log
+[run-evidence] privacy: 0 lines with a private string

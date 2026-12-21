@@ -4,8 +4,8 @@
 Why: Claude Code's Grep and Glob skip a folder they cannot open with no error, so the result looks the same as a true
 0 (evidence/raw-logs/grep-silent-check-2026-12-12-r2.log :25 vs :9). After each search this hook walks the searched
 path itself; when a folder could not be opened it adds one line next to the tool result, through
-hookSpecificOutput.additionalContext. Quiet when nothing was skipped. No model call. A potential stopgap, not a fix:
-it sees only folders it cannot open (permission denied), not any other reason a search may miss.
+hookSpecificOutput.additionalContext. Quiet when nothing was skipped. No model call. It doesn't fix the search,
+and it sees only folders it cannot open (permission denied), not any other reason a search may miss.
 
 Settings (matcher must be anchored, the docs test it as an unanchored regex):
   "PostToolUse": [{"matcher": "^(Grep|Glob)$", "hooks": [{"type": "command",

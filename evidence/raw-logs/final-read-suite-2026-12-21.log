@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-21T15:30:58Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~8s (nostopgap-suite-r2: 8.2s) | cost=$0 (no model)
+............................................................................................................................................
+----------------------------------------------------------------------
+Ran 140 tests in 7.749s
+
+OK
+[run-evidence] exit=0 elapsed=8s (predicted eta=~8s (nostopgap-suite-r2: 8.2s)) log=evidence/raw-logs/final-read-suite-2026-12-21.log
+[run-evidence] privacy: 0 lines with a private string

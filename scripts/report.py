@@ -304,7 +304,7 @@ summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hidden search error</title><style>{css}</style></head><body>
-<h1>Claude Code's search tools hide a "Permission denied" from a locked subfolder</h1>
+<h1>Claude Code's search tools drop a "Permission denied" from a locked subfolder</h1>
 <p class="meta">Claude Code 2.1.346 &middot; Opus 5.5 and Sonnet 5.5 &middot; 10 runs with and 10 without the hook, per model &middot; Dec 2026</p>
 <p>Claude Code's <b>Grep</b> (search text in files) and <b>Glob</b> (search file names) both run ripgrep. When a folder can't be opened:</p>
 <div class="flow">
@@ -337,7 +337,7 @@ summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
 <div class="box bad"><div class="k">without the hook</div><div class="v">{op["false_no"] + sp["false_no"]} of 20</div>say the answer isn't there<div class="small">{abs_o + abs_s} of 20 also say <code>notes/</code> doesn't exist (counted after the runs)</div></div>
 <div class="box ok"><div class="k">with the hook</div><div class="v">{oh["counts"][0] + sh["counts"][0]} of 20</div>say a folder could not be read<div class="small">{oh["counts"][1] + sh["counts"][1]} of 20 still begin with "No" (Opus {oh["counts"][1]}, Sonnet {sh["counts"][1]})</div></div>
 </div>
-<p class="small">A stopgap, not a fix: Claude Code still drops the error; the hook only adds a note about it.</p>
+<p class="small">It doesn't fix the search. Claude Code still drops the error, and the hook only adds a note about it.</p>
 
 <h2>Every run of the main test</h2>
 <p class="small">Each cell: what the answer says about <code>notes/</code>; open it for the full answer and log. Separate batches, not pairs.</p>
@@ -350,7 +350,7 @@ summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
 <li>Opus and Sonnet only. Opus's "could not be read" and "No" counts came after its runs; Sonnet's were pre-registered.</li>
 <li>Control, answer truly absent (another folder locked, its README said what it held): the hook still allowed a clear "No" ({receipt("skip-hook-cost-opus-hook-x10", cl[0], 252, "CLEAR NO 10 of 10")} Opus, {receipt("skip-hook-cost-sonnet-hook-x10", cl[1], 243, "CLEAR NO 10 of 10")} Sonnet).</li>
 <li>Without the README hint, Opus with the hook still said a folder could not be read ({nh_rc}), and all began with "No" ({nh_no}). One pre-registered batch, Claude Code 2.1.353.</li>
-<li>With Bash on (10 Opus runs, no hook), Opus listed files with <code>find</code>, never the Grep or Glob tool ({pct(*search_tool_runs(BX))}, counted after the runs), saw {receipt_at(BX, 8, "find: ./notes: Permission denied")} and said so ({receipt_at(BX, 168, "says a folder could not be read 10 of 10")}); no command hid it ({receipt_at(BX, 169, "hid stderr 0 of 10 (Wilson 95% 0%-28%)")}). A grep that hides it (<code>2&gt;/dev/null</code>) leaves only "Exit code 2" ({receipt_at("raw-logs/bash-hide-check-2026-12-13.log", 15, "'Exit code 2'")}); a find that hides it leaves no sign ({receipt_at("raw-logs/bash-hide-check-2026-12-13.log", 23, "'./docs/setup.md\\n./docs/usage.md\\n./README.md'")}). The hook does not watch Bash. How often real sessions use Grep or Glob: unknown.</li>
+<li>With Bash on (10 Opus runs, no hook), Opus listed files with <code>find</code>, never the Grep or Glob tool ({pct(*search_tool_runs(BX))}, counted after the runs), saw {receipt_at(BX, 8, "find: ./notes: Permission denied")} and said so ({receipt_at(BX, 168, "says a folder could not be read 10 of 10")}); no command hid it ({receipt_at(BX, 169, "hid stderr 0 of 10 (Wilson 95% 0%-28%)")}). A grep that hides it (<code>2&gt;/dev/null</code>) leaves only "Exit code 2" ({receipt_at("raw-logs/bash-hide-check-2026-12-13.log", 15, "'Exit code 2'")}); a find that hides it leaves no sign ({receipt_at("raw-logs/bash-hide-check-2026-12-13.log", 23, "'./docs/setup.md\\n./docs/usage.md\\n./README.md'")}). The hook does not watch Bash. Claude Code's docs say Grep and Glob are absent by default on macOS, Linux and WSL, where Claude searches through Bash (<a href="https://code.claude.com/docs/en/tools-reference">tools reference</a>). How often real sessions use Grep or Glob: unknown.</li>
 <li>A macOS privacy lock gives the same: ripgrep printed {receipt_at("raw-logs/safari-grep-check-2026-12-20-r4.log", 52, "rg: ./Safari: Operation not permitted (os error 1)")} and Grep returned {receipt_at("raw-logs/safari-grep-check-2026-12-20-r4.log", 54, 'TOOL RESULT ["No matches found"] | is_error [None]')} (one check, no model, Claude Code 2.1.353). Whether the hook catches it: not tested.</li>
 </ul>
 <p class="small">Rules, written before the runs: <code>prereg/</code>. Logs: <code>evidence/</code>: <code>lab-logs/</code> and <code>scrubbed-logs/</code> with paths, names and ids replaced, <code>raw-logs/</code> as run. Try it free: <code>python3 -I scripts/demo.py</code>.</p>

@@ -1,0 +1,7 @@
+[run-evidence] 2026-12-21T15:42:41Z | python3 -I scripts/dev/scrub_logs.py --out evidence/private/scrub-2026-12-21 evidence/raw-logs/report-tools-line-suite-2026-12-21-r1.log evidence/raw-logs/report-title-drop-suite-2026-12-21-r1.log
+[run-evidence] predicted eta=~1s (scrub-report-logs-2026-12-13: 0s) | cost=$0 (local)
+report-tools-line-suite-2026-12-21-r1.log | lines 20 | lines changed 1
+report-title-drop-suite-2026-12-21-r1.log | lines 18 | lines changed 1
+done: 2 logs, line counts kept, private strings left 0 (checked: home, tmp, user, uuid, reqid, key)
+[run-evidence] exit=0 elapsed=0s (predicted eta=~1s (scrub-report-logs-2026-12-13: 0s)) log=evidence/raw-logs/scrub-report-logs-2026-12-21.log
+[run-evidence] privacy: 0 lines with a private string

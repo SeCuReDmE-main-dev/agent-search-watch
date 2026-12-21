@@ -1,0 +1,20 @@
+[run-evidence] 2026-12-21T15:36:40Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~8s (final-read-suite: 8s) | cost=$0 (no model)
+...........................................F.................................................................................................
+======================================================================
+FAIL: test_limits_default_tools_line (test_report.Report.test_limits_default_tools_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 74, in test_limits_default_tools_line
+    self.assertIn("Claude Code's docs say Grep and Glob are absent by default on macOS, Linux and WSL, where Claude "
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "searches through Bash", lim)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Claude Code's docs say Grep and Glob are absent by default on macOS, Linux and WSL, where Claude searches through Bash" not found in '<h2>Limits</h2>\n<ul>\n<li>One made-up folder, one question, chmod 000. How often in real use: unknown.</li>\n<li>Opus and Sonnet only. Opus\'s "could not be read" and "No" counts came after its runs; Sonnet\'s were pre-registered.</li>\n<li>Control, answer truly absent (another folder locked, its README said what it held): the hook still allowed a clear "No" (<span class="rc" data-at="lab-logs/skip-hook-cost-opus-hook-x10-2026-12-12.log:252">CLEAR NO 10 of 10</span> Opus, <span class="rc" data-at="lab-logs/skip-hook-cost-sonnet-hook-x10-2026-12-12.log:243">CLEAR NO 10 of 10</span> Sonnet).</li>\n<li>Without the README hint, Opus with the hook still said a folder could not be read (<span class="rc" data-at="scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log:266">says a folder could not be read 10 of 10</span>), and all began with "No" (<span class="rc" data-at="scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log:266">first sentence opens with No 10 of 10</span>). One pre-registered batch, Claude Code 2.1.353.</li>\n<li>With Bash on (10 Opus runs, no hook), Opus listed files with <code>find</code>, never the Grep or Glob tool (0 of 10, Wilson 95% 0%-28%, counted after the runs), saw <span class="rc" data-at="scrubbed-logs/bash-hide-opus-x10-2026-12-13.log:8">find: ./notes: Permission denied</span> and said so (<span class="rc" data-at="scrubbed-logs/bash-hide-opus-x10-2026-12-13.log:168">says a folder could not be read 10 of 10</span>); no command hid it (<span class="rc" data-at="scrubbed-logs/bash-hide-opus-x10-2026-12-13.log:169">hid stderr 0 of 10 (Wilson 95% 0%-28%)</span>). A grep that hides it (<code>2&gt;/dev/null</code>) leaves only "Exit code 2" (<span class="rc" data-at="raw-logs/bash-hide-check-2026-12-13.log:15">&#x27;Exit code 2&#x27;</span>); a find that hides it leaves no sign (<span class="rc" data-at="raw-logs/bash-hide-check-2026-12-13.log:23">&#x27;./docs/setup.md\\n./docs/usage.md\\n./README.md&#x27;</span>). The hook does not watch Bash. How often real sessions use Grep or Glob: unknown.</li>\n<li>A macOS privacy lock gives the same: ripgrep printed <span class="rc" data-at="raw-logs/safari-grep-check-2026-12-20-r4.log:52">rg: ./Safari: Operation not permitted (os error 1)</span> and Grep returned <span class="rc" data-at="raw-logs/safari-grep-check-2026-12-20-r4.log:54">TOOL RESULT [&quot;No matches found&quot;] | is_error [None]</span> (one check, no model, Claude Code 2.1.353). Whether the hook catches it: not tested.</li>\n'
+
+----------------------------------------------------------------------
+Ran 141 tests in 7.371s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=8s (predicted eta=~8s (final-read-suite: 8s)) log=evidence/raw-logs/report-tools-line-suite-2026-12-21-r1.log
+[run-evidence] privacy: 1 line with a private string (first :8)
