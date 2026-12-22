@@ -103,6 +103,6 @@ something is absent. Of 35 such claims, 5 were shown wrong and 18 never checked
 ([label-count :15 :16](evidence/lab-logs/label-count-2026-11-29-r3.log)). Run over 16 wrong answers from these
 tests, it fired on none ([:30](evidence/lab-logs/guard-on-opus-runs-2026-12-12.log)).
 
-The article tells the whole story, the guard included: <dev.to link>.
+The article tells the whole story, the guard included: https://dev.to/sara_bezjak/claude-codes-search-couldnt-open-a-locked-folder-the-model-said-it-didnt-exist-1i4c.
 
 MIT license.
