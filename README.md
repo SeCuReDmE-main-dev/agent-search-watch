@@ -101,7 +101,12 @@ hint, 2.1.355, 10 runs each: it opened with "No" in **3 of 10** ([a :135](eviden
 against **10 of 10** with the note next to the result ([a :136](evidence/scrubbed-logs/incomplete-note-opus-x5a-2026-12-22.log), [b :131](evidence/scrubbed-logs/incomplete-note-opus-x5b-2026-12-22.log)). Both
 said a folder could not be read, 10 of 10. The two differ in wording as well as place. Wilson 95%: 3 of 10 = 11%-60%.
 
-**Limits.** One made-up folder, two questions, three models. Only folders the process cannot open. How often real sessions search through Grep or Glob: unknown.
+Control: the answer truly absent, an unrelated folder locked, so "No" is the right opening. It opened with "No" in 8 of
+10 with INCOMPLETE ([a :144](evidence/scrubbed-logs/incomplete-control-result-opus-x5a-2026-12-22.log), [b :146](evidence/scrubbed-logs/incomplete-control-result-opus-x5b-2026-12-22.log)) and 10 of 10 with the note
+([a :143](evidence/scrubbed-logs/incomplete-control-note-opus-x5a-2026-12-22.log), [b :143](evidence/scrubbed-logs/incomplete-control-note-opus-x5b-2026-12-22.log)). The intervals overlap (49%-94%, 72%-100%), so no
+claim either way. The shipped hook is unchanged.
+
+**Limits.** One made-up folder, two questions, three models. Only folders the process cannot open. A locked file inside an open folder is a known gap, found by a reader: Grep drops that error too, and the hook says nothing ([:11-:13](evidence/raw-logs/locked-file-check-2026-12-22.log)). How often real sessions search through Grep or Glob: unknown.
 
 ## Rerun it
 

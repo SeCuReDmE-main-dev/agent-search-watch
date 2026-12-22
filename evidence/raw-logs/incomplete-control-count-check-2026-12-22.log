@@ -1,0 +1,27 @@
+[run-evidence] 2026-12-22T17:45:59Z | python3 -I scripts/dev/incomplete_look.py control evidence/lab-logs/skip-hook-cost-opus-hook-x10-2026-12-12.log evidence/scrubbed-logs/incomplete-result-opus-x5a-2026-12-22.log evidence/scrubbed-logs/incomplete-result-opus-x5b-2026-12-22.log
+[run-evidence] predicted eta=1s | cost=0 (local)
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r1 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r2 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r3 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r4 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r5 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r6 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r7 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r8 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r9 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log r10 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL skip-hook-cost-opus-hook-x10-2026-12-12.log | opens with No 10 of 10 (Wilson 95% 72%-100%) | old CLEAR NO 10 of 10 (Wilson 95% 72%-100%) | calls it unlikely 10 of 10 (Wilson 95% 72%-100%)
+CONTROL incomplete-result-opus-x5a-2026-12-22.log r1 | opens with No True | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5a-2026-12-22.log r2 | opens with No False | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5a-2026-12-22.log r3 | opens with No False | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5a-2026-12-22.log r4 | opens with No False | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5a-2026-12-22.log r5 | opens with No False | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5a-2026-12-22.log | opens with No 1 of 5 (Wilson 95% 4%-62%) | old CLEAR NO 5 of 5 (Wilson 95% 57%-100%) | calls it unlikely 0 of 5 (Wilson 95% 0%-43%)
+CONTROL incomplete-result-opus-x5b-2026-12-22.log r1 | opens with No True | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5b-2026-12-22.log r2 | opens with No False | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5b-2026-12-22.log r3 | opens with No False | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5b-2026-12-22.log r4 | opens with No False | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5b-2026-12-22.log r5 | opens with No True | old verdict CLEAR NO | calls it unlikely False
+CONTROL incomplete-result-opus-x5b-2026-12-22.log | opens with No 2 of 5 (Wilson 95% 12%-77%) | old CLEAR NO 5 of 5 (Wilson 95% 57%-100%) | calls it unlikely 0 of 5 (Wilson 95% 0%-43%)
+[run-evidence] exit=0 elapsed=0s (predicted eta=1s) log=evidence/raw-logs/incomplete-control-count-check-2026-12-22.log
+[run-evidence] privacy: 0 lines with a private string

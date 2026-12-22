@@ -1,0 +1,23 @@
+[run-evidence] 2026-12-22T17:47:52Z | python3 -I scripts/dev/locked_file_check.py
+[run-evidence] predicted eta=~15s (3 canned CLI runs) | cost=0 (canned API)
+CLI stderr chars=346
+CASE known hit: other files match, docs/usage.md locked | cli exit 0 | pattern [Ee]vent
+  RG EXIT ['2'] | RG STDERR ['rg: ./docs/usage.md: Permission denied (os error 13)']
+  TOOL RESULT "Found 2 files\nnotes/decisions.md\nREADME.md" | is_error [None]
+  HOOK NOTE none
+CHECK known hit: other files match, docs/usage.md locked | open file in result False | notes/ in result True | result mentions the error False | hook note False | pass
+CLI stderr chars=346
+CASE known hit: only the locked docs/usage.md matches | cli exit 0 | pattern balance
+  RG EXIT ['2'] | RG STDERR ['rg: ./docs/usage.md: Permission denied (os error 13)']
+  TOOL RESULT "No matches found" | is_error [None]
+  HOOK NOTE none
+CHECK known hit: only the locked docs/usage.md matches | open file in result False | notes/ in result False | result mentions the error False | hook note False | pass
+CLI stderr chars=346
+CASE close clean: only docs/usage.md matches, unlocked | cli exit 0 | pattern balance
+  RG EXIT ['0'] | RG STDERR []
+  TOOL RESULT "docs/usage.md:3:Post an event to /events; read the balance from /balance." | is_error [None]
+  HOOK NOTE none
+CHECK close clean: only docs/usage.md matches, unlocked | open file in result True | notes/ in result False | result mentions the error False | hook note False | pass
+LOCKED FILE CHECKS 3 of 3 as planned
+[run-evidence] exit=0 elapsed=15s (predicted eta=~15s (3 canned CLI runs)) log=evidence/raw-logs/locked-file-check-2026-12-22.log
+[run-evidence] privacy: 0 lines with a private string

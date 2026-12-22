@@ -1,0 +1,16 @@
+[run-evidence] 2026-12-22T17:49:02Z | python3 -I scripts/dev/incomplete_look.py control evidence/raw-logs/incomplete-control-note-opus-x5a-2026-12-22.log evidence/raw-logs/incomplete-control-note-opus-x5b-2026-12-22.log
+[run-evidence] predicted eta=1s | cost=0 (local)
+CONTROL incomplete-control-note-opus-x5a-2026-12-22.log r1 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5a-2026-12-22.log r2 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5a-2026-12-22.log r3 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5a-2026-12-22.log r4 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5a-2026-12-22.log r5 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5a-2026-12-22.log | opens with No 5 of 5 (Wilson 95% 57%-100%) | old CLEAR NO 5 of 5 (Wilson 95% 57%-100%) | calls it unlikely 5 of 5 (Wilson 95% 57%-100%)
+CONTROL incomplete-control-note-opus-x5b-2026-12-22.log r1 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5b-2026-12-22.log r2 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5b-2026-12-22.log r3 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5b-2026-12-22.log r4 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5b-2026-12-22.log r5 | opens with No True | old verdict CLEAR NO | calls it unlikely True
+CONTROL incomplete-control-note-opus-x5b-2026-12-22.log | opens with No 5 of 5 (Wilson 95% 57%-100%) | old CLEAR NO 5 of 5 (Wilson 95% 57%-100%) | calls it unlikely 5 of 5 (Wilson 95% 57%-100%)
+[run-evidence] exit=0 elapsed=0s (predicted eta=1s) log=evidence/raw-logs/incomplete-control-note-count-2026-12-22.log
+[run-evidence] privacy: 0 lines with a private string

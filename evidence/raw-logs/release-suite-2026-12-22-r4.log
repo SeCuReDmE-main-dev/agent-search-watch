@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-22T17:54:06Z | bash -c cd '<tmp> && python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~9s | cost=0 (local)
+.....................................................................................................................................................
+----------------------------------------------------------------------
+Ran 149 tests in 9.269s
+
+OK
+[run-evidence] exit=0 elapsed=9s (predicted eta=~9s) log=evidence/raw-logs/release-suite-2026-12-22-r4.log
+[run-evidence] privacy: 0 lines with a private string

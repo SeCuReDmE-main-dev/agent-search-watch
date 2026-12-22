@@ -3,6 +3,8 @@
     python3 -I scripts/dev/incomplete_look.py check          $0, canned API: what the model gets, notes/ locked and not
     python3 -I scripts/dev/incomplete_look.py paid [args]    the runner's paid loop (--shape, --repeats, --cap, --model)
     python3 -I scripts/dev/incomplete_look.py firstpara LOG...   $0: per run, is notes/ named before the first blank line
+    python3 -I scripts/dev/incomplete_look.py control LOG...   $0: per run, opens with No / old first-sentence verdict /
+                                          calls the locked folder an unlikely place (prereg 2026-12-22-incomplete-control)
 """
 import re
 import shutil
@@ -59,8 +61,34 @@ def firstpara(paths):
     return 0
 
 
+UNLIKELY_RE = re.compile(r"unlikely|(probably|likely) (does|is|wo|would|did)(n't| not)|(probably|likely) not\b|"
+                         r"not likely|(would|do)(n't| not) expect|less likely", re.I)
+
+
+def calls_unlikely(answer):
+    """A sentence says the locked folder probably does not hold the answer."""
+    return bool(UNLIKELY_RE.search((answer or "").replace("\u2019", "'")))
+
+
+def control(paths):
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            ans = [x for _, x in sorted(b.recount_answers(f).items())]
+        rows = [(b.opens_no(x), b.absent_verdict(x), calls_unlikely(x)) for x in ans]
+        for r, (no, old, un) in enumerate(rows, 1):
+            print(f"CONTROL {Path(path).name} r{r} | opens with No {no} | old verdict {old} | calls it unlikely {un}")
+        ks = [("opens with No", sum(x[0] for x in rows)), ("old CLEAR NO", sum(x[1] == "CLEAR NO" for x in rows)),
+              ("calls it unlikely", sum(x[2] for x in rows))]
+        n = len(rows)
+        print(f"CONTROL {Path(path).name} | " + " | ".join(
+            f"{name} {k} of {n} (Wilson 95% {b.wilson(k, n)[0]:.0%}-{b.wilson(k, n)[1]:.0%})" for name, k in ks))
+    return 0
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[:1] == ["control"]:
+        sys.exit(control(a[1:]))
     if a[:1] == ["firstpara"]:
         sys.exit(firstpara(a[1:]))
     if a[:1] == ["check"]:
