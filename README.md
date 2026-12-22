@@ -115,7 +115,7 @@ Python 3 only. Steps 1-3 cost $0 and need no key.
 1. `python3 -I scripts/demo.py` - last line `RESULT known hit pass, close clean pass`.
 2. `python3 -I scripts/report.py --check` - rebuilds the report's numbers from the logs: 10 lines `OK ...`; a `MISMATCH`
    exits 1.
-3. `python3 -I -m unittest discover -s tests` - `Ran 149 tests`, `OK`.
+3. `python3 -I -m unittest discover -s tests` - `Ran 156 tests`, `OK`.
 4. Optional, about $0.04 (`ANTHROPIC_API_KEY`, the `claude` CLI): one Opus run with the hook, no install needed:
    `python3 -I scripts/dev/b31_run.py paid --shape grep-only --hook --repeats 1 --cap 0.10 --model claude-opus-5-5`.
    Read `ADMIT r1 | says a folder could not be read True`. One run is not a rate.
