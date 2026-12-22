@@ -1,0 +1,5 @@
+[run-evidence] 2026-12-22T13:52:05Z | shasum -a 256 prereg/2026-12-22-incomplete-result.md
+[run-evidence] predicted eta=1s | cost=0 (local)
+f1ea8d8bb9abe85ea8ac8590e428afe7231b3dd74a0750b8d6e2e4e2ca2b54a4  prereg/2026-12-22-incomplete-result.md
+[run-evidence] exit=0 elapsed=0s (predicted eta=1s) log=evidence/raw-logs/incomplete-prereg-sha-2026-12-22.log
+[run-evidence] privacy: 0 lines with a private string

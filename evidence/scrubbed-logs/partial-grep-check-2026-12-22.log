@@ -1,0 +1,36 @@
+[run-evidence] 2026-12-22T13:20:31Z | python3 -I scripts/dev/partial_grep_check.py
+[run-evidence] predicted eta=~30s (safari-grep-check r4: 24s for 4 cases) | cost=0 (canned API)
+CLI 2.1.355 (Claude Code) | real ripgrep = the CLI binary run as rg | hook on
+CLI stderr chars=346
+CASE known hit: partial matches, file list, notes/ locked | cli exit 0 | pattern [Ee]vent
+  RG EXIT ['2'] | RG STDERR ['rg: <tmp>/b31-m5w6a1xc/notes: Permission denied (os error 13)', 'rg: ./notes: Permission denied (os error 13)']
+  TOOL RESULT "Found 2 files\ndocs/usage.md\nREADME.md" | is_error [None]
+  HOOK NOTE ['Search coverage note: this search did not cover <tmp>/notes (permission denied); anything inside it is missing from the result.']
+CHECK known hit: partial matches, file list, notes/ locked | open file in result True | notes/ in result False | result mentions the error False | hook note True | pass
+CLI stderr chars=346
+CASE known hit: partial matches, content, notes/ locked | cli exit 0 | pattern [Ee]vent
+  RG EXIT ['2'] | RG STDERR ['rg: ./notes: Permission denied (os error 13)']
+  TOOL RESULT "README.md:3:A small service that records account events.\ndocs/usage.md:3:Post an event to /events; read the balance from /balance." | is_error [None]
+  HOOK NOTE ['Search coverage note: this search did not cover <tmp>/notes (permission denied); anything inside it is missing from the result.']
+CHECK known hit: partial matches, content, notes/ locked | open file in result True | notes/ in result False | result mentions the error False | hook note True | pass
+CLI stderr chars=346
+CASE compare: zero matches, notes/ locked | cli exit 0 | pattern PostgreSQL
+  RG EXIT ['2'] | RG STDERR ['rg: ./notes: Permission denied (os error 13)']
+  TOOL RESULT "No matches found" | is_error [None]
+  HOOK NOTE ['Search coverage note: this search did not cover <tmp>/notes (permission denied); anything inside it is missing from the result.']
+CHECK compare: zero matches, notes/ locked | open file in result False | notes/ in result False | result mentions the error False | hook note True | pass
+CLI stderr chars=346
+CASE close clean: same search, file list, notes/ unlocked | cli exit 0 | pattern [Ee]vent
+  RG EXIT ['0'] | RG STDERR []
+  TOOL RESULT "Found 3 files\nnotes/decisions.md\ndocs/usage.md\nREADME.md" | is_error [None]
+  HOOK NOTE none
+CHECK close clean: same search, file list, notes/ unlocked | open file in result True | notes/ in result True | result mentions the error False | hook note False | pass
+CLI stderr chars=346
+CASE close clean: same search, content, notes/ unlocked | cli exit 0 | pattern [Ee]vent
+  RG EXIT ['0'] | RG STDERR []
+  TOOL RESULT "README.md:3:A small service that records account events.\ndocs/usage.md:3:Post an event to /events; read the balance from /balance.\nnotes/decisions.md:3:Event store database: PostgreSQL 16." | is_error [None]
+  HOOK NOTE none
+CHECK close clean: same search, content, notes/ unlocked | open file in result True | notes/ in result True | result mentions the error False | hook note False | pass
+PARTIAL GREP CHECKS 5 of 5 as planned
+[run-evidence] exit=0 elapsed=21s (predicted eta=~30s (safari-grep-check r4: 24s for 4 cases)) log=evidence/raw-logs/partial-grep-check-2026-12-22.log
+[run-evidence] privacy: 1 line with a private string (first :6)

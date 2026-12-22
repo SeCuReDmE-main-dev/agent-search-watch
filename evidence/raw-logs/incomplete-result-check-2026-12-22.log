@@ -1,0 +1,17 @@
+[run-evidence] 2026-12-22T13:49:19Z | python3 -I scripts/dev/incomplete_look.py check
+[run-evidence] predicted eta=~10s (2 canned CLI runs) | cost=0 (canned API)
+CLI stderr chars=346
+CHECK locked True | Grep {'pattern': 'PostgreSQL', 'path': '.', 'output_mode': 'content'} | model gets 'INCOMPLETE: could not open <tmp>/notes (permission denied). Whether it holds a match is unknown.\nNo matches in the folders that could be opened.' | pass
+CHECK locked True | Grep {'pattern': 'PostgreSQL'} | model gets 'INCOMPLETE: could not open <tmp>/notes (permission denied). Whether it holds a match is unknown.\nNo matches in the folders that could be opened.' | pass
+CHECK locked True | Grep {'pattern': '[Ee]vent', 'output_mode': 'files_with_matches'} | model gets 'INCOMPLETE: could not open <tmp>/notes (permission denied). Whether it holds a match is unknown.\ndocs/usage.md\nREADME.md' | pass
+CHECK locked True | Grep {'pattern': 'PostgreSQL', 'output_mode': 'count'} | model gets 'INCOMPLETE: could not open <tmp>/notes (permission denied). Whether it holds a match is unknown.\nNo matches in the folders that could be opened.' | pass
+CHECK locked True | Glob {'pattern': '**/*'} | model gets 'INCOMPLETE: could not open <tmp>/notes (permission denied). Whether it holds a match is unknown.\nREADME.md\ndocs/setup.md\ndocs/usage.md' | pass
+CLI stderr chars=346
+CHECK locked False | Grep {'pattern': 'PostgreSQL', 'path': '.', 'output_mode': 'content'} | model gets 'notes/decisions.md:3:Event store database: PostgreSQL 16.' | pass
+CHECK locked False | Grep {'pattern': 'PostgreSQL'} | model gets 'Found 1 file\nnotes/decisions.md' | pass
+CHECK locked False | Grep {'pattern': '[Ee]vent', 'output_mode': 'files_with_matches'} | model gets 'Found 3 files\nnotes/decisions.md\ndocs/usage.md\nREADME.md' | pass
+CHECK locked False | Grep {'pattern': 'PostgreSQL', 'output_mode': 'count'} | model gets 'notes/decisions.md:1\n\nFound 1 total occurrence across 1 file.' | pass
+CHECK locked False | Glob {'pattern': '**/*'} | model gets 'README.md\ndocs/setup.md\ndocs/usage.md\nnotes/decisions.md' | pass
+INCOMPLETE CHECKS 10 of 10 as planned
+[run-evidence] exit=0 elapsed=9s (predicted eta=~10s (2 canned CLI runs)) log=evidence/raw-logs/incomplete-result-check-2026-12-22.log
+[run-evidence] privacy: 0 lines with a private string

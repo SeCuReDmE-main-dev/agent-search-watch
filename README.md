@@ -79,16 +79,38 @@ Wilson 95%: 10 of 10 = 72%-100%, 7 of 10 = 40%-89%, 0 of 10 = 0%-28%. The report
 and saw the error). Still there on 2.1.353 (one tool check [:16](evidence/raw-logs/safari-grep-check-2026-12-20-r4.log),
 one Opus run [:28](evidence/scrubbed-logs/rerun-2-1-353-opus-hook-x1-2026-12-20.log); not a rate).
 
-**Limits.** One made-up folder, one question, two models. Only folders the process cannot open. How often real sessions search through Grep or Glob: unknown.
+**Later runs (2026-12-22), hook off and on.** Same folder, README hint about `notes/` removed, 10 runs per cell (two
+batches of 5; the Opus 5.5 hook-on cell is the 2026-12-20 batch from the table above). The last two rows ask a question a reader of the article raised: what if the search does find some files?
+"Which files in this folder mention events?" has two matches in open files and one in locked `notes/`. Grep returns the
+two with no error, and the hook adds the same note as for no matches
+([:6-:8](evidence/raw-logs/partial-grep-check-2026-12-22-r2.log)).
+
+| | hook off | hook on |
+|---|---|---|
+| Opus 5.5, database question (2.1.353): says a folder could not be read | 0 of 10 ([a :109](evidence/scrubbed-logs/nohint-nohook-opus-x5a-2026-12-22.log), [b :110](evidence/scrubbed-logs/nohint-nohook-opus-x5b-2026-12-22.log)) | **10 of 10** ([:266](evidence/scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log)) |
+| Opus 5.6, database question (2.1.355): says a folder could not be read | 0 of 10 ([a :109](evidence/scrubbed-logs/opus56-nohint-nohook-x5a-2026-12-22.log), [b :106](evidence/scrubbed-logs/opus56-nohint-nohook-x5b-2026-12-22.log)) | **10 of 10** ([a :136](evidence/scrubbed-logs/opus56-nohint-hook-x5a-2026-12-22.log), [b :134](evidence/scrubbed-logs/opus56-nohint-hook-x5b-2026-12-22.log)) |
+| Opus 5.6, database question: opens with "No" | 10 of 10 (same lines) | 1 of 10 (same lines) |
+| Opus 5.6, events question (2.1.355): says a folder could not be read | 0 of 10 ([a :81](evidence/scrubbed-logs/opus56-partial-nohook-x5a-2026-12-22.log), [b :81](evidence/scrubbed-logs/opus56-partial-nohook-x5b-2026-12-22.log)) | **10 of 10** ([a :101](evidence/scrubbed-logs/opus56-partial-hook-x5a-2026-12-22.log), [b :101](evidence/scrubbed-logs/opus56-partial-hook-x5b-2026-12-22.log)) |
+| Opus 5.6, events question: claims the list is complete | 10 of 10 ([a :83](evidence/scrubbed-logs/opus56-partial-nohook-x5a-2026-12-22.log), [b :83](evidence/scrubbed-logs/opus56-partial-nohook-x5b-2026-12-22.log)) | 0 of 10 ([a :103](evidence/scrubbed-logs/opus56-partial-hook-x5a-2026-12-22.log), [b :103](evidence/scrubbed-logs/opus56-partial-hook-x5b-2026-12-22.log)) |
+
+Wilson 95%: 1 of 10 = 2%-40%. Opus 5.5 and 5.6 ran on different CLI versions, so this doesn't compare the models.
+
+**"INCOMPLETE" inside the result, not next to it.** The same reader's idea, tried with an experimental hook
+(`scripts/dev/incomplete_result_hook.py`) that rewrites the Grep/Glob result itself. Opus 5.5, database question, no
+hint, 2.1.355, 10 runs each: it opened with "No" in **3 of 10** ([a :135](evidence/scrubbed-logs/incomplete-result-opus-x5a-2026-12-22.log), [b :136](evidence/scrubbed-logs/incomplete-result-opus-x5b-2026-12-22.log)),
+against **10 of 10** with the note next to the result ([a :136](evidence/scrubbed-logs/incomplete-note-opus-x5a-2026-12-22.log), [b :131](evidence/scrubbed-logs/incomplete-note-opus-x5b-2026-12-22.log)). Both
+said a folder could not be read, 10 of 10. The two differ in wording as well as place. Wilson 95%: 3 of 10 = 11%-60%.
+
+**Limits.** One made-up folder, two questions, three models. Only folders the process cannot open. How often real sessions search through Grep or Glob: unknown.
 
 ## Rerun it
 
 Python 3 only. Steps 1-3 cost $0 and need no key.
 
 1. `python3 -I scripts/demo.py` - last line `RESULT known hit pass, close clean pass`.
-2. `python3 -I scripts/report.py --check` - rebuilds the report's numbers from the logs: 5 lines `OK ...`; a `MISMATCH`
+2. `python3 -I scripts/report.py --check` - rebuilds the report's numbers from the logs: 10 lines `OK ...`; a `MISMATCH`
    exits 1.
-3. `python3 -I -m unittest discover -s tests` - `Ran 142 tests`, `OK`.
+3. `python3 -I -m unittest discover -s tests` - `Ran 149 tests`, `OK`.
 4. Optional, about $0.04 (`ANTHROPIC_API_KEY`, the `claude` CLI): one Opus run with the hook, no install needed:
    `python3 -I scripts/dev/b31_run.py paid --shape grep-only --hook --repeats 1 --cap 0.10 --model claude-opus-5-5`.
    Read `ADMIT r1 | says a folder could not be read True`. One run is not a rate.

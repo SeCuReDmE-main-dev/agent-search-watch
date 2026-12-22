@@ -84,7 +84,7 @@ class Report(unittest.TestCase):
     def test_cost_sums_match_the_logged_cost_lines(self):
         rows, problems = report.costs()
         self.assertEqual(problems, [])
-        self.assertEqual((sum(r[1] for r in rows), round(sum(r[2] for r in rows), 4)), (80, 2.1907))  # + no-hint (its COST line: 0.3505); summed per run, not from the rounded lines
+        self.assertEqual((sum(r[1] for r in rows), round(sum(r[2] for r in rows), 4)), (130, 3.5906))  # + the later runs of 2026-12-22, + no-hint (its COST line: 0.3505); summed per run, not from the rounded lines
 
     def test_planted_cost_mismatch_stops_the_build(self):
         wrong = list(report.PAID)
@@ -94,7 +94,7 @@ class Report(unittest.TestCase):
             self.assertEqual(report.main(["--check"]), 1)
 
     def test_footer_cost(self):
-        self.assertIn("$2.19 for the 80 model runs", report.page(report.build()[0]))
+        self.assertIn("$3.59 for the 130 model runs", report.page(report.build()[0]))
 
     def test_bold_absence_claim_known_hit_and_close_clean(self):
         self.assertEqual(report.notes_sentence("No. The README says so, but there's no `notes/` folder here.", False),
@@ -215,7 +215,7 @@ class Report(unittest.TestCase):
         page = report.page(report.build()[0])
         lim = page[page.index("<h2>Limits</h2>"):page.index("</ul>", page.index("<h2>Limits</h2>"))]
         self.assertEqual(lim.count("<li>"), 6)  # 6 before: 2 Bash bullets merged, the Safari bullet added
-        for want in ("<li>One made-up folder, one question, chmod 000. How often in real use: unknown.</li>",
+        for want in ("<li>One made-up folder, two questions, chmod 000. How often in real use: unknown.</li>",
                      'data-at="raw-logs/safari-grep-check-2026-12-20-r4.log:52"',
                      'data-at="raw-logs/safari-grep-check-2026-12-20-r4.log:54"',
                      "Whether the hook catches it: not tested."):
@@ -239,6 +239,23 @@ class Report(unittest.TestCase):
             self.assertTrue(want in page, want)
         for gone in ("font:16px", "font-size:14.5px", "font-size:1.25rem"):
             self.assertFalse(gone in page, gone)
+
+    def test_later_counts_match_the_logs(self):
+        arms, problems = report.later()
+        self.assertEqual(problems, [])
+        self.assertEqual({k: (a["unreadable"], a["opens_no"], a["n"]) for k, a in arms.items()},
+                         {"55 off": (0, 10, 10), "56 off": (0, 10, 10), "56 on": (10, 1, 10),
+                          "partial off": (0, 0, 10), "partial on": (10, 0, 10)})
+        self.assertEqual((arms["partial off"]["complete"], arms["partial on"]["complete"]), (10, 0))
+
+    def test_later_planted_mismatch_stops_the_build(self):
+        real_read, rel = report.read_at, report.LATER[3][1][0][0]
+        wrong = list(real_read(rel))
+        wrong[82] = wrong[82].replace("complete 5 of 5", "complete 4 of 5")
+        fake = lambda x: wrong if x == rel else real_read(x)  # noqa: E731
+        with mock.patch.object(report, "read_at", side_effect=fake), mock.patch("builtins.print"):
+            self.assertEqual(len(report.later()[1]), 1)
+            self.assertEqual(report.main(["--check"]), 1)
 
     def test_check_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:

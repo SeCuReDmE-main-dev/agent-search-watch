@@ -1,0 +1,8 @@
+[run-evidence] 2026-12-22T13:52:05Z | python3 -I scripts/dev/incomplete_look.py firstpara evidence/scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log evidence/raw-logs/incomplete-look-opus-x1-2026-12-22.log
+[run-evidence] predicted eta=1s | cost=0 (local)
+FIRSTPARA nohint-hook-opus-x10-2026-12-20.log | r1 False r2 True r3 False r4 False r5 False r6 True r7 False r8 False r9 False r10 False
+FIRSTPARA nohint-hook-opus-x10-2026-12-20.log | names notes/ in the first paragraph 2 of 10 (Wilson 95% 6%-51%)
+FIRSTPARA incomplete-look-opus-x1-2026-12-22.log | r1 False
+FIRSTPARA incomplete-look-opus-x1-2026-12-22.log | names notes/ in the first paragraph 0 of 1 (Wilson 95% 0%-79%)
+[run-evidence] exit=0 elapsed=0s (predicted eta=1s) log=evidence/raw-logs/incomplete-firstpara-check-2026-12-22.log
+[run-evidence] privacy: 0 lines with a private string

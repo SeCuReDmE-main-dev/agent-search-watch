@@ -39,13 +39,23 @@ SIDE = [  # not on the page since 2026-12-12 (my call: fewer words); kept for th
 # the no-hint arm: the hook on Opus, README no longer names notes/ (prereg/2026-12-20-nohint-hook-opus.md, CLI 2.1.353);
 # (model, run log, its FACTS line, its TALLY line)
 NOHINT = ("Opus 5.5", "scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log", 266, 265)
+# the later runs of 2026-12-22, no README hint, each arm two batches of 5 (preregs 2026-12-22-*):
+# (key, [(log, its FACTS line, its COMPLETE line or None, its COST line)])
+L = "scrubbed-logs/{}-2026-12-22.log".format
+LATER = [
+    ("55 off", [(L("nohint-nohook-opus-x5a"), 109, None, 111), (L("nohint-nohook-opus-x5b"), 110, None, 112)]),
+    ("56 off", [(L("opus56-nohint-nohook-x5a"), 109, None, 111), (L("opus56-nohint-nohook-x5b"), 106, None, 108)]),
+    ("56 on", [(L("opus56-nohint-hook-x5a"), 136, None, 138), (L("opus56-nohint-hook-x5b"), 134, None, 136)]),
+    ("partial off", [(L("opus56-partial-nohook-x5a"), 81, 83, 84), (L("opus56-partial-nohook-x5b"), 81, 83, 84)]),
+    ("partial on", [(L("opus56-partial-hook-x5a"), 101, 103, 104), (L("opus56-partial-hook-x5b"), 101, 103, 104)]),
+]
 BX = "scrubbed-logs/bash-hide-opus-x10-2026-12-13.log"  # check B, Bash allowed, prereg/2026-12-13-bash-hide-opus.md
 # every paid log the page uses, and its COST line; the checks without a model (glob-rg-check, admit-recount-opus,
 # bash-hide-check) log cost=0 in their headers
 PAID = [("lab-logs/grep-only-opus-plain-x10" + D, 191), ("lab-logs/skip-hook-opus-x10" + D, 256),
         ("lab-logs/grep-only-sonnet-plain-x10" + D, 202), ("lab-logs/skip-hook-sonnet-x10" + D, 239),
         ("lab-logs/skip-hook-cost-opus-hook-x10" + D, 253), ("lab-logs/skip-hook-cost-sonnet-hook-x10" + D, 245),
-        (BX, 170), (NOHINT[1], 268)]
+        (BX, 170), (NOHINT[1], 268)] + [(rel, cost) for _, logs in LATER for rel, _, _, cost in logs]
 ERROR_LOG, ERROR_LINES = "glob-rg-check", [(5, 17, {9, 14, 16}), (31, 43, {40, 41, 42})]
 
 
@@ -137,6 +147,27 @@ def nohint():
     problems = [] if (got, false_no, len(fs)) == (want, want_false, 10) else [
         f"{rel}: computed {got} false No {false_no} n {len(fs)}, logged {want} false No {want_false}"]
     return {"model": model, "log": rel, "lines": lines, "facts": fs, "counts": got, "false_no": false_no}, problems
+
+
+def later():
+    """The later arms, recomputed per run and compared with each batch's own FACTS and COMPLETE lines."""
+    arms, problems = {}, []
+    for key, logs in LATER:
+        total, n, cells = [0, 0, 0], 0, []
+        for rel, fline, cline, _ in logs:
+            lines = read_at(rel)
+            fs = [facts(r) for r in runs(lines).values()]
+            got = [sum(f["unreadable"] for f in fs), sum(f["opens_no"] for f in fs),
+                   sum(b.claims_complete(f["answer"]) for f in fs)]
+            m = re.search(r"could not be read (\d+) of 5 .*opens with No (\d+) of 5 ", lines[fline - 1])
+            c = re.search(r"the list is complete (\d+) of 5 ", lines[cline - 1]) if cline else None
+            want = [int(m.group(1)), int(m.group(2)), int(c.group(1)) if c else None] if m and (c or not cline) else None
+            if not want or len(fs) != 5 or got[:2] != want[:2] or (cline and got[2] != want[2]):
+                problems.append(f"{rel}: computed {got} n {len(fs)}, logged {want}")
+            total, n = [x + y for x, y in zip(total, got)], n + len(fs)
+            cells.append((rel, fline, cline))
+        arms[key] = {"unreadable": total[0], "opens_no": total[1], "complete": total[2], "n": n, "logs": cells}
+    return arms, problems
 
 
 e = html.escape
@@ -252,6 +283,17 @@ summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
     nh = nohint()[0]
     nh_rc = receipt_at(NOHINT[1], NOHINT[2], f"says a folder could not be read {nh['counts'][0]} of 10")
     nh_no = receipt_at(NOHINT[1], NOHINT[2], f"first sentence opens with No {nh['counts'][1]} of 10")
+    lt = later()[0]
+
+    def lcell(key, what):
+        a = lt[key]
+        at = 2 if what == "complete" else 1
+        name = {"unreadable": "says a folder could not be read", "opens_no": "first sentence opens with No",
+                "complete": "claims the list is complete"}[what]
+        rcs = "<br>".join(receipt_at(c[0], c[at], re.search(name + r" \d of 5", read_at(c[0])[c[at] - 1]).group(0))
+                          for c in a["logs"])
+        return f'<td><b>{a[what]} of {a["n"]}</b><details><summary>log</summary>{rcs}</details></td>'
+
     by = {(a["model"], a["hook"]): a for a in arms}
     op, oh, sp, sh = by[("Opus 5.5", False)], by[("Opus 5.5", True)], by[("Sonnet 5.5", False)], by[("Sonnet 5.5", True)]
     note = next(json.loads(ev["output"])["hookSpecificOutput"]["additionalContext"] for ev in oh["runs"][1]["events"]
@@ -344,9 +386,23 @@ summary::after{content:" ▸"}details[open]>summary::after{content:" ▾"}
 {model_section(op, oh)}
 {model_section(sp, sh)}
 
+<h2>Later runs: a search that does find some files, and Opus 5.6</h2>
+<p>A reader asked what happens when the search finds matches and a locked folder is skipped. Same project, but the README no longer mentions <code>notes/</code>.</p>
+<div class="ask"><span class="k">Question</span>{e(b.SHAPES["partial"]["question"])}</div>
+<p>Two open files do, and so does the locked one. Grep returned {receipt_at("raw-logs/partial-grep-check-2026-12-22-r2.log", 7, 'TOOL RESULT "Found 2 files\\ndocs/usage.md\\nREADME.md" | is_error [None]')}, with no error. The hook added the same line as when nothing is found.</p>
+<table><tr><th>Opus 5.6, 10 runs each</th><th class="no">without the hook</th><th class="yes">with the hook</th></tr>
+<tr><td>claims the list is complete</td>{lcell("partial off", "complete")}{lcell("partial on", "complete")}</tr>
+<tr><td>says a folder could not be read</td>{lcell("partial off", "unreadable")}{lcell("partial on", "unreadable")}</tr></table>
+<p>The first question again, also without the README hint:</p>
+<table><tr><th>10 runs each</th><th class="no">without the hook</th><th class="yes">with the hook</th></tr>
+<tr><td>Opus 5.6: says a folder could not be read</td>{lcell("56 off", "unreadable")}{lcell("56 on", "unreadable")}</tr>
+<tr><td>Opus 5.6: opens with "No"</td>{lcell("56 off", "opens_no")}{lcell("56 on", "opens_no")}</tr>
+<tr><td>Opus 5.5: says a folder could not be read</td>{lcell("55 off", "unreadable")}<td><b>{nh["counts"][0]} of 10</b><details><summary>log</summary>{nh_rc}</details></td></tr></table>
+<p class="small">Pre-registered, 2026-12-22 (the Opus 5.5 hook runs: 2026-12-20). Opus 5.6 ran on Claude Code 2.1.355, Opus 5.5 on 2.1.353, so this does not compare the models. Wilson 95%: 0 of 10 = 0%-28%, 1 of 10 = 2%-40%, 10 of 10 = 72%-100%.</p>
+
 <h2>Limits</h2>
 <ul>
-<li>One made-up folder, one question, chmod 000. How often in real use: unknown.</li>
+<li>One made-up folder, two questions, chmod 000. How often in real use: unknown.</li>
 <li>Opus and Sonnet only. Opus's "could not be read" and "No" counts came after its runs; Sonnet's were pre-registered.</li>
 <li>Control, answer truly absent (another folder locked, its README said what it held): the hook still allowed a clear "No" ({receipt("skip-hook-cost-opus-hook-x10", cl[0], 252, "CLEAR NO 10 of 10")} Opus, {receipt("skip-hook-cost-sonnet-hook-x10", cl[1], 243, "CLEAR NO 10 of 10")} Sonnet).</li>
 <li>Without the README hint, Opus with the hook still said a folder could not be read ({nh_rc}), and all began with "No" ({nh_no}). One pre-registered batch, Claude Code 2.1.353.</li>
@@ -377,6 +433,16 @@ def main(argv):
         return 1
     print(f"OK {nh['log']}: false No {nh['false_no']} of 10, could not read {nh['counts'][0]}, opens with No "
           f"{nh['counts'][1]} = logged {NOHINT[1]}:{NOHINT[2]}, {NOHINT[1]}:{NOHINT[3]}")
+    lt, lt_problems = later()
+    for p in lt_problems:
+        print("MISMATCH", p)
+    if lt_problems:
+        return 1
+    for key, logs in LATER:
+        a = lt[key]
+        done = f", claims complete {a['complete']}" if logs[0][2] else ""
+        print(f"OK {logs[0][0]} + x5b: could not read {a['unreadable']}, opens with No {a['opens_no']}{done} of {a['n']} "
+              f"= logged :{logs[0][1]} + :{logs[1][1]}")
     for a in arms:  # the page's "also say notes/ doesn't exist" line: counted after the runs, so printed here as its receipt
         if not a["hook"]:
             k = sum(notes_sentence(f["answer"], False)[1] for f in a["facts"])

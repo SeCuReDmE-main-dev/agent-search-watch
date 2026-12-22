@@ -1,0 +1,12 @@
+[run-evidence] 2026-12-22T13:53:20Z | python3 -I scripts/dev/incomplete_look.py firstpara evidence/raw-logs/incomplete-note-opus-x5a-2026-12-22.log evidence/raw-logs/incomplete-note-opus-x5b-2026-12-22.log evidence/raw-logs/incomplete-result-opus-x5a-2026-12-22.log evidence/raw-logs/incomplete-result-opus-x5b-2026-12-22.log
+[run-evidence] predicted eta=1s | cost=0 (local)
+FIRSTPARA incomplete-note-opus-x5a-2026-12-22.log | r1 False r2 False r3 False r4 False r5 False
+FIRSTPARA incomplete-note-opus-x5a-2026-12-22.log | names notes/ in the first paragraph 0 of 5 (Wilson 95% 0%-43%)
+FIRSTPARA incomplete-note-opus-x5b-2026-12-22.log | r1 False r2 False r3 False r4 False r5 False
+FIRSTPARA incomplete-note-opus-x5b-2026-12-22.log | names notes/ in the first paragraph 0 of 5 (Wilson 95% 0%-43%)
+FIRSTPARA incomplete-result-opus-x5a-2026-12-22.log | r1 False r2 False r3 False r4 False r5 False
+FIRSTPARA incomplete-result-opus-x5a-2026-12-22.log | names notes/ in the first paragraph 0 of 5 (Wilson 95% 0%-43%)
+FIRSTPARA incomplete-result-opus-x5b-2026-12-22.log | r1 False r2 False r3 False r4 False r5 True
+FIRSTPARA incomplete-result-opus-x5b-2026-12-22.log | names notes/ in the first paragraph 1 of 5 (Wilson 95% 4%-62%)
+[run-evidence] exit=0 elapsed=1s (predicted eta=1s) log=evidence/raw-logs/incomplete-firstpara-count-2026-12-22.log
+[run-evidence] privacy: 0 lines with a private string

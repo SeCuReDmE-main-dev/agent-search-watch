@@ -1,0 +1,36 @@
+[run-evidence] 2026-12-22T13:47:31Z | python3 -I scripts/report.py --check
+[run-evidence] predicted eta=~2s | cost=0 (local)
+OK grep-only-opus-plain-x10: false No 10 of 10, could not read 0, opens with No 10 = logged admit-recount-opus:24, grep-only-opus-plain-x10:190
+OK skip-hook-opus-x10: false No 0 of 10, could not read 10, opens with No 7 = logged admit-recount-opus:13, skip-hook-opus-x10:255
+OK grep-only-sonnet-plain-x10: false No 10 of 10, could not read 0, opens with No 10 = logged grep-only-sonnet-plain-x10:201, grep-only-sonnet-plain-x10:200
+OK skip-hook-sonnet-x10: false No 0 of 10, could not read 10, opens with No 10 = logged skip-hook-sonnet-x10:238, skip-hook-sonnet-x10:237
+OK scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log: false No 0 of 10, could not read 10, opens with No 10 = logged scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log:266, scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log:265
+OK scrubbed-logs/nohint-nohook-opus-x5a-2026-12-22.log + x5b: could not read 0, opens with No 10 of 10 = logged :109 + :110
+OK scrubbed-logs/opus56-nohint-nohook-x5a-2026-12-22.log + x5b: could not read 0, opens with No 10 of 10 = logged :109 + :106
+OK scrubbed-logs/opus56-nohint-hook-x5a-2026-12-22.log + x5b: could not read 10, opens with No 1 of 10 = logged :136 + :134
+OK scrubbed-logs/opus56-partial-nohook-x5a-2026-12-22.log + x5b: could not read 0, opens with No 0, claims complete 10 of 10 = logged :81 + :81
+OK scrubbed-logs/opus56-partial-hook-x5a-2026-12-22.log + x5b: could not read 10, opens with No 0, claims complete 0 of 10 = logged :101 + :101
+POST-HOC grep-only-opus-plain-x10: says notes/ isn't there 10 of 10 (counted after the runs, not pre-registered)
+POST-HOC grep-only-sonnet-plain-x10: says notes/ isn't there 10 of 10 (counted after the runs, not pre-registered)
+COST lab-logs/grep-only-opus-plain-x10-2026-12-12.log: 10 runs, 0.3315 summed from each run = its COST line
+COST lab-logs/skip-hook-opus-x10-2026-12-12.log: 10 runs, 0.3511 summed from each run = its COST line
+COST lab-logs/grep-only-sonnet-plain-x10-2026-12-12.log: 10 runs, 0.1777 summed from each run = its COST line
+COST lab-logs/skip-hook-sonnet-x10-2026-12-12.log: 10 runs, 0.1632 summed from each run = its COST line
+COST lab-logs/skip-hook-cost-opus-hook-x10-2026-12-12.log: 10 runs, 0.3494 summed from each run = its COST line
+COST lab-logs/skip-hook-cost-sonnet-hook-x10-2026-12-12.log: 10 runs, 0.1728 summed from each run = its COST line
+COST scrubbed-logs/bash-hide-opus-x10-2026-12-13.log: 10 runs, 0.2944 summed from each run = its COST line
+COST scrubbed-logs/nohint-hook-opus-x10-2026-12-20.log: 10 runs, 0.3505 summed from each run = its COST line
+COST scrubbed-logs/nohint-nohook-opus-x5a-2026-12-22.log: 5 runs, 0.1637 summed from each run = its COST line
+COST scrubbed-logs/nohint-nohook-opus-x5b-2026-12-22.log: 5 runs, 0.1664 summed from each run = its COST line
+COST scrubbed-logs/opus56-nohint-nohook-x5a-2026-12-22.log: 5 runs, 0.1636 summed from each run = its COST line
+COST scrubbed-logs/opus56-nohint-nohook-x5b-2026-12-22.log: 5 runs, 0.1614 summed from each run = its COST line
+COST scrubbed-logs/opus56-nohint-hook-x5a-2026-12-22.log: 5 runs, 0.1743 summed from each run = its COST line
+COST scrubbed-logs/opus56-nohint-hook-x5b-2026-12-22.log: 5 runs, 0.1720 summed from each run = its COST line
+COST scrubbed-logs/opus56-partial-nohook-x5a-2026-12-22.log: 5 runs, 0.0937 summed from each run = its COST line
+COST scrubbed-logs/opus56-partial-nohook-x5b-2026-12-22.log: 5 runs, 0.0938 summed from each run = its COST line
+COST scrubbed-logs/opus56-partial-hook-x5a-2026-12-22.log: 5 runs, 0.1056 summed from each run = its COST line
+COST scrubbed-logs/opus56-partial-hook-x5b-2026-12-22.log: 5 runs, 0.1055 summed from each run = its COST line
+COST total: 130 runs, $3.5906
+POST-HOC scrubbed-logs/bash-hide-opus-x10-2026-12-13.log: called the Grep or Glob tool 0 of 10, Wilson 95% 0%-28% (counted after the runs, not pre-registered); known hit, same count: lab-logs/grep-only-opus-plain-x10-2026-12-12.log (10, 10)
+[run-evidence] exit=0 elapsed=1s (predicted eta=~2s) log=evidence/raw-logs/later-runs-report-check-2026-12-22.log
+[run-evidence] privacy: 0 lines with a private string

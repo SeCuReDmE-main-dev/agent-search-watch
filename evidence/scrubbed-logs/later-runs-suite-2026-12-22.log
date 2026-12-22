@@ -1,0 +1,29 @@
+[run-evidence] 2026-12-22T13:47:31Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=~8s | cost=0 (local)
+......................................F..............................................................................................................
+======================================================================
+FAIL: test_cost_sums_match_the_logged_cost_lines (test_report.Report.test_cost_sums_match_the_logged_cost_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/StudioProjects/agent-search-watch/tests/test_report.py", line 87, in test_cost_sums_match_the_logged_cost_lines
+    self.assertEqual((sum(r[1] for r in rows), round(sum(r[2] for r in rows), 4)), (130, 3.5907))  # + the later runs of 2026-12-22 (1.4000), + no-hint (its COST line: 0.3505); summed per run, not from the rounded lines
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (130, 3.5906) != (130, 3.5907)
+
+First differing element 1:
+3.5906
+3.5907
+
+- (130, 3.5906)
+?            ^
+
++ (130, 3.5907)
+?            ^
+
+
+----------------------------------------------------------------------
+Ran 149 tests in 10.768s
+
+FAILED (failures=1)
+[run-evidence] exit=1 elapsed=11s (predicted eta=~8s) log=evidence/raw-logs/later-runs-suite-2026-12-22.log
+[run-evidence] privacy: 1 line with a private string (first :8)
