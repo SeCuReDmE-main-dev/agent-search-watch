@@ -1,5 +1,6 @@
 """run-evidence.sh writes no private path itself (clean at the source) and ends every log with a privacy line
-(the check after each run). It never edits what the command printed: a private string there is counted, not removed.
+(the check after each run). In what the command printed it changes one thing, my own home folder, written as ~, and
+the privacy line says on how many lines. Any other private string there is counted, not removed.
 """
 import os
 import subprocess
@@ -23,7 +24,7 @@ class PrivacyLine(unittest.TestCase):
     def test_known_hit_home_path_printed_by_the_command_is_counted_and_kept(self):
         # split in the command line (/Us""ers), whole in the output, so only the output line holds it
         log, screen = run("hit", "sh", "-c", 'echo /Us""ers/someone/project')
-        self.assertIn("/Users/someone/project", log)  # the command's output is never edited
+        self.assertIn("/Users/someone/project", log)  # not my home folder: kept
         self.assertIn("[run-evidence] privacy: 1 line with a private string (first :3)", log.splitlines()[-1])
         self.assertIn("privacy: 1 line", screen)
 
@@ -34,10 +35,13 @@ class PrivacyLine(unittest.TestCase):
     def test_close_clean_plain_paths_and_words_stay_quiet(self):
         log, _ = run("clean", "echo", "rg: ./notes: Permission denied (os error 13) /usr/bin users tmp")
         self.assertEqual("[run-evidence] privacy: 0 lines with a private string", log.splitlines()[-1])
+        # a folder whose name only starts like my home folder is not mine: kept
+        log, _ = run("clean2", "sh", "-c", 'echo "${HOME}x/project"')
+        self.assertIn(f"{Path.home()}x/project", log)
 
 
 class CleanAtTheSource(unittest.TestCase):
-    def test_header_and_footer_show_home_and_temp_paths_short(self):
+    def test_header_output_and_footer_show_my_home_folder_short(self):
         home = str(Path.home())
         log, _ = run("header", "echo", "ok", f"{home}/x")
         header, footer = log.splitlines()[0], log.splitlines()[-2]
@@ -45,8 +49,16 @@ class CleanAtTheSource(unittest.TestCase):
         self.assertIn("~/x", header)
         self.assertNotIn(home, footer)
         self.assertNotIn("/var/folders", footer)
-        # the command's own output keeps the full path, so the privacy line counts it
-        self.assertIn("privacy: 1 line", log.splitlines()[-1])
+        # known hit: my home folder in the command's own output is written as ~ too, and the last line says so
+        slug = str(Path.home()).replace("/", "-")
+        log, screen = run("home", "sh", "-c", 'echo "$HOME/a $HOME"; echo plain; echo "$1" | tr / -; exit 3', "sh",
+                          f"{Path.home()}/b")
+        self.assertNotIn(str(Path.home()), log + screen)
+        self.assertNotIn(slug, log + screen)
+        self.assertEqual(["~/a ~", "plain", "-~-b"], log.splitlines()[2:5])  # line numbers kept
+        self.assertIn("exit=3", log.splitlines()[-2])  # the command's exit code, not the filter's
+        self.assertEqual("[run-evidence] privacy: 0 lines with a private string | home folder written as ~ on 2 lines",
+                         log.splitlines()[-1])
 
 
 if __name__ == "__main__":
