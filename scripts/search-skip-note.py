@@ -85,15 +85,24 @@ def unreadable(listed, glob, deadline):
     return files, False
 
 
-def takes_back(root, listed):
-    """True when a .ignore or .rgignore that rg reads has a "!" line: rg may then search what git ignores."""
+def takes_back(root, listed, stop):
+    """True when a .ignore or .rgignore that rg reads has a "!" line: rg may then search what git ignores. Also True
+    when the time runs out before that is known. Only regular files are read, and opening a pipe does not wait."""
     here = [folder for folder, names in listed if ".ignore" in names or ".rgignore" in names]
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
     for folder in here + [str(p) for p in Path(root).parents]:
         for name in (".ignore", ".rgignore"):
+            if time.monotonic() > stop:
+                return True
             try:
-                with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as f:
-                    if any(line.startswith("!") for line in f):
-                        return True
+                with open(os.open(os.path.join(folder, name), flags), "rb") as f:
+                    if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
+                        continue
+                    last = b"\n"
+                    while chunk := f.read(65536):
+                        if b"\n!" in last + chunk or time.monotonic() > stop:
+                            return True
+                        last = chunk[-1:]
             except OSError:
                 pass
     return False
@@ -171,9 +180,11 @@ def main():
             else:
                 files_stopped = bool(listed)  # no time left: no file was checked
             glob = tool_input.get("glob") or ""
-            includes = any(g and g[0] != "!" for g in re.split(r"[\s,]+", glob))  # an include glob beats ignore rules
+            globs = re.split(r"\s+|,(?![^{}]*\})", glob)  # as Grep does: spaces, and commas outside braces
+            includes = any(g and g[0] != "!" for g in globs)  # an include glob beats ignore rules
             simple = bool(SIMPLE_GLOB.fullmatch(glob))
-            if files and (simple or not includes) and not takes_back(root, listed):  # else: unsure, so all stay
+            stop = max(deadline, time.monotonic() + 0.1)
+            if files and (simple or not includes) and not takes_back(root, listed, stop):  # else: unsure, so all stay
                 files = not_ignored(files, root, max(0.2, deadline - time.monotonic()), folders_only=includes)
         elif tool == "Grep" and locked(os.path.realpath(root)):  # one file: no filter applies, and rg follows a link
             files = [root]

@@ -5,6 +5,7 @@ Made-up temp folders only. Known hit: a locked folder (chmod 000, or an ACL on W
 Close clean: the same folder unlocked -> no output. Also: a true 0 with nothing locked -> quiet; the cap hit -> the
 note says the check stopped early; other tools, a file path, broken input -> quiet, exit 0 (it never blocks)."""
 
+import importlib.util
 import json
 import os
 import shutil
@@ -22,7 +23,7 @@ def run(event, env_extra=None, raw=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith("SKIP_NOTE_")}
     env.update(env_extra or {})
     stdin = raw if raw is not None else json.dumps(event)
-    return subprocess.run([sys.executable, "-I", HOOK], input=stdin, capture_output=True, text=True, env=env)
+    return subprocess.run([sys.executable, "-I", HOOK], input=stdin, capture_output=True, text=True, env=env, timeout=60)
 
 
 def note(p):
@@ -227,6 +228,27 @@ class LockedFile(Folder):
                 self.assertIn(f, self.grep(path=os.path.join(self.repo, "docs")) or "")  # read from a parent
                 os.remove(os.path.join(self.repo, name))
 
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "no named pipes here")
+    def test_pipe_named_dot_ignore_does_not_hang(self):
+        self.git("build/\n")
+        os.mkdir(os.path.join(self.repo, "build"))
+        os.mkfifo(os.path.join(self.repo, "build", ".ignore"))
+        self.assertIn(self.lock("docs", "open.md"), self.grep() or "")
+
+    def takes_back(self, text, seconds):
+        spec = importlib.util.spec_from_file_location("skip", HOOK)
+        skip = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(skip)
+        Path(self.repo, ".ignore").write_bytes(text)
+        return skip.takes_back(self.repo, [(self.repo, [".ignore"])], skip.time.monotonic() + seconds)
+
+    def test_take_back_line_across_two_reads_is_seen(self):
+        self.assertTrue(self.takes_back(b"a" * 65535 + b"\n!x\n", 60))
+        self.assertFalse(self.takes_back(b"a\n" * 100000, 60))
+
+    def test_ignore_file_not_read_in_time_keeps_the_files(self):
+        self.assertTrue(self.takes_back(b"a\n", -1))
+
     def test_grep_path_is_a_link_to_the_locked_file(self):  # rg follows a link it is pointed at
         f = self.link(self.lock("docs", "open.md"), "link.md")
         self.assertIn(f"could not read the file {f}", note(run(self.ev(path=f))) or "")
@@ -277,7 +299,8 @@ class LockedFile(Folder):
         self.git("*.md\n")
         self.lock("docs", "open.md")
         self.assertIsNone(self.grep(type="md"))
-        self.assertIsNone(self.grep(glob="!*.py"))
+        for glob in ("!*.py", "!*.{py,txt}", "!*.{py,txt},!*.log"):
+            self.assertIsNone(self.grep(glob=glob), glob)
 
     def test_ignore_file_without_a_take_back_changes_nothing(self):
         self.git("*.md\n")
