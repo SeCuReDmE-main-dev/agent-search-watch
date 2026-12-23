@@ -106,7 +106,7 @@ Control: the answer truly absent, an unrelated folder locked, so "No" is the rig
 ([a :143](evidence/scrubbed-logs/incomplete-control-note-opus-x5a-2026-12-22.log), [b :143](evidence/scrubbed-logs/incomplete-control-note-opus-x5b-2026-12-22.log)). The intervals overlap (49%-94%, 72%-100%), so no
 claim either way. The shipped hook is unchanged.
 
-**Limits.** One made-up folder, two questions, three models. Only folders the process cannot open. A locked file inside an open folder is a known gap, found by a reader: Grep drops that error too, and the hook says nothing ([:11-:13](evidence/raw-logs/locked-file-check-2026-12-22.log)). How often real sessions search through Grep or Glob: unknown.
+**Limits.** One made-up folder, two questions, three models. Only folders the process cannot open. A locked file inside an open folder is a known gap, found by a reader: Grep drops that error too, and the hook says nothing ([:11-:13](evidence/raw-logs/locked-file-check-2026-12-22.log)). A folder listed in `.gitignore` is another gap, found by a reader: Grep skips it by design, with no error, so the result looks complete and the hook says nothing ([:8-:9](evidence/raw-logs/ignored-folder-check-2026-12-23-r2.log), one tool check, no model). Glob lists it. How often real sessions search through Grep or Glob: unknown.
 
 ## Rerun it
 
