@@ -209,6 +209,24 @@ class LockedFile(Folder):
         self.assertIsNone(self.grep())
         self.assertIn(f, self.grep(path=os.path.join(self.repo, "docs")))
 
+    def test_include_glob_reads_an_ignored_file(self):
+        self.git("*.md\n")
+        f = self.lock("docs", "open.md")
+        self.assertIsNone(self.grep())
+        for glob in ("*.md", "**/*.md", "docs/**", "!*.py,*.md"):
+            with self.subTest(glob=glob):
+                self.assertIn(f, self.grep(glob=glob) or "")
+
+    def test_ignore_file_takes_back_what_git_ignores(self):
+        self.git("*.md\n")
+        f = self.lock("docs", "open.md")
+        for name in (".ignore", ".rgignore"):
+            with self.subTest(name=name):
+                Path(self.repo, name).write_text("!*.md\n")
+                self.assertIn(f, self.grep() or "")
+                self.assertIn(f, self.grep(path=os.path.join(self.repo, "docs")) or "")  # read from a parent
+                os.remove(os.path.join(self.repo, name))
+
     def test_grep_path_is_a_link_to_the_locked_file(self):  # rg follows a link it is pointed at
         f = self.link(self.lock("docs", "open.md"), "link.md")
         self.assertIn(f"could not read the file {f}", note(run(self.ev(path=f))) or "")
@@ -246,6 +264,31 @@ class LockedFile(Folder):
         n = self.grep()
         self.assertIn(f, n)
         self.assertNotIn(ignored, n)
+
+    def test_glob_does_not_open_an_ignored_folder(self):
+        self.git("build/\n")
+        os.mkdir(os.path.join(self.repo, "build"))
+        Path(self.repo, "build", "a.md").write_text("made-up\n")
+        self.lock("build", "a.md")
+        self.assertIsNone(self.grep())
+        self.assertIsNone(self.grep(glob="*.md"))
+
+    def test_type_and_exclude_glob_do_not_beat_ignore_rules(self):
+        self.git("*.md\n")
+        self.lock("docs", "open.md")
+        self.assertIsNone(self.grep(type="md"))
+        self.assertIsNone(self.grep(glob="!*.py"))
+
+    def test_ignore_file_without_a_take_back_changes_nothing(self):
+        self.git("*.md\n")
+        Path(self.repo, ".ignore").write_text("*.tmp\n")
+        self.lock("docs", "open.md")
+        self.assertIsNone(self.grep())
+
+    def test_file_named_like_a_vcs_folder_is_quiet(self):
+        Path(self.repo, "docs", ".git").write_text("gitdir: made-up\n")
+        self.lock("docs", ".git")
+        self.assertIsNone(self.grep())
 
     def test_file_in_git_folder_is_quiet(self):
         self.git("")

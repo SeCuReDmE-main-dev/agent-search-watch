@@ -28,6 +28,7 @@ import stat
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 SHOW = 5
 VCS = {".git", ".svn", ".hg", ".bzr", ".jj", ".sl"}  # Grep passes --glob !<each> to rg (glob-rg-check-2026-12-12.log :40)
@@ -36,7 +37,7 @@ SIMPLE_GLOB = re.compile(r"(?:\*\*/)?\*\.(?:([\w.]+)|\{([\w.,]+)\})")
 
 def walk(root, max_dirs, max_seconds, listed=None):
     """Return (folders that could not be opened, stopped early?). Symlinks are not followed, like rg by default.
-    With a list in `listed`, also put (folder, file names) there for unreadable(), and skip version control folders."""
+    With a list in `listed`, also put (folder, file names) there for unreadable(), without version control names."""
     denied = []
 
     def onerror(err):
@@ -48,7 +49,7 @@ def walk(root, max_dirs, max_seconds, listed=None):
     for folder, dirs, names in os.walk(root, onerror=onerror):
         if listed is not None:
             dirs[:] = [d for d in dirs if d not in VCS]
-            listed.append((folder, names))
+            listed.append((folder, [n for n in names if n not in VCS]))  # .git is a file in a worktree
         seen += 1
         if seen >= max_dirs or time.monotonic() - start > max_seconds:
             return denied, True
@@ -84,10 +85,30 @@ def unreadable(listed, glob, deadline):
     return files, False
 
 
-def not_ignored(files, root, timeout):
+def takes_back(root, listed):
+    """True when a .ignore or .rgignore that rg reads has a "!" line: rg may then search what git ignores."""
+    here = [folder for folder, names in listed if ".ignore" in names or ".rgignore" in names]
+    for folder in here + [str(p) for p in Path(root).parents]:
+        for name in (".ignore", ".rgignore"):
+            try:
+                with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as f:
+                    if any(line.startswith("!") for line in f):
+                        return True
+            except OSError:
+                pass
+    return False
+
+
+def not_ignored(files, root, timeout, folders_only=False):
     """Leave out files git ignores, as Grep does. All of them stay when git cannot say, or when root itself is
-    ignored: rg does search an ignored folder it is pointed at."""
-    names = ["."] + ["./" + os.path.relpath(f, root).replace(os.sep, "/") for f in files]
+    ignored: rg does search an ignored folder it is pointed at. With folders_only, only an ignored folder above a file
+    leaves it out: an include glob makes rg read an ignored file, but not enter an ignored folder."""
+    checks = []
+    for f in files:
+        parts = os.path.relpath(f, root).split(os.sep)
+        ends = range(1, len(parts)) if folders_only else [len(parts)]
+        checks.append(["./" + "/".join(parts[:i]) for i in ends])
+    names = ["."] + sorted({n for check in checks for n in check})
     try:
         p = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", root, "check-ignore", "--no-index", "--stdin", "-z"],
                            input=b"\0".join(map(os.fsencode, names)) + b"\0", capture_output=True, timeout=timeout)
@@ -96,7 +117,7 @@ def not_ignored(files, root, timeout):
     out = {os.fsdecode(x) for x in p.stdout.split(b"\0")}
     if p.returncode != 0 or "." in out:  # 1: none ignored, 128: not a repository
         return files
-    return [f for f, name in zip(files, names[1:]) if name not in out]
+    return [f for f, check in zip(files, checks) if not out.intersection(check)]
 
 
 def listing(paths):
@@ -149,8 +170,11 @@ def main():
                 files, files_stopped = unreadable(listed, tool_input.get("glob"), deadline)
             else:
                 files_stopped = bool(listed)  # no time left: no file was checked
-            if files:
-                files = not_ignored(files, root, max(0.2, deadline - time.monotonic()))
+            glob = tool_input.get("glob") or ""
+            includes = any(g and g[0] != "!" for g in re.split(r"[\s,]+", glob))  # an include glob beats ignore rules
+            simple = bool(SIMPLE_GLOB.fullmatch(glob))
+            if files and (simple or not includes) and not takes_back(root, listed):  # else: unsure, so all stay
+                files = not_ignored(files, root, max(0.2, deadline - time.monotonic()), folders_only=includes)
         elif tool == "Grep" and locked(os.path.realpath(root)):  # one file: no filter applies, and rg follows a link
             files = [root]
         if not (denied or stopped or files or files_stopped):
