@@ -287,6 +287,16 @@ class LockedFile(Folder):
         self.assertIn(f, n)
         self.assertNotIn(ignored, n)
 
+    def test_ignore_rule_in_other_case_still_names_the_file(self):
+        # core.ignorecase=true (the default on macOS and Windows) makes git match "*.MD" to open.md and "Docs/" to
+        # docs; rg always compares case, so it reads the file and is denied. Reported by the repo owner on macOS.
+        f = self.lock("docs", "open.md")
+        for ignore in ("*.MD\n", "Docs/\n"):
+            with self.subTest(ignore=ignore):
+                self.git(ignore)
+                subprocess.run(["git", "-C", self.repo, "config", "core.ignorecase", "true"], check=True)
+                self.assertIn(f, self.grep() or "")
+
     def test_glob_does_not_open_an_ignored_folder(self):
         self.git("build/\n")
         os.mkdir(os.path.join(self.repo, "build"))

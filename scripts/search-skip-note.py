@@ -119,7 +119,7 @@ def not_ignored(files, root, timeout, folders_only=False):
         checks.append(["./" + "/".join(parts[:i]) for i in ends])
     names = ["."] + sorted({n for check in checks for n in check})
     try:
-        p = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", root, "check-ignore", "--no-index", "--stdin", "-z"],
+        p = subprocess.run(["git", "-c", "core.fsmonitor=false", "-c", "core.ignorecase=false", "-C", root, "check-ignore", "--no-index", "--stdin", "-z"],
                            input=b"\0".join(map(os.fsencode, names)) + b"\0", capture_output=True, timeout=timeout)
     except (OSError, subprocess.SubprocessError):
         return files
