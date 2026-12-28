@@ -255,5 +255,35 @@ class QuoteCheck(unittest.TestCase):
         self.assertIn("job=restore ran 10:02", body["systemMessage"])
 
 
+LONG = "\n".join(f"Made-up line {i} about the build." for i in range(8000))
+
+
+class LongReply(unittest.TestCase):
+    """2026-12-28: with pipefail, `printf "$msg" | grep -q` fails when grep stops at an early match while printf is
+    still writing, so the match read as "no match". A long reply with the words at the top shows it. One test per
+    changed line, plus the close clean case: a long reply with a claim and no Known hit line still warns."""
+
+    def test_known_hit_at_the_top_passes(self):
+        out, log = run_guard("Known hit: `job=restore`. The backup job never ran.\n" + LONG)
+        self.assertEqual((out.returncode, out.stdout[:200], log[:200]), (0, "", ""))
+
+    def test_unknown_from_this_search_at_the_top_passes(self):
+        out, log = run_guard("The backup job never ran, or that is unknown from this search.\n" + LONG)
+        self.assertEqual((out.returncode, out.stdout[:200], log[:200]), (0, "", ""))
+
+    def test_second_pass_unknown_plus_didnt_search_blocks(self):
+        out, _ = run_guard("Whether it ran is unknown; I didn't search the server logs.\n" + LONG, active=True)
+        self.assertIn('"decision":"block"', out.stdout[:200])
+
+    def test_quote_check_still_reads_the_quote(self):
+        out, _ = run_guard(QUOTED + "\n" + LONG, quotes=True,
+                           transcript=[user("made-up prompt"), call(), result("made-up: 0 matches")])
+        self.assertIn("is in no tool result of this turn", out.stdout[:400])
+
+    def test_close_clean_claim_without_the_line_still_warns(self):
+        out, _ = run_guard("The backup job never ran.\n" + LONG, mode="warn")
+        self.assertIn("never ran", out.stdout[:400])
+
+
 if __name__ == "__main__":
     unittest.main()

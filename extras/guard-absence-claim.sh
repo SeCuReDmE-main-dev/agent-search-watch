@@ -68,7 +68,7 @@ if [ "$active" = "true" ]; then
   # so in the reply (hub experiments/absence-guard/unknown-replies-read-2026-11-19.md). "Unknown" plus an admitted
   # no-search is sent back once more; "unknown" with a reason no search can reach (the Trash) passes.
   admit=""
-  if printf '%s' "$msg" | grep -Eiq '\bunknown\b'; then
+  if grep -Eiq '\bunknown\b' <<<"$msg"; then
     admit=$(prose_of "$msg" | grep -Eio "(never|didn't|did not|haven't|have not|hadn't|had not) (search|searched|check|checked|look|looked|grep|grepped|read)([^[:alnum:]]|$)" \
       | sed -n 1p | sed -E 's/[^[:alnum:]]+$//')
   fi
@@ -84,15 +84,15 @@ if [ "$active" = "true" ]; then
 fi
 rm -f "$second" 2>/dev/null
 
-printf '%s' "$msg" | grep -Eiq 'unknown from this search' && exit 0
+grep -Eiq 'unknown from this search' <<<"$msg" && exit 0
 # 2026-12-10: the Known hit quote must sit in a tool result of the same turn (quote_check.py reads transcript_path);
 # a quote no tool printed is sent back once. No transcript or no quote long enough to check: it passes, as before.
 # Off unless ABSENCE_GUARD_QUOTES=1: unchecked, it would fire on about half of my Known hit replies
 # (quote-scan-2026-12-10-r2.log :9 :10).
-if printf '%s' "$msg" | grep -Eiq 'known hit:' && [ "${ABSENCE_GUARD_QUOTES:-0}" != "1" ]; then
+if grep -Eiq 'known hit:' <<<"$msg" && [ "${ABSENCE_GUARD_QUOTES:-0}" != "1" ]; then
   exit 0
 fi
-if printf '%s' "$msg" | grep -Eiq 'known hit:'; then
+if grep -Eiq 'known hit:' <<<"$msg"; then
   tp=$(printf '%s' "$input" | jq -r '.transcript_path // ""')
   check=$(printf '%s' "$msg" | python3 "$(dirname "$0")/quote_check.py" "$tp" 2>/dev/null)
   if [ $? -eq 1 ]; then

@@ -1,0 +1,9 @@
+[run-evidence] 2026-12-28T12:00:37Z | python3 -I -m unittest discover -s tests
+[run-evidence] predicted eta=10s (release-suite-2026-12-23-r2: 10.048s) | cost=0 (local, no model)
+..........................................................................................................................................................
+----------------------------------------------------------------------
+Ran 154 tests in 9.772s
+
+OK
+[run-evidence] exit=0 elapsed=10s (predicted eta=10s (release-suite-2026-12-23-r2: 10.048s)) log=evidence/raw-logs/guard-long-reply-suite-2026-12-28.log
+[run-evidence] privacy: 0 lines with a private string
