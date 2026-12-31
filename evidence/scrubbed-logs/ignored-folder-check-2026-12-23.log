@@ -1,0 +1,42 @@
+[run-evidence] 2026-12-23T15:12:37Z | python3 -I scripts/dev/ignored_folder_check.py
+[run-evidence] predicted eta=~10s (partial-grep-check r2: 8s, 5 in parallel) | cost=0 (canned API)
+CLI 2.1.357 (Claude Code) | real ripgrep = the CLI binary run as rg | hook on | cases run in parallel
+CLI stderr chars=346
+CASE known hit: Grep zero matches, notes/ git-ignored | cli exit 0 | pattern PostgreSQL | .gitignore notes/
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n PostgreSQL .
+  RG EXIT ['1'] | RG STDERR []
+  TOOL RESULT "No matches found" | is_error [None]
+CHECK known hit: Grep zero matches, notes/ git-ignored | decisions.md in result False | hook note False | pass
+CLI stderr chars=346
+CASE known hit: Grep partial matches, notes/ git-ignored | cli exit 0 | pattern [Ee]vent | .gitignore notes/
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 -l --null \[Ee\]vent .
+  RG EXIT ['0'] | RG STDERR []
+  TOOL RESULT "Found 2 files\ndocs/usage.md\nREADME.md" | is_error [None]
+CHECK known hit: Grep partial matches, notes/ git-ignored | decisions.md in result False | hook note False | pass
+CLI stderr chars=346
+CASE close clean: Grep, another folder git-ignored | cli exit 0 | pattern PostgreSQL | .gitignore build/
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n PostgreSQL .
+  RG EXIT ['0'] | RG STDERR []
+  TOOL RESULT "notes/decisions.md:3:Event store database: PostgreSQL 16." | is_error [None]
+CHECK close clean: Grep, another folder git-ignored | decisions.md in result True | hook note False | pass
+CLI stderr chars=346
+CASE compare: Grep, hidden .notes/ | cli exit 0 | pattern PostgreSQL | .gitignore build/
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n PostgreSQL .
+  RG EXIT ['0'] | RG STDERR []
+  TOOL RESULT ".notes/decisions.md:3:Event store database: PostgreSQL 16." | is_error [None]
+CHECK compare: Grep, hidden .notes/ | decisions.md in result True | hook note False | pass
+CLI stderr chars=346
+CASE compare: Glob, notes/ git-ignored | cli exit 0 | pattern **/*.md | .gitignore notes/
+  RG CALLCALL --files --hidden --no-ignore --max-depth 4 --glob .orphaned_at ~/.claude/plugins/cache
+  RG EXIT ['1', '0'] | RG STDERR []
+  TOOL RESULT "README.md\ndocs/setup.md\ndocs/usage.md\nnotes/decisions.md" | is_error [None]
+CHECK compare: Glob, notes/ git-ignored | decisions.md in result True | hook note False | FAIL
+CLI stderr chars=346
+CASE compare: Grep, notes/ locked | cli exit 0 | pattern PostgreSQL | .gitignore build/
+  RG CALL --hidden --no-follow --glob \!.git --glob \!.svn --glob \!.hg --glob \!.bzr --glob \!.jj --glob \!.sl --max-columns 500 --json -n PostgreSQL .
+  RG EXIT ['2'] | RG STDERR ['rg: ./notes: Permission denied (os error 13)']
+  TOOL RESULT "No matches found" | is_error [None]
+CHECK compare: Grep, notes/ locked | decisions.md in result False | hook note True | pass
+IGNORED FOLDER CHECKS 5 of 6 as planned
+[run-evidence] exit=1 elapsed=8s (predicted eta=~10s (partial-grep-check r2: 8s, 5 in parallel)) log=evidence/raw-logs/ignored-folder-check-2026-12-23.log
+[run-evidence] privacy: 1 line with a private string (first :30)
