@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 DEV = Path(__file__).resolve().parents[1] / "scripts" / "dev"
 FILES = {"mode": "files_with_matches", "numFiles": 2, "filenames": ["a.md", "b.md"]}
@@ -16,15 +17,24 @@ COUNT = {"mode": "count", "numFiles": 1, "filenames": [], "content": "a.md:1", "
 GLOB = {"filenames": ["a.md"], "numFiles": 1, "truncated": False}
 
 
+@unittest.skipIf(os.name != "nt" and os.geteuid() == 0, "chmod 000 does not lock a folder for root")
 class Placement(unittest.TestCase):
     def setUp(self):
         self.repo = tempfile.mkdtemp()
         self.locked = os.path.join(self.repo, "notes")
         os.mkdir(self.locked)
-        os.chmod(self.locked, 0)
+        self.lock(True)
+
+    def lock(self, on):
+        if os.name == "nt":  # chmod does not lock on Windows. RD: only the data, so it can be undone
+            who = os.environ["USERNAME"]
+            subprocess.run(["icacls", self.locked, *(("/deny", f"{who}:(RD)") if on else ("/remove:d", who))],
+                           check=on, capture_output=True)
+        else:
+            os.chmod(self.locked, 0 if on else 0o700)
 
     def tearDown(self):
-        os.chmod(self.locked, 0o700)
+        self.lock(False)
         shutil.rmtree(self.repo)
 
     def run_hook(self, script, *args, tool="Grep", out=EMPTY):
@@ -65,7 +75,7 @@ class Placement(unittest.TestCase):
     def test_nothing_locked_or_bad_arguments_is_quiet(self):
         self.assertIsNone(self.cell("note", "somewhere"))
         self.assertIsNone(self.cell("typo", "next"))
-        os.chmod(self.locked, 0o700)
+        self.lock(False)
         for place in ("next", "inside"):
             self.assertIsNone(self.cell("note", place))
 
@@ -81,6 +91,37 @@ class Placement(unittest.TestCase):
         p = subprocess.run([sys.executable, "-I", str(DEV / "placement_look.py"), "paid", "--wording", "note"],
                            capture_output=True, text=True)
         self.assertEqual(p.returncode, 2)
+
+
+class LookResults(unittest.TestCase):
+    """placement_look.results(): which request of the CLI the check reads. No CLI, no network."""
+
+    def results_of(self, bodies):
+        sys.path.insert(0, str(DEV))
+        import placement_look as look
+
+        class Server:
+            def shutdown(self):
+                pass
+
+        def cli(shape, flags, env, locked=True):
+            look.b.Canned.bodies = list(bodies)
+
+        with mock.patch.object(look.b, "canned_env", lambda: ({}, Server())), mock.patch.object(look.b, "cli", cli):
+            return look.results([], True)
+
+    def test_reads_the_request_that_carries_the_tool_results(self):
+        result = {"type": "tool_result", "tool_use_id": "toolu_stub0", "content": "No matches found"}
+        full = json.dumps({"messages": [{"role": "user", "content": "q"}, {"role": "user", "content": [result]}]})
+        side = json.dumps({"messages": [{"role": "user", "content": "a side request, no tool result"}]})
+        for bodies in ([full], [full, side], [side, full, side]):
+            with self.subTest(requests=len(bodies)):
+                self.assertEqual(self.results_of(bodies), (["No matches found"], full))
+
+    def test_no_request_at_all_says_so(self):
+        with self.assertRaises(SystemExit) as stop:
+            self.results_of([])
+        self.assertIn("no request", str(stop.exception))
 
 
 if __name__ == "__main__":

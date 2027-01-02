@@ -58,13 +58,27 @@ def plan(repeats=10):
     return 0
 
 
+def with_results(bodies):
+    """The request that carries the tool results: the last of those with the most. The CLI may end on a side request."""
+    def count(body):
+        try:
+            messages = json.loads(body).get("messages", [])
+        except (ValueError, AttributeError):
+            return 0
+        return sum(isinstance(x, dict) and x.get("type") == "tool_result"
+                   for m in messages if isinstance(m.get("content"), list) for x in m["content"])
+    if not bodies:
+        raise SystemExit("placement check: the CLI sent no request to the canned API. Is `claude` on the PATH?")
+    return max(reversed(bodies), key=count)
+
+
 def results(flags, locked):
-    """The tool results of CALLS as the model gets them, and the last request body."""
+    """The tool results of CALLS as the model gets them, and the request body that carries them."""
     env, server = b.canned_env()
     try:
         b.Canned.commands, b.Canned.answer, b.Canned.bodies = CALLS, "done", []
         b.cli("grep-only-nohint", flags, env, locked=locked)
-        body = b.Canned.bodies[-1]
+        body = with_results(b.Canned.bodies)
     finally:
         server.shutdown()
     hide = lambda s: re.sub(r"/[^\s'\"]*/b31-\w+", "<tmp>", s)  # noqa: E731
