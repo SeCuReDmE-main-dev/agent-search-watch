@@ -118,10 +118,13 @@ class LookResults(unittest.TestCase):
             with self.subTest(requests=len(bodies)):
                 self.assertEqual(self.results_of(bodies), (["No matches found"], full))
 
-    def test_no_request_at_all_says_so(self):
-        with self.assertRaises(SystemExit) as stop:
-            self.results_of([])
-        self.assertIn("no request", str(stop.exception))
+    def test_no_request_or_no_tool_result_says_so(self):
+        side = json.dumps({"messages": [{"role": "user", "content": "a side request, no tool result"}]})
+        for bodies, said in (([], "no request"), ([side], "no tool result"), ([side, "not json"], "no tool result")):
+            with self.subTest(requests=len(bodies)):
+                with self.assertRaises(SystemExit) as stop:
+                    self.results_of(bodies)
+                self.assertIn(said, str(stop.exception))
 
 
 if __name__ == "__main__":

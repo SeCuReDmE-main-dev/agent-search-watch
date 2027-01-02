@@ -69,7 +69,11 @@ def with_results(bodies):
                    for m in messages if isinstance(m.get("content"), list) for x in m["content"])
     if not bodies:
         raise SystemExit("placement check: the CLI sent no request to the canned API. Is `claude` on the PATH?")
-    return max(reversed(bodies), key=count)
+    body = max(reversed(bodies), key=count)
+    if not count(body):
+        raise SystemExit(f"placement check: the CLI sent {len(bodies)} request(s) to the canned API, with no tool result in any. "
+                         "It stopped before the tool calls came back.")
+    return body
 
 
 def results(flags, locked):
