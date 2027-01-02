@@ -32,6 +32,8 @@ def inside(tool, out, line):
     """The tool's own output shape, `line` first, the rest worded as the CLI words it."""
     names = list(out.get("filenames") or [])
     if tool == "Glob":
+        # An empty Glob reads "No files found" with no hook. It stays as an entry so the model gets the same words in
+        # both places. This is the hook as run on 2027-01-02 (9fd660f): what it returns must not change.
         names = [line] + (names or ["No files found"])
         return dict(out, filenames=names, numFiles=len(names))
     if out.get("mode") in ("content", "count"):
